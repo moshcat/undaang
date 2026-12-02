@@ -11,6 +11,7 @@ import {
   CopyIcon,
   FilterXIcon,
   LinkIcon,
+  LockIcon,
   MessageCircleIcon,
   MoreVerticalIcon,
   PencilIcon,
@@ -18,6 +19,7 @@ import {
   SearchIcon,
   Trash2Icon,
   TriangleAlertIcon,
+  UploadIcon,
   UsersIcon,
 } from '@lucide/vue'
 import type { Guest, Invitation, InvitationStats, PageMeta } from '@/api/types'
@@ -28,6 +30,7 @@ import { invitationTitle } from '@/lib/invitation'
 import PageHeader from '@/components/PageHeader.vue'
 import GuestFormSheet from '@/components/guests/GuestFormSheet.vue'
 import GuestQuotaCard from '@/components/guests/GuestQuotaCard.vue'
+import ImportGuestsDialog from '@/components/guests/ImportGuestsDialog.vue'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import {
   AlertDialog,
@@ -83,6 +86,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 
 const SORT_OPTIONS = [
   { value: '-createdAt', label: 'Terbaru' },
@@ -369,6 +373,15 @@ async function handleSaved() {
   await loadStats()
 }
 
+const importOpen = shallowRef(false)
+
+async function handleImported() {
+  importOpen.value = false
+  if (page.value !== 1) setPage(1)
+  else await loadGuests()
+  await loadStats()
+}
+
 const deleteOpen = shallowRef(false)
 const deleteTarget = shallowRef<Guest | null>(null)
 const deleting = shallowRef(false)
@@ -430,10 +443,34 @@ function whatsappUrl(guest: Guest) {
 <template>
   <PageHeader title="Daftar Tamu" :description="pageDescription">
     <template #actions>
-      <Button v-if="invitation" @click="openAdd">
-        <PlusIcon data-icon="inline-start" />
-        Tambah Tamu
-      </Button>
+      <template v-if="invitation">
+        <TooltipProvider v-if="!invitation.limits.csv_import">
+          <Tooltip>
+            <TooltipTrigger as-child>
+              <span tabindex="0" class="inline-flex">
+                <Button variant="outline" disabled>
+                  <LockIcon data-icon="inline-start" />
+                  Impor CSV
+                  <Badge variant="secondary">Premium</Badge>
+                </Button>
+              </span>
+            </TooltipTrigger>
+            <TooltipContent>
+              Impor CSV tersedia di paket Premium. Upgrade untuk membuka fitur ini.
+            </TooltipContent>
+          </Tooltip>
+        </TooltipProvider>
+
+        <Button v-else variant="outline" @click="importOpen = true">
+          <UploadIcon data-icon="inline-start" />
+          Impor CSV
+        </Button>
+
+        <Button @click="openAdd">
+          <PlusIcon data-icon="inline-start" />
+          Tambah Tamu
+        </Button>
+      </template>
     </template>
   </PageHeader>
 
@@ -707,6 +744,13 @@ function whatsappUrl(guest: Guest) {
       :guest="editingGuest"
       @update:open="handleSheetOpenChange"
       @saved="handleSaved"
+    />
+
+    <ImportGuestsDialog
+      :open="importOpen"
+      :invitation-id="invitation.id"
+      @update:open="importOpen = $event"
+      @imported="handleImported"
     />
 
     <AlertDialog v-model:open="deleteOpen">
