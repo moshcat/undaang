@@ -1,0 +1,100 @@
+<script setup lang="ts">
+import { computed, nextTick, ref, shallowRef, useTemplateRef, watch } from 'vue'
+import type { PublicInvitation, PublicRsvp } from '@/api/types'
+import Couple from './sections/Couple.vue'
+import Countdown from './sections/Countdown.vue'
+import Cover from './sections/Cover.vue'
+import Events from './sections/Events.vue'
+import Footer from './sections/Footer.vue'
+import Gallery from './sections/Gallery.vue'
+import Gifts from './sections/Gifts.vue'
+import MusicToggle from './sections/MusicToggle.vue'
+import Stories from './sections/Stories.vue'
+import Wishes from './sections/Wishes.vue'
+import { getThemeVariant } from './themes'
+
+const { invitation, preview = false } = defineProps<{
+  invitation: PublicInvitation
+  preview?: boolean
+}>()
+
+const opened = shallowRef(preview)
+const wishes = ref<PublicRsvp[]>([])
+
+watch(
+  () => invitation.wishes,
+  (list) => {
+    wishes.value = [...list]
+  },
+  { immediate: true },
+)
+
+const bodyRef = useTemplateRef<HTMLElement>('bodySection')
+const musicRef = useTemplateRef<InstanceType<typeof MusicToggle>>('musicToggle')
+
+const variant = computed(() => getThemeVariant(invitation.theme?.code))
+
+const rootStyle = computed((): Record<string, string> | undefined => {
+  const color = invitation.settings.primary_color ?? invitation.theme?.defaults.primary_color
+  return color ? { '--primary': color } : undefined
+})
+
+const coupleTitle = computed(() => {
+  const groom = invitation.couple.groom.nickname || invitation.couple.groom.name || 'Mempelai Pria'
+  const bride = invitation.couple.bride.nickname || invitation.couple.bride.name || 'Mempelai Wanita'
+  return `${groom} & ${bride}`
+})
+
+const firstEventDate = computed(() => invitation.events[0]?.start_at ?? null)
+
+async function openInvitation() {
+  opened.value = true
+  void musicRef.value?.start()
+  await nextTick()
+  bodyRef.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+</script>
+
+<template>
+  <div class="min-h-svh w-full" :class="variant.page" :style="rootStyle">
+    <main class="mx-auto min-h-svh w-full max-w-md shadow-sm">
+      <Cover
+        :couple="invitation.couple"
+        :guest="invitation.guest"
+        :first-event-date="firstEventDate"
+        :opened="opened"
+        :variant="variant"
+        @open="openInvitation"
+      />
+
+      <div v-if="opened" ref="bodySection">
+        <Couple :couple="invitation.couple" :variant="variant" />
+
+        <Countdown v-if="firstEventDate" :target-iso="firstEventDate" :variant="variant" />
+
+        <Events :events="invitation.events" :couple-title="coupleTitle" :variant="variant" />
+
+        <Gallery :gallery="invitation.gallery" :variant="variant" />
+
+        <Stories :stories="invitation.stories" :variant="variant" />
+
+        <Gifts :accounts="invitation.gift_accounts" :variant="variant" />
+
+        <Wishes v-if="invitation.settings.show_wishes" :wishes="wishes" :variant="variant" />
+
+        <Footer
+          :couple-title="coupleTitle"
+          :watermark="invitation.watermark"
+          :variant="variant"
+        />
+      </div>
+    </main>
+
+    <MusicToggle
+      v-if="invitation.settings.music_url && (opened || preview)"
+      ref="musicToggle"
+      :music-url="invitation.settings.music_url"
+      :preview="preview"
+    />
+  </div>
+</template>

@@ -38,7 +38,20 @@ type GetData<P extends keyof paths> = paths[P] extends {
   ? D
   : never
 
-export type PublicInvitation = GetData<'/api/v1/public/invitations/{slug}'>
+export type PublicInvitation = {
+  slug: Invitation['slug']
+  theme: Pick<Theme, 'code' | 'name' | 'defaults'> | null
+  couple: Invitation['couple']
+  events: Invitation['events']
+  gallery: Invitation['gallery']
+  stories: Invitation['stories']
+  gift_accounts: Invitation['gift_accounts']
+  settings: Invitation['settings']
+  watermark: boolean
+  guest: { name: string; group: string | null; pax_quota: number } | null
+  wishes: PublicRsvp[]
+  og: { title: string; image: string | null }
+}
 export type AdminStats = GetData<'/api/v1/admin/stats'>
 export type AdminOrder = GetData<'/api/v1/admin/orders'>[number]
 export type Session = NonNullable<
