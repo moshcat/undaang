@@ -54,6 +54,12 @@ import {
 import { Skeleton } from '@/components/ui/skeleton'
 import { Spinner } from '@/components/ui/spinner'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from '@/components/ui/tooltip'
 
 /** Keys the backend puts in `details.missing` when publishing, in human terms. */
 const MISSING_FIELD_LABELS: Record<string, string> = {
@@ -312,15 +318,22 @@ async function togglePublish() {
               <TabsTrigger value="events">Acara</TabsTrigger>
               <TabsTrigger value="gallery">Galeri</TabsTrigger>
               <TabsTrigger value="stories">Cerita</TabsTrigger>
-              <TabsTrigger value="gifts">
-                Amplop Digital
-                <LockIcon
-                  v-if="giftsLocked"
-                  class="size-3.5 text-muted-foreground"
-                  aria-hidden="true"
-                />
-                <span v-if="giftsLocked" class="sr-only"> (butuh paket Basic atau Premium) </span>
-              </TabsTrigger>
+              <TooltipProvider v-if="giftsLocked">
+                <Tooltip>
+                  <TooltipTrigger as-child>
+                    <TabsTrigger value="gifts">
+                      Amplop Digital
+                      <LockIcon
+                        class="size-3.5 text-muted-foreground"
+                        aria-hidden="true"
+                      />
+                      <span class="sr-only"> (butuh paket Basic atau Premium) </span>
+                    </TabsTrigger>
+                  </TooltipTrigger>
+                  <TooltipContent>Tersedia di paket Basic</TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
+              <TabsTrigger v-else value="gifts">Amplop Digital</TabsTrigger>
             </TabsList>
           </div>
 
