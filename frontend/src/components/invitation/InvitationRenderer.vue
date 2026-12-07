@@ -35,14 +35,38 @@ const musicRef = useTemplateRef<InstanceType<typeof MusicToggle>>('musicToggle')
 
 const variant = computed(() => getThemeVariant(invitation.theme?.code))
 
+// Invitation colors come from data, so pick the text color that stays readable on them.
+function readableForeground(color: string) {
+  const hex = color.trim().replace(/^#/, '')
+  const full = hex.length === 3 ? [...hex].map((char) => char + char).join('') : hex
+  if (!/^[0-9a-f]{6}$/i.test(full)) return undefined
+
+  const [r, g, b] = [0, 2, 4].map((offset) => {
+    const value = Number.parseInt(full.slice(offset, offset + 2), 16) / 255
+    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4
+  })
+  const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b
+  const contrastWithBlack = (luminance + 0.05) / 0.05
+  const contrastWithWhite = 1.05 / (luminance + 0.05)
+  return contrastWithBlack >= contrastWithWhite ? '#000000' : '#ffffff'
+}
+
 const rootStyle = computed((): Record<string, string> | undefined => {
   const color = invitation.settings.primary_color ?? invitation.theme?.defaults.primary_color
-  return color ? { '--primary': color } : undefined
+  const style: Record<string, string> = {}
+  if (color) {
+    style['--primary'] = color
+    const foreground = readableForeground(color)
+    if (foreground) style['--primary-foreground'] = foreground
+  }
+  if (variant.value.mutedForeground) style['--muted-foreground'] = variant.value.mutedForeground
+  return Object.keys(style).length > 0 ? style : undefined
 })
 
 const coupleTitle = computed(() => {
   const groom = invitation.couple.groom.nickname || invitation.couple.groom.name || 'Mempelai Pria'
-  const bride = invitation.couple.bride.nickname || invitation.couple.bride.name || 'Mempelai Wanita'
+  const bride =
+    invitation.couple.bride.nickname || invitation.couple.bride.name || 'Mempelai Wanita'
   return `${groom} & ${bride}`
 })
 
@@ -95,11 +119,7 @@ function addWish(wish: PublicRsvp) {
 
         <Wishes v-if="invitation.settings.show_wishes" :wishes="wishes" :variant="variant" />
 
-        <Footer
-          :couple-title="coupleTitle"
-          :watermark="invitation.watermark"
-          :variant="variant"
-        />
+        <Footer :couple-title="coupleTitle" :watermark="invitation.watermark" :variant="variant" />
       </div>
     </main>
 

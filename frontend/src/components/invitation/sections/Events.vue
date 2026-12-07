@@ -17,7 +17,10 @@ function eventLabel(type: string): string {
 }
 
 function toGCalStamp(date: Date): string {
-  return date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '')
+  return date
+    .toISOString()
+    .replace(/[-:]/g, '')
+    .replace(/\.\d{3}/, '')
 }
 
 function calendarUrl(ev: PublicInvitation['events'][number]): string {
@@ -57,9 +60,7 @@ function calendarUrl(ev: PublicInvitation['events'][number]): string {
           <ClockIcon class="mt-0.5 size-4 shrink-0 opacity-70" aria-hidden="true" />
           <div>
             <p class="font-medium">{{ formatDateTime(ev.start_at) }}</p>
-            <p v-if="ev.end_at" class="text-xs opacity-75">
-              s/d {{ formatDateTime(ev.end_at) }}
-            </p>
+            <p v-if="ev.end_at" class="text-xs opacity-75">s/d {{ formatDateTime(ev.end_at) }}</p>
           </div>
         </div>
 
@@ -74,7 +75,7 @@ function calendarUrl(ev: PublicInvitation['events'][number]): string {
         </div>
 
         <div class="mt-4 flex flex-wrap gap-2">
-          <Button v-if="ev.maps_url" as-child variant="outline" size="sm">
+          <Button v-if="ev.maps_url" as-child variant="outline" size="sm" class="text-foreground">
             <a :href="ev.maps_url" target="_blank" rel="noopener noreferrer">
               <MapPinIcon data-icon="inline-start" aria-hidden="true" />
               Lihat Lokasi
@@ -91,4 +92,3 @@ function calendarUrl(ev: PublicInvitation['events'][number]): string {
     </div>
   </section>
 </template>
-
