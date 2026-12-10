@@ -59,7 +59,10 @@ const { handleSubmit, isSubmitting, setErrors, resetForm, values, setFieldValue 
     initialValues: { slug: '', theme_id: '', groom: '', bride: '' },
   })
 
-/** Lowercase, spaces to dashes, drop anything that is not a letter, digit or dash. */
+/**
+ * Lowercase, spaces to dashes, drop anything that is not a letter, digit or dash.
+ * Runs on every keystroke, so a trailing dash stays: the next letter is still to come.
+ */
 function normalizeSlug(value: string) {
   return value
     .toLowerCase()
@@ -67,12 +70,13 @@ function normalizeSlug(value: string) {
     .replace(/[^a-z0-9-]/g, '')
     .replace(/-{2,}/g, '-')
     .replace(/^-+/, '')
-    .replace(/-+$/, '')
 }
 
 watch(
   () => values.slug,
   (value) => {
+    // Closing the dialog unmounts its fields, which clears their values.
+    if (!value) return
     const normalized = normalizeSlug(value)
     if (normalized !== value) setFieldValue('slug', normalized)
   },
