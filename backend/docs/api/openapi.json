@@ -3090,6 +3090,68 @@
         }
       }
     },
+    "/api/v1/public/invitations/{slug}/og": {
+      "get": {
+        "tags": [
+          "Public"
+        ],
+        "summary": "Link preview title and photo",
+        "description": "Read by the server that renders the Open Graph tags. Not counted as a visit.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60
+            },
+            "required": true,
+            "name": "slug",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Open Graph data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "title": {
+                          "type": "string"
+                        },
+                        "image": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "title",
+                        "image"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found or not published"
+          },
+          "410": {
+            "description": "Invitation has expired"
+          }
+        }
+      }
+    },
     "/api/v1/public/invitations/{slug}/rsvps": {
       "post": {
         "tags": [

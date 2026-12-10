@@ -74,6 +74,23 @@ describe('GET /public/invitations/:slug', () => {
     expect(res.json.data.settings.music_url).toBeNull()
   })
 
+  it('serves link preview data without counting a visit', async () => {
+    const invitation = await published()
+    invitation.set('gallery', [
+      { url: 'https://media.test.local/second.jpg', order: 1 },
+      { url: 'https://media.test.local/cover.jpg', order: 0 },
+    ])
+    await invitation.save()
+    const res = await api.get(`${pageUrl(invitation.slug)}/og`)
+    expect(res.status).toBe(200)
+    expect(res.json.data).toEqual({
+      title: 'The Wedding of Raka & Sinta',
+      image: 'https://media.test.local/cover.jpg',
+    })
+    expect((await InvitationModel.findById(invitation._id))?.view_count).toBe(0)
+    expect((await api.get(`${pageUrl('tidak-ada')}/og`)).status).toBe(404)
+  })
+
   it('shows visible wishes only', async () => {
     const invitation = await published({ plan: 'basic' })
     await RsvpModel.create([

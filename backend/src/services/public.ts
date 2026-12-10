@@ -16,6 +16,26 @@ export async function findLiveInvitation(slug: string) {
   return invitation
 }
 
+// Title and cover photo for link previews in WhatsApp and similar apps.
+function openGraph(invitation: InvitationDoc) {
+  const plan = rules(invitation.plan as Tier)
+  const groom = invitation.couple?.groom
+  const bride = invitation.couple?.bride
+  const coupleTitle = [groom?.nickname || groom?.name, bride?.nickname || bride?.name]
+    .filter(Boolean)
+    .join(' & ')
+  const cover = invitation.gallery.slice(0, plan.galleryLimit).sort((a, b) => a.order - b.order)[0]
+  return {
+    title: coupleTitle ? `The Wedding of ${coupleTitle}` : 'Undangan Pernikahan',
+    image: cover?.url ?? groom?.photo_url ?? bride?.photo_url ?? null,
+  }
+}
+
+// Link crawlers use this one, so a preview never counts as a visit or an opened link.
+export async function invitationOpenGraph(slug: string) {
+  return openGraph(await findLiveInvitation(slug))
+}
+
 async function findGuest(invitation: InvitationDoc, code: string | undefined) {
   if (!code) return null
   return GuestModel.findOne({ invitation_id: invitation._id, code: code.toUpperCase() })
@@ -47,11 +67,6 @@ export async function openInvitation(slug: string, code: string | undefined) {
     : []
 
   const json = invitation.toJSON() as Record<string, unknown>
-  const groom = invitation.couple?.groom
-  const bride = invitation.couple?.bride
-  const coupleTitle = [groom?.nickname || groom?.name, bride?.nickname || bride?.name]
-    .filter(Boolean)
-    .join(' & ')
   const gallery = invitation.gallery.slice(0, plan.galleryLimit)
 
   return {
@@ -71,10 +86,7 @@ export async function openInvitation(slug: string, code: string | undefined) {
     watermark: plan.watermark,
     guest: guest ? { name: guest.name, group: guest.group, pax_quota: guest.pax_quota } : null,
     wishes: wishes.map((w) => w.toJSON()),
-    og: {
-      title: coupleTitle ? `The Wedding of ${coupleTitle}` : 'Undangan Pernikahan',
-      image: gallery[0]?.url ?? groom?.photo_url ?? bride?.photo_url ?? null,
-    },
+    og: openGraph(invitation),
   }
 }
 
