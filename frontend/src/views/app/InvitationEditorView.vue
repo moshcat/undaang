@@ -19,7 +19,7 @@ import { invitationTitle } from '@/lib/invitation'
 import { INVITATION_STATUS_LABELS, PLAN_LABELS } from '@/lib/labels'
 import { useEditorStore } from '@/stores/editor'
 import CoupleTab from '@/components/editor/CoupleTab.vue'
-import EditorPreviewPlaceholder from '@/components/editor/EditorPreviewPlaceholder.vue'
+import EditorPreview from '@/components/editor/EditorPreview.vue'
 import EventsTab from '@/components/editor/EventsTab.vue'
 import GalleryTab from '@/components/editor/GalleryTab.vue'
 import GiftsTab from '@/components/editor/GiftsTab.vue'
@@ -360,9 +360,9 @@ async function togglePublish() {
         </Tabs>
       </section>
 
-      <aside class="hidden lg:block">
+      <aside class="hidden min-w-0 lg:block">
         <div class="sticky top-6">
-          <EditorPreviewPlaceholder />
+          <EditorPreview />
         </div>
       </aside>
     </div>
@@ -389,13 +389,13 @@ async function togglePublish() {
   </AlertDialog>
 
   <Sheet v-model:open="previewOpen">
-    <SheetContent side="bottom" class="max-h-[85dvh] overflow-y-auto">
+    <SheetContent side="bottom" class="max-h-[90dvh] overflow-y-auto">
       <SheetHeader>
         <SheetTitle>Pratinjau undangan</SheetTitle>
         <SheetDescription>Tampilan undangan di layar ponsel.</SheetDescription>
       </SheetHeader>
       <div class="px-4 pb-6">
-        <EditorPreviewPlaceholder />
+        <EditorPreview compact />
       </div>
     </SheetContent>
   </Sheet>
