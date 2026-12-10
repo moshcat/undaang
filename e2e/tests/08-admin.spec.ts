@@ -83,7 +83,7 @@ test.describe('FR-010 admin', () => {
     await choose(page, 'Paket', 'Premium')
     await page.getByLabel('Warna Utama Default').fill('#1f4fa3')
 
-    const input = page.locator('#theme-css')
+    const input = page.locator('#theme-design')
     await input.setInputFiles(files.filter((file) => !file.endsWith('bunga.svg')))
     await expect(page.getByText('Ikut pilih file ini: bunga.svg.')).toBeVisible()
     await input.setInputFiles(files)
@@ -118,6 +118,80 @@ test.describe('FR-010 admin', () => {
     await page.getByRole('radio', { name: 'Hadir', exact: true }).click()
     await page.getByRole('button', { name: 'Kirim RSVP' }).click()
     await expect(page.getByText('Terima kasih, Tamu Uji')).toBeVisible()
+  })
+
+  test('memasang tema dengan susunan sendiri dari file HTML', async ({ page, request }) => {
+    test.slow()
+    const folder = fileURLToPath(new URL('../../themes/kabar-bahagia/', import.meta.url))
+    const files = readdirSync(folder).map((name) => folder + name)
+    const code = unique('koran')
+    await actAs(page, await loginAdmin(request))
+    await page.goto('/admin/themes')
+    await page.getByRole('button', { name: 'Tambah Tema' }).click()
+    await page.getByLabel('Kode Tema').fill(code)
+    await page.getByLabel('Nama Tema').fill('Koran Uji')
+    await choose(page, 'Paket', 'Premium')
+    await page.getByLabel('Warna Utama Default').fill('#9b1c1c')
+
+    const input = page.locator('#theme-design')
+    const html = (body: string) => ({
+      name: 'tema.html',
+      mimeType: 'text/html',
+      buffer: Buffer.from(body),
+    })
+    const rsvp = '<div data-fitur="rsvp"></div>'
+    await input.setInputFiles(html('<header>Sampul</header><p>Isi</p>'))
+    await expect(page.getByText('HTML belum punya formulir RSVP.')).toBeVisible()
+    await input.setInputFiles(html(`<header>{{prai}}</header>${rsvp}`))
+    await expect(page.getByText('Nama ini tidak dikenal: {{prai}}.')).toBeVisible()
+
+    // Whatever could run code is gone before it is drawn.
+    const preview = page.getByRole('region', { name: 'Pratinjau tema' })
+    await input.setInputFiles(
+      html(`<header><h1>{{pria}} dan {{wanita}}</h1>
+        <script>window.diretas = true</script>
+        <img src="data:image/png;base64,AAAA" onerror="window.diretas = true">
+        <a href="javascript:window.diretas = true">Klik</a></header>${rsvp}`),
+    )
+    await expect(preview.getByRole('heading', { name: 'Raka dan Sinta' })).toBeVisible()
+    await expect(preview.getByText('Klik')).not.toHaveAttribute('href')
+    await expect(preview.locator('script, [onerror]')).toHaveCount(0)
+    expect(await page.evaluate(() => 'diretas' in window)).toBe(false)
+
+    await input.setInputFiles(files)
+    await expect(page.getByText(/HTML \+ CSS baru siap disimpan/)).toBeVisible()
+    await page.getByRole('dialog').getByRole('button', { name: 'Tambah Tema' }).click()
+    await expect(page.getByText('Tema baru berhasil ditambahkan.')).toBeVisible()
+
+    const themes = await api(request, 'get', '/themes')
+    const theme = themes.find((item: { code: string }) => item.code === code)
+    const { token } = await newAccount(request)
+    const invitation = await newInvitation(request, token, { plan: 'premium', published: true })
+    await api(request, 'put', `/invitations/${invitation.id}`, token, {
+      theme_id: theme.id,
+      // Couple data is shown as typed, never read as a template or as HTML.
+      stories: [{ title: 'Bertemu {{wanita}}', date: '2022-03-01', body: 'Satu & dua' }],
+    })
+    const guest = await api(request, 'post', `/invitations/${invitation.id}/guests`, token, {
+      name: 'Keluarga Made',
+    })
+    await page.goto(`/u/${invitation.slug}?to=${guest.code}`)
+    await expect(page.getByRole('heading', { name: 'Raka & Sinta Akan Menikah' })).toBeVisible()
+    await expect(page.getByText('Keluarga Made')).toBeVisible()
+    await expect(page.getByText('Laporan Utama')).toBeHidden()
+    await page.getByRole('button', { name: 'Buka Undangan' }).click()
+    await expect(page.getByRole('heading', { name: 'Dua Hati, Satu Halaman Baru' })).toHaveCSS(
+      'font-family',
+      /Playfair/,
+    )
+    await expect(page.getByRole('heading', { name: 'Bertemu {{wanita}}' })).toBeVisible()
+    await expect(page.getByText('Gedung Sasana Budaya').last()).toBeVisible()
+    // Nothing to show, so the whole part is left out.
+    await expect(page.getByText('Iklan Baris')).toBeHidden()
+    await expectNoHorizontalScroll(page)
+    await page.getByRole('radio', { name: 'Hadir', exact: true }).click()
+    await page.getByRole('button', { name: 'Kirim RSVP' }).click()
+    await expect(page.getByText('Terima kasih, Keluarga Made')).toBeVisible()
   })
 
   test('menangguhkan lalu memulihkan undangan', async ({ page, request }) => {

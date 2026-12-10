@@ -15,7 +15,7 @@ const PHOTOS = [
   samplePhoto(205, 360),
 ]
 
-type SampleTheme = Pick<Theme, 'code' | 'name' | 'defaults' | 'css_url'>
+type SampleTheme = Pick<Theme, 'code' | 'name' | 'defaults' | 'css_url' | 'html_url'>
 
 /** A complete made-up invitation, to show what a theme looks like. */
 export function sampleInvitation(theme: SampleTheme): PublicInvitation {

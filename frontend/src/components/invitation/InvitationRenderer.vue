@@ -12,15 +12,19 @@ import MusicToggle from './sections/MusicToggle.vue'
 import RsvpForm from './sections/RsvpForm.vue'
 import Stories from './sections/Stories.vue'
 import Wishes from './sections/Wishes.vue'
-import { useThemeCss } from '@/composables/useThemeCss'
+import { MailOpenIcon } from '@lucide/vue'
+import { useThemeDesign } from '@/composables/useThemeDesign'
+import type { ThemeDesign } from '@/lib/themeFiles'
+import { Button } from '@/components/ui/button'
+import { parseTemplate, templateData, TemplateNodes } from './template'
 import { getThemeVariant } from './themes'
 import { themeVars } from './themeVars'
 
-const { invitation, preview = false, themeCss = null } = defineProps<{
+const { invitation, preview = false, design = null } = defineProps<{
   invitation: PublicInvitation
   preview?: boolean
-  /** A stylesheet that has not been saved yet, shown instead of the theme's own. */
-  themeCss?: string | null
+  /** A theme design that has not been saved yet, shown instead of the theme's own. */
+  design?: ThemeDesign | null
 }>()
 
 const opened = shallowRef(preview)
@@ -40,11 +44,15 @@ const musicRef = useTemplateRef<InstanceType<typeof MusicToggle>>('musicToggle')
 const {
   scopeId,
   styleSheet,
+  layout,
   loading: themeLoading,
-} = useThemeCss(
-  () => invitation.theme?.css_url,
-  () => themeCss,
+} = useThemeDesign(
+  () => invitation.theme,
+  () => design,
 )
+
+const template = computed(() => (layout.value ? parseTemplate(layout.value) : null))
+const data = computed(() => templateData(invitation))
 
 const variant = computed(() => getThemeVariant(invitation.theme?.code))
 
@@ -108,6 +116,59 @@ function addWish(wish: PublicRsvp) {
   >
     <component :is="'style'" v-if="styleSheet">{{ styleSheet }}</component>
     <main class="inv-main mx-auto min-h-svh w-full max-w-md shadow-sm">
+      <template v-if="template">
+        <TemplateNodes :nodes="template.cover" :data="data">
+          <template #buka>
+            <Button v-if="!opened" type="button" size="lg" @click="openInvitation">
+              <MailOpenIcon data-icon="inline-start" aria-hidden="true" />
+              Buka Undangan
+            </Button>
+          </template>
+        </TemplateNodes>
+        <div v-if="opened" ref="bodySection">
+          <TemplateNodes :nodes="template.body" :data="data">
+            <template #mempelai>
+              <Couple :couple="invitation.couple" :variant="variant" />
+            </template>
+            <template #hitung-mundur>
+              <Countdown v-if="firstEventDate" :target-iso="firstEventDate" :variant="variant" />
+            </template>
+            <template #acara>
+              <Events :events="invitation.events" :couple-title="coupleTitle" :variant="variant" />
+            </template>
+            <template #galeri>
+              <Gallery :gallery="invitation.gallery" :variant="variant" />
+            </template>
+            <template #cerita>
+              <Stories :stories="invitation.stories" :variant="variant" />
+            </template>
+            <template #amplop>
+              <Gifts
+                :accounts="invitation.gift_accounts"
+                :qris-url="invitation.gift_qris_url"
+                :variant="variant"
+              />
+            </template>
+            <template #rsvp>
+              <RsvpForm
+                :slug="invitation.slug"
+                :guest="invitation.guest"
+                :variant="variant"
+                :preview="preview"
+                @wish-added="addWish"
+              />
+            </template>
+            <template #ucapan>
+              <Wishes v-if="invitation.settings.show_wishes" :wishes="wishes" :variant="variant" />
+            </template>
+          </TemplateNodes>
+          <p v-if="invitation.watermark" class="inv-watermark py-4 text-center text-[11px]">
+            Dibuat dengan undaang
+          </p>
+        </div>
+      </template>
+
+      <template v-else>
       <Cover
         :couple="invitation.couple"
         :guest="invitation.guest"
@@ -146,6 +207,7 @@ function addWish(wish: PublicRsvp) {
 
         <Footer :couple-title="coupleTitle" :watermark="invitation.watermark" :variant="variant" />
       </div>
+      </template>
     </main>
 
     <MusicToggle

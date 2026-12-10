@@ -17,6 +17,7 @@ export function toPreview(invitation: Invitation, theme: Theme | undefined): Pub
           name: theme.name,
           defaults: theme.defaults,
           css_url: theme.css_url,
+          html_url: theme.html_url,
         }
       : null,
     couple: invitation.couple,

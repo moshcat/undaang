@@ -2,7 +2,8 @@
 import { computed, useTemplateRef } from 'vue'
 import { useElementSize } from '@vueuse/core'
 import type { Theme } from '@/api/types'
-import { useThemeCss } from '@/composables/useThemeCss'
+import { useThemeDesign } from '@/composables/useThemeDesign'
+import { parseTemplate, templateData, TemplateNodes } from '@/components/invitation/template'
 import Cover from '@/components/invitation/sections/Cover.vue'
 import { getThemeVariant } from '@/components/invitation/themes'
 import { themeVars } from '@/components/invitation/themeVars'
@@ -17,7 +18,8 @@ const HEIGHT = 520
 const frame = useTemplateRef<HTMLElement>('frame')
 const { width } = useElementSize(frame)
 
-const { scopeId, styleSheet, loading } = useThemeCss(() => theme.css_url)
+const { scopeId, styleSheet, layout, loading } = useThemeDesign(() => theme)
+const cover = computed(() => (layout.value ? parseTemplate(layout.value).cover : null))
 const variant = computed(() => getThemeVariant(theme.code))
 const invitation = computed(() => sampleInvitation(theme))
 const style = computed(() => ({
@@ -39,13 +41,17 @@ const style = computed(() => ({
       :data-theme-scope="scopeId"
     >
       <component :is="'style'" v-if="styleSheet">{{ styleSheet }}</component>
+      <div class="inv-main min-h-full">
+      <TemplateNodes v-if="cover" :nodes="cover" :data="templateData(invitation)" />
       <Cover
+        v-else
         :couple="invitation.couple"
         :guest="null"
         :first-event-date="null"
         opened
         :variant="variant"
       />
+      </div>
     </div>
   </div>
 </template>

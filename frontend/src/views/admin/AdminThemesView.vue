@@ -15,8 +15,9 @@ import { api, unwrap } from '@/api/client'
 import { ApiError, fieldErrors, toUserMessage } from '@/api/errors'
 import type { Plan, Theme, ThemeBody } from '@/api/types'
 import { PLAN_LABELS } from '@/lib/labels'
+import type { ThemeDesign } from '@/lib/themeFiles'
 import PageHeader from '@/components/PageHeader.vue'
-import ThemeCssField from '@/components/themes/ThemeCssField.vue'
+import ThemeDesignField from '@/components/themes/ThemeDesignField.vue'
 import ThemePreview from '@/components/themes/ThemePreview.vue'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
@@ -109,8 +110,8 @@ const error = shallowRef<string | null>(null)
 
 const sheetOpen = shallowRef(false)
 const editingTheme = shallowRef<Theme | null>(null)
-/** undefined: unchanged, null: remove, text: a new stylesheet. */
-const css = shallowRef<string | null | undefined>(undefined)
+/** null: unchanged. Otherwise what to save; both parts null removes the design. */
+const design = shallowRef<ThemeDesign | null>(null)
 
 const { handleSubmit, isSubmitting, resetForm, setErrors, setFieldError, setFieldValue, values } =
   useForm({
@@ -135,7 +136,8 @@ const previewTheme = computed(() => ({
       : '#8a9a5b',
     font: null,
   },
-  css_url: css.value === undefined ? (editingTheme.value?.css_url ?? null) : null,
+  css_url: editingTheme.value?.css_url ?? null,
+  html_url: editingTheme.value?.html_url ?? null,
 }))
 
 async function loadThemes() {
@@ -158,7 +160,7 @@ onMounted(() => {
 
 function openCreate() {
   editingTheme.value = null
-  css.value = undefined
+  design.value = null
   resetForm({
     values: {
       code: '',
@@ -175,7 +177,7 @@ function openCreate() {
 
 function openEdit(theme: Theme) {
   editingTheme.value = theme
-  css.value = undefined
+  design.value = null
   resetForm({
     values: {
       code: theme.code,
@@ -217,7 +219,7 @@ const onSubmit = handleSubmit(async (form) => {
       font: form.font.trim() || null,
     },
     is_active: form.is_active,
-    ...(css.value !== undefined && { css: css.value }),
+    ...design.value,
   }
 
   try {
@@ -438,9 +440,9 @@ const onSubmit = handleSubmit(async (form) => {
               </Field>
             </VeeField>
 
-            <ThemeCssField
-              v-model="css"
-              :saved="!!editingTheme?.css_url"
+            <ThemeDesignField
+              v-model="design"
+              :saved="!!(editingTheme?.css_url || editingTheme?.html_url)"
               :disabled="isSubmitting"
             />
 
@@ -519,7 +521,7 @@ const onSubmit = handleSubmit(async (form) => {
             </VeeField>
           </FieldGroup>
         </form>
-          <ThemePreview v-if="sheetOpen" :theme="previewTheme" :css="css" />
+          <ThemePreview v-if="sheetOpen" :theme="previewTheme" :design="design" />
         </div>
 
         <SheetFooter>
