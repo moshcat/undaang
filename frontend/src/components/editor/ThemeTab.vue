@@ -17,10 +17,9 @@ import { usePlanError } from '@/composables/usePlanError'
 import { mediaSrc } from '@/lib/media'
 import { PLAN_LABELS } from '@/lib/labels'
 import { youtubeId } from '@/lib/youtube'
+import ThemePicker from '@/components/themes/ThemePicker.vue'
 import YouTubeMusicPicker from '@/components/editor/YouTubeMusicPicker.vue'
 import { useEditorStore } from '@/stores/editor'
-import { cn } from 'cn'
-import type { AcceptableValue } from 'reka-ui'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -41,8 +40,6 @@ import {
   FieldLabel,
 } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Separator } from '@/components/ui/separator'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Spinner } from '@/components/ui/spinner'
@@ -129,8 +126,7 @@ const lockedSelection = computed(() => {
   return isThemeLocked(theme) ? theme : null
 })
 
-function selectTheme(value: AcceptableValue) {
-  if (typeof value !== 'string') return
+function selectTheme(value: string) {
   const previousDefault = themeDefaultColor(themeId.value)
   const nextDefault = themeDefaultColor(value)
   // A colour the user picked stays; a theme default follows the theme.
@@ -289,16 +285,16 @@ async function onSave() {
   <form class="flex flex-col gap-6" novalidate @submit.prevent="onSave">
     <Card>
       <CardHeader>
-        <CardTitle>Tema Undangan</CardTitle>
+        <CardTitle id="editor-theme-title">Tema Undangan</CardTitle>
         <CardDescription>
           Pilih tampilan undangan. Tema di luar paket aktif tetap bisa dipilih untuk pratinjau.
         </CardDescription>
       </CardHeader>
 
       <CardContent class="flex flex-col gap-4">
-        <div v-if="themesLoading" class="grid gap-3 sm:grid-cols-2" aria-busy="true">
+        <div v-if="themesLoading" aria-busy="true">
           <p class="sr-only" role="status">Memuat daftar tema</p>
-          <Skeleton v-for="n in 4" :key="n" class="h-28 rounded-xl" />
+          <Skeleton class="h-38 rounded-2xl" />
         </div>
 
         <Alert v-else-if="themesError" variant="destructive">
@@ -315,74 +311,16 @@ async function onSave() {
           Belum ada tema aktif tersedia.
         </p>
 
-        <RadioGroup
+        <ThemePicker
           v-else
-          :model-value="themeId"
+          labelledby="editor-theme-title"
+          :themes="themes"
+          :selected-id="themeId"
+          :allowed-tiers="editor.invitation?.limits.theme_tiers ?? []"
+          preview-locked
           :disabled="disabled"
-          aria-label="Pilih tema undangan"
-          class="grid gap-3 sm:grid-cols-2"
-          @update:model-value="selectTheme"
-        >
-          <Label
-            v-for="theme in themes"
-            :key="theme.id"
-            :for="`editor-theme-${theme.id}`"
-            :class="
-              cn(
-                'flex cursor-pointer flex-col gap-3 rounded-xl border p-3.5 text-sm font-normal transition-colors select-none',
-                themeId === theme.id ? 'border-primary bg-primary/5' : 'border-border hover:bg-muted/40',
-                disabled && 'cursor-not-allowed opacity-60',
-              )
-            "
-          >
-            <div class="flex items-start justify-between gap-2">
-              <div class="flex min-w-0 items-center gap-2.5">
-                <RadioGroupItem :id="`editor-theme-${theme.id}`" :value="theme.id" />
-                <div class="min-w-0">
-                  <p class="truncate font-medium">{{ theme.name }}</p>
-                  <p class="text-xs text-muted-foreground">
-                    Paket {{ PLAN_LABELS[theme.tier].label }}
-                  </p>
-                </div>
-              </div>
-              <Badge v-if="isThemeLocked(theme)" variant="secondary" class="shrink-0">
-                Butuh paket {{ PLAN_LABELS[theme.tier].label }}
-              </Badge>
-            </div>
-
-            <div class="flex items-center gap-2.5">
-              <img
-                v-if="theme.preview_url"
-                :src="theme.preview_url"
-                :alt="`Pratinjau ${theme.name}`"
-                class="h-12 w-20 rounded-md border object-cover"
-                loading="lazy"
-              />
-              <div
-                v-else
-                class="flex h-12 w-20 items-center justify-center rounded-md border"
-                :style="{ backgroundColor: theme.defaults.primary_color }"
-              >
-                <span class="rounded bg-background/85 px-1.5 py-0.5 font-mono text-[10px] text-foreground">
-                  {{ theme.defaults.primary_color }}
-                </span>
-              </div>
-              <div class="flex min-w-0 flex-col gap-0.5 text-xs text-muted-foreground">
-                <span class="flex items-center gap-1.5">
-                  <span
-                    class="inline-block size-3 rounded-full border"
-                    :style="{ backgroundColor: theme.defaults.primary_color }"
-                    aria-hidden="true"
-                  />
-                  <span class="font-mono">{{ theme.defaults.primary_color }}</span>
-                </span>
-                <span v-if="theme.defaults.font" class="truncate">
-                  Font: {{ theme.defaults.font }}
-                </span>
-              </div>
-            </div>
-          </Label>
-        </RadioGroup>
+          @pick="selectTheme"
+        />
 
         <Alert v-if="lockedSelection && editor.invitation">
           <LockIcon aria-hidden="true" />

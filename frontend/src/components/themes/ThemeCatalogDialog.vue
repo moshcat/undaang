@@ -20,11 +20,13 @@ import {
 } from '@/components/ui/select'
 import ThemeThumbnail from './ThemeThumbnail.vue'
 
-const { themes, selectedId, allowedTiers } = defineProps<{
+const { themes, selectedId, allowedTiers, previewLocked = false } = defineProps<{
   themes: Theme[]
   selectedId: string
-  /** Themes of any other tier are shown but cannot be picked. */
+  /** Themes of any other tier are shown with a lock. */
   allowedTiers: readonly Plan[]
+  /** Lets locked themes be picked, to preview them. */
+  previewLocked?: boolean
 }>()
 const open = defineModel<boolean>('open', { required: true })
 const emit = defineEmits<{ pick: [id: string] }>()
@@ -66,7 +68,11 @@ function pick(theme: Theme) {
         <div class="flex flex-col gap-1.5">
           <DialogTitle>Pilih Tema</DialogTitle>
           <DialogDescription>
-            Tema Basic dan Premium terbuka setelah undangan di-upgrade.
+            {{
+              previewLocked
+                ? 'Tema bergembok bisa dicoba dulu, lalu di-upgrade untuk menyimpannya.'
+                : 'Tema Basic dan Premium terbuka setelah undangan di-upgrade.'
+            }}
           </DialogDescription>
         </div>
         <Select v-model="sort">
@@ -89,7 +95,7 @@ function pick(theme: Theme) {
           <button
             type="button"
             class="flex w-full flex-col gap-2 rounded-2xl text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed"
-            :disabled="isLocked(theme)"
+            :disabled="isLocked(theme) && !previewLocked"
             :aria-pressed="theme.id === selectedId"
             @click="pick(theme)"
           >
@@ -98,7 +104,7 @@ function pick(theme: Theme) {
               :class="
                 theme.id === selectedId
                   ? 'border-primary ring-2 ring-primary'
-                  : !isLocked(theme) && 'hover:shadow-lg'
+                  : (!isLocked(theme) || previewLocked) && 'hover:shadow-lg'
               "
             >
               <ThemeThumbnail :theme="theme" />

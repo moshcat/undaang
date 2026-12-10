@@ -1,17 +1,13 @@
 <script setup lang="ts">
-import { computed, shallowRef, watch } from 'vue'
+import { shallowRef, watch } from 'vue'
 import { Field as VeeField, useForm } from 'vee-validate'
 import { toTypedSchema } from '@vee-validate/zod'
 import { toast } from 'vue-sonner'
 import { z } from 'zod'
-import { ChevronRightIcon } from '@lucide/vue'
 import { api, unwrap } from '@/api/client'
 import { ApiError, fieldErrors, toUserMessage } from '@/api/errors'
 import type { Theme } from '@/api/types'
-import { PLAN_LABELS } from '@/lib/labels'
-import ThemeCatalogDialog from '@/components/themes/ThemeCatalogDialog.vue'
-import ThemeThumbnail from '@/components/themes/ThemeThumbnail.vue'
-import { Badge } from '@/components/ui/badge'
+import ThemePicker from '@/components/themes/ThemePicker.vue'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -85,9 +81,6 @@ watch(
 const themes = shallowRef<Theme[]>([])
 const themesLoading = shallowRef(false)
 const themesError = shallowRef<string | null>(null)
-const catalogOpen = shallowRef(false)
-
-const selectedTheme = computed(() => themes.value.find((theme) => theme.id === values.theme_id))
 
 async function loadThemes() {
   themesLoading.value = true
@@ -107,7 +100,6 @@ async function loadThemes() {
 watch(
   () => props.open,
   (open) => {
-    catalogOpen.value = false
     if (!open) return
     resetForm()
     void loadThemes()
@@ -208,38 +200,14 @@ const onSubmit = handleSubmit(async (form) => {
                 Belum ada tema aktif. Coba lagi nanti.
               </p>
 
-              <Button
+              <ThemePicker
                 v-else
-                type="button"
-                variant="outline"
-                aria-labelledby="theme-label theme-button"
-                aria-haspopup="dialog"
-                class="h-auto w-full justify-start gap-3 rounded-2xl p-3 text-left"
-                @click="catalogOpen = true"
-              >
-                <span
-                  v-if="selectedTheme"
-                  class="aspect-3/4 w-24 shrink-0 overflow-hidden rounded-xl border"
-                >
-                  <ThemeThumbnail :theme="selectedTheme" />
-                </span>
-                <span id="theme-button" class="flex min-w-0 flex-1 flex-col items-start gap-1.5">
-                  <template v-if="selectedTheme">
-                    <span class="max-w-full truncate">{{ selectedTheme.name }}</span>
-                    <Badge
-                      :variant="PLAN_LABELS[selectedTheme.tier].variant"
-                      :class="PLAN_LABELS[selectedTheme.tier].class"
-                    >
-                      {{ PLAN_LABELS[selectedTheme.tier].label }}
-                    </Badge>
-                  </template>
-                  <span class="font-normal text-muted-foreground">
-                    {{ selectedTheme ? 'Ganti tema' : 'Pilih tema' }}
-                  </span>
-                </span>
-                <ChevronRightIcon class="text-muted-foreground" aria-hidden="true" />
-              </Button>
-
+                labelledby="theme-label"
+                :themes="themes"
+                :selected-id="values.theme_id ?? ''"
+                :allowed-tiers="['free']"
+                @pick="setFieldValue('theme_id', $event)"
+              />
               <FieldError :errors="errors" />
             </Field>
           </VeeField>
@@ -296,14 +264,6 @@ const onSubmit = handleSubmit(async (form) => {
           </Button>
         </DialogFooter>
       </form>
-
-      <ThemeCatalogDialog
-        v-model:open="catalogOpen"
-        :themes="themes"
-        :selected-id="values.theme_id ?? ''"
-        :allowed-tiers="['free']"
-        @pick="setFieldValue('theme_id', $event)"
-      />
     </DialogContent>
   </Dialog>
 </template>

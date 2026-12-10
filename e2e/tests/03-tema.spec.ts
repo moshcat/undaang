@@ -10,7 +10,8 @@ test.describe('FR-003 tema', () => {
     const invitation = await newInvitation(request, token)
     await actAs(page, token)
     await page.goto(`/app/invitations/${invitation.id}/edit`)
-    await page.getByRole('radio', { name: /Royal Navy/ }).click()
+    await page.getByRole('button', { name: /Ganti tema/ }).click()
+    await page.getByRole('dialog').getByRole('button', { name: /Royal Navy/ }).click()
 
     await expect(page.getByText('Hanya pratinjau')).toBeVisible()
     await expect(page.getByRole('button', { name: 'Simpan Pengaturan' })).toBeDisabled()
@@ -49,7 +50,8 @@ test.describe('FR-003 tema', () => {
     const invitation = await newInvitation(request, token, { plan: 'basic', published: true })
     await actAs(page, token)
     await page.goto(`/app/invitations/${invitation.id}/edit`)
-    await page.getByRole('radio', { name: /Classic Ivory/ }).click()
+    await page.getByRole('button', { name: /Ganti tema/ }).click()
+    await page.getByRole('dialog').getByRole('button', { name: /Classic Ivory/ }).click()
     await page
       .locator('#music-upload')
       .setInputFiles({ name: 'lagu.mp3', mimeType: 'audio/mpeg', buffer: WAV })
