@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 import { toast } from 'vue-sonner'
 import {
@@ -17,6 +17,7 @@ import { usePlanError } from '@/composables/usePlanError'
 import { PLAN_LABELS } from '@/lib/labels'
 import { useEditorStore } from '@/stores/editor'
 import { cn } from 'cn'
+import type { AcceptableValue } from 'reka-ui'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -118,6 +119,23 @@ function isThemeLocked(theme: Theme): boolean {
   return tiers ? !tiers.includes(theme.tier) : false
 }
 
+const lockedSelection = computed(() => {
+  const theme = selectedTheme.value
+  if (!theme || theme.id === editor.invitation?.theme_id) return null
+  return isThemeLocked(theme) ? theme : null
+})
+
+function selectTheme(value: AcceptableValue) {
+  if (typeof value !== 'string') return
+  const previousDefault = themeDefaultColor(themeId.value)
+  const nextDefault = themeDefaultColor(value)
+  // A colour the user picked stays; a theme default follows the theme.
+  if (nextDefault && primaryColor.value.toLowerCase() === previousDefault?.toLowerCase()) {
+    primaryColor.value = nextDefault.toLowerCase()
+  }
+  themeId.value = value
+}
+
 const primaryColorError = computed(() => {
   const value = primaryColor.value.trim()
   if (!HEX_COLOR_RE.test(value)) {
@@ -174,6 +192,16 @@ watch(
   { immediate: true },
 )
 
+watch(
+  [themeId, validPickerColor, isDirty],
+  ([id, color, dirty]) => {
+    editor.setThemePreview(dirty ? { themeId: id, primaryColor: color } : null)
+  },
+  { immediate: true },
+)
+
+onBeforeUnmount(() => editor.setThemePreview(null))
+
 function triggerMusicPicker() {
   if (props.disabled || musicLocked.value || uploadingMusic.value) return
   musicInputRef.value?.click()
@@ -229,6 +257,7 @@ function removeMusic() {
 
 async function onSave() {
   if (props.disabled || !editor.invitation || primaryColorError.value || !themeId.value) return
+  if (lockedSelection.value) return
   try {
     await editor.save({
       theme_id: themeId.value,
@@ -279,10 +308,11 @@ async function onSave() {
 
         <RadioGroup
           v-else
-          v-model="themeId"
+          :model-value="themeId"
           :disabled="disabled"
           aria-label="Pilih tema undangan"
           class="grid gap-3 sm:grid-cols-2"
+          @update:model-value="selectTheme"
         >
           <Label
             v-for="theme in themes"
@@ -344,6 +374,24 @@ async function onSave() {
             </div>
           </Label>
         </RadioGroup>
+
+        <Alert v-if="lockedSelection && editor.invitation">
+          <LockIcon aria-hidden="true" />
+          <AlertTitle>Hanya pratinjau</AlertTitle>
+          <AlertDescription class="flex flex-col items-start gap-3">
+            <p>
+              Tema {{ lockedSelection.name }} butuh paket
+              {{ PLAN_LABELS[lockedSelection.tier].label }} untuk disimpan dan diterbitkan.
+            </p>
+            <Button size="sm" variant="outline" as-child>
+              <RouterLink
+                :to="{ name: 'invitation-upgrade', params: { id: editor.invitation.id } }"
+              >
+                Upgrade paket
+              </RouterLink>
+            </Button>
+          </AlertDescription>
+        </Alert>
       </CardContent>
     </Card>
 
@@ -503,7 +551,14 @@ async function onSave() {
       <CardFooter class="justify-end border-t pt-4">
         <Button
           type="submit"
-          :disabled="disabled || editor.saving || uploadingMusic || !!primaryColorError || !themeId"
+          :disabled="
+            disabled ||
+            editor.saving ||
+            uploadingMusic ||
+            !!primaryColorError ||
+            !themeId ||
+            !!lockedSelection
+          "
         >
           <Spinner v-if="editor.saving" />
           Simpan Pengaturan
