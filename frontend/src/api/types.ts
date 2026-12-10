@@ -53,7 +53,11 @@ export type PublicInvitation = {
   og: { title: string; image: string | null }
 }
 export type AdminStats = GetData<'/api/v1/admin/stats'>
-export type AdminOrder = GetData<'/api/v1/admin/orders'>[number]
+/** An order with its `user_id` and `invitation_id` populated by the admin list endpoint. */
+export type AdminOrder = Omit<Order, 'user_id' | 'invitation_id'> & {
+  user_id: Pick<User, 'id' | 'name' | 'email'>
+  invitation_id: Pick<Invitation, 'slug'>
+}
 export type Session = NonNullable<
   paths['/api/v1/auth/login']['post']['responses'][200]['content']['application/json']['data']
 >

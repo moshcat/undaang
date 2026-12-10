@@ -68,6 +68,8 @@ import {
 const TIERS: readonly Plan[] = ['free', 'basic', 'premium']
 const CODE_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/
 const HEX_COLOR_RE = /^#[0-9a-fA-F]{6}$/
+// A literal `//` in a template attribute trips vue-tsc's slot-scope inference, so bind it.
+const PREVIEW_URL_PLACEHOLDER = 'https://...'
 
 const schema = toTypedSchema(
   z.object({
@@ -414,18 +416,15 @@ const onSubmit = handleSubmit(async (form) => {
               </Field>
             </VeeField>
 
-            <VeeField v-slot="{ field, errors }" name="preview_url">
+            <VeeField v-slot="{ componentField, errors }" name="preview_url">
               <Field :data-invalid="errors.length > 0">
                 <FieldLabel for="theme-preview-url">URL Pratinjau (opsional)</FieldLabel>
                 <Input
                   id="theme-preview-url"
-                  :name="field.name"
-                  :model-value="field.value"
+                  v-bind="componentField"
                   type="url"
-                  placeholder="https://..."
+                  :placeholder="PREVIEW_URL_PLACEHOLDER"
                   :aria-invalid="errors.length > 0"
-                  @update:model-value="field.onChange"
-                  @blur="field.onBlur"
                 />
                 <FieldError v-if="errors.length > 0" :errors="errors" />
               </Field>
