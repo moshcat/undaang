@@ -840,6 +840,29 @@
             ],
             "format": "date-time"
           },
+          "rsvp": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "attendance": {
+                "type": "string",
+                "enum": [
+                  "hadir",
+                  "tidak_hadir",
+                  "ragu"
+                ]
+              },
+              "pax": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "attendance",
+              "pax"
+            ]
+          },
           "personal_url": {
             "type": "string"
           },
@@ -864,6 +887,7 @@
           "group",
           "pax_quota",
           "opened_at",
+          "rsvp",
           "personal_url",
           "share_text",
           "createdAt",
@@ -2173,6 +2197,18 @@
             },
             "required": false,
             "name": "opened",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "required": false,
+            "name": "responded",
             "in": "query"
           },
           {

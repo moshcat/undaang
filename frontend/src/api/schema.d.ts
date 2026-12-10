@@ -660,6 +660,7 @@ export interface paths {
                     q?: string;
                     group?: string;
                     opened?: "true" | "false";
+                    responded?: "true" | "false";
                     sort?: "name" | "-name" | "createdAt" | "-createdAt" | "opened_at" | "-opened_at";
                 };
                 header?: never;
@@ -2407,6 +2408,11 @@ export interface components {
             pax_quota: number;
             /** Format: date-time */
             opened_at: string | null;
+            rsvp: {
+                /** @enum {string} */
+                attendance: "hadir" | "tidak_hadir" | "ragu";
+                pax: number;
+            } | null;
             personal_url: string;
             share_text: string;
             /** Format: date-time */

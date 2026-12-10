@@ -15,7 +15,13 @@ import {
   guestUpdateBody,
   listGuestsQuery,
 } from '../schemas/guest'
-import { addGuests, parseGuestCsv, serializeGuest } from '../services/guest'
+import {
+  addGuests,
+  parseGuestCsv,
+  respondedGuestIds,
+  serializeGuest,
+  serializeGuests,
+} from '../services/guest'
 import { assertFeature } from '../services/plan'
 
 const security = [{ bearerAuth: [] }]
@@ -134,11 +140,15 @@ export function guestRoutes() {
   return createRouter()
     .openapi(list, async (c) => {
       const invitation = c.get('invitation')
-      const { page, limit, q, group, opened, sort } = c.req.valid('query')
+      const { page, limit, q, group, opened, responded, sort } = c.req.valid('query')
       const filter: QueryFilter<Guest> = { invitation_id: invitation._id }
       if (q) filter.name = { $regex: escapeRegex(q), $options: 'i' }
       if (group) filter.group = group
       if (opened) filter.opened_at = opened === 'true' ? { $ne: null } : null
+      if (responded) {
+        const ids = await respondedGuestIds(invitation)
+        filter._id = responded === 'true' ? { $in: ids } : { $nin: ids }
+      }
       const [items, total] = await Promise.all([
         GuestModel.find(filter)
           .sort(sort)
@@ -148,7 +158,7 @@ export function guestRoutes() {
       ])
       return c.json(
         {
-          data: items.map((g) => serializeGuest(invitation, g)),
+          data: await serializeGuests(invitation, items),
           meta: pageMeta(page, limit, total),
         },
         200,
@@ -157,7 +167,7 @@ export function guestRoutes() {
     .openapi(create, async (c) => {
       const invitation = c.get('invitation')
       const [guest] = await addGuests(invitation, [c.req.valid('json')])
-      return c.json({ data: serializeGuest(invitation, guest!) }, 201)
+      return c.json({ data: await serializeGuest(invitation, guest!) }, 201)
     })
     .openapi(importCsv, async (c) => {
       const invitation = c.get('invitation')
@@ -171,7 +181,7 @@ export function guestRoutes() {
         {
           data: {
             imported: guests.length,
-            guests: guests.map((g) => serializeGuest(invitation, g)),
+            guests: await serializeGuests(invitation, guests),
           },
         },
         201,
@@ -186,7 +196,7 @@ export function guestRoutes() {
         { returnDocument: 'after', runValidators: true },
       )
       if (!guest) throw notFound('Guest not found')
-      return c.json({ data: serializeGuest(invitation, guest) }, 200)
+      return c.json({ data: await serializeGuest(invitation, guest) }, 200)
     })
     .openapi(remove, async (c) => {
       const invitation = c.get('invitation')
