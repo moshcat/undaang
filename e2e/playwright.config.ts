@@ -37,6 +37,8 @@ export default defineConfig({
       cwd: '../backend',
       url: 'http://localhost:3100/health',
       timeout: 120_000,
+      // Time for the server to remove its database.
+      gracefulShutdown: { signal: 'SIGTERM', timeout: 10_000 },
     },
     {
       command: 'bunx vite --port 5273 --strictPort',

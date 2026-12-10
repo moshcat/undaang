@@ -13,6 +13,14 @@ const SECRET_KEY = 'SK-e2e-secret'
 const replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } })
 const mongoUri = replSet.getUri('undaang-e2e')
 
+// Without this every run leaves its database behind, some 200 MB in /tmp.
+for (const signal of ['SIGTERM', 'SIGINT'] as const) {
+  process.once(signal, async () => {
+    await replSet.stop({ doCleanup: true, force: true })
+    process.exit(0)
+  })
+}
+
 // Bun loads backend/.env on its own, so every variable the app reads is overridden here.
 Object.assign(process.env, {
   NODE_ENV: 'test',
