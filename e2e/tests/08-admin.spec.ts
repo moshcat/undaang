@@ -1,4 +1,5 @@
 import {
+  ADMIN,
   actAs,
   api,
   expect,
@@ -10,6 +11,28 @@ import {
 } from './helpers'
 
 test.describe('FR-010 admin', () => {
+  test('setelah masuk, admin dibawa ke panel admin', async ({ page, request, isMobile }) => {
+    await page.goto('/app/invitations')
+    await page.getByLabel('Email').fill(ADMIN.email)
+    await page.getByLabel('Password').fill(ADMIN.password)
+    await page.getByRole('button', { name: 'Masuk' }).click()
+    await expect(page).toHaveURL(/\/admin\/stats/)
+
+    await page.goto('/app/invitations')
+    if (isMobile) await page.getByRole('button', { name: 'Toggle Sidebar' }).first().click()
+    await page.getByRole('link', { name: 'Panel Admin' }).click()
+    await expect(page).toHaveURL(/\/admin\/stats/)
+
+    // Anyone else gets neither the link nor the page.
+    const { token } = await newAccount(request)
+    await actAs(page, token)
+    await page.goto('/admin/stats')
+    await expect(page).toHaveURL(/\/app\/invitations/)
+    if (isMobile) await page.getByRole('button', { name: 'Toggle Sidebar' }).first().click()
+    await expect(page.getByRole('link', { name: 'Riwayat Transaksi' })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Panel Admin' })).toBeHidden()
+  })
+
   test('statistik dan daftar transaksi', async ({ page, request }) => {
     const { token } = await newAccount(request)
     await newInvitation(request, token, { plan: 'premium' })

@@ -11,6 +11,8 @@ export const useAuthStore = defineStore('auth', () => {
 
   const isLoggedIn = computed(() => token.value !== null)
   const isAdmin = computed(() => user.value?.role === 'admin')
+  /** Route name of the page to land on after logging in. */
+  const homeRoute = computed(() => (isAdmin.value ? 'admin-stats' : 'invitations'))
 
   function startSession(session: Session) {
     token.value = session.token
@@ -49,5 +51,5 @@ export const useAuthStore = defineStore('auth', () => {
     }
   }
 
-  return { token, user, isLoggedIn, isAdmin, login, register, logout, restore }
+  return { token, user, isLoggedIn, isAdmin, homeRoute, login, register, logout, restore }
 })

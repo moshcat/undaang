@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, shallowRef } from 'vue'
+import { useRouter } from 'vue-router'
 import { api, unwrap } from '@/api/client'
 import { toUserMessage } from '@/api/errors'
 import type { Theme } from '@/api/types'
@@ -18,7 +19,8 @@ const themes = ref<Theme[]>([])
 const loading = shallowRef(true)
 const error = shallowRef<string | null>(null)
 
-const ctaTo = computed(() => (auth.isLoggedIn ? '/app/invitations' : '/register'))
+const router = useRouter()
+const ctaTo = computed(() => (auth.isLoggedIn ? router.resolve({ name: auth.homeRoute }).path : '/register'))
 
 async function loadThemes() {
   loading.value = true

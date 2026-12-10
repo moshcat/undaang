@@ -3,6 +3,7 @@
 import type { SidebarProps } from '@/components/ui/sidebar'
 import type { NavAction, NavItem } from './types'
 import { RouterLink } from 'vue-router'
+import { Badge } from '@/components/ui/badge'
 import {
   Sidebar,
   SidebarContent,
@@ -28,7 +29,7 @@ const props = defineProps<
           <SidebarMenuButton as-child class="data-[slot=sidebar-menu-button]:p-1.5!">
             <RouterLink :to="props.area === 'admin' ? '/admin' : '/app'">
               <span class="text-base font-semibold text-primary">undaang</span>
-              <span v-if="props.area === 'admin'" class="text-xs text-muted-foreground">admin</span>
+              <Badge v-if="props.area === 'admin'">Admin</Badge>
             </RouterLink>
           </SidebarMenuButton>
         </SidebarMenuItem>
