@@ -1,14 +1,16 @@
 <script setup lang="ts">
-import { shallowRef, watch } from 'vue'
+import { computed, shallowRef, watch } from 'vue'
 import { Field as VeeField, useForm } from 'vee-validate'
 import { toTypedSchema } from '@vee-validate/zod'
 import { toast } from 'vue-sonner'
 import { z } from 'zod'
-import { LockIcon } from '@lucide/vue'
+import { ChevronRightIcon } from '@lucide/vue'
 import { api, unwrap } from '@/api/client'
 import { ApiError, fieldErrors, toUserMessage } from '@/api/errors'
 import type { Theme } from '@/api/types'
 import { PLAN_LABELS } from '@/lib/labels'
+import ThemeCatalogDialog from '@/components/themes/ThemeCatalogDialog.vue'
+import ThemeThumbnail from '@/components/themes/ThemeThumbnail.vue'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
@@ -27,8 +29,6 @@ import {
   InputGroupInput,
   InputGroupText,
 } from '@/components/ui/input-group'
-import { Label } from '@/components/ui/label'
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Spinner } from '@/components/ui/spinner'
 
@@ -85,6 +85,9 @@ watch(
 const themes = shallowRef<Theme[]>([])
 const themesLoading = shallowRef(false)
 const themesError = shallowRef<string | null>(null)
+const catalogOpen = shallowRef(false)
+
+const selectedTheme = computed(() => themes.value.find((theme) => theme.id === values.theme_id))
 
 async function loadThemes() {
   themesLoading.value = true
@@ -104,6 +107,7 @@ async function loadThemes() {
 watch(
   () => props.open,
   (open) => {
+    catalogOpen.value = false
     if (!open) return
     resetForm()
     void loadThemes()
@@ -178,7 +182,7 @@ const onSubmit = handleSubmit(async (form) => {
             </Field>
           </VeeField>
 
-          <VeeField v-slot="{ field, errors }" name="theme_id">
+          <VeeField v-slot="{ errors }" name="theme_id">
             <Field :data-invalid="!!errors.length">
               <FieldLabel id="theme-label">Tema</FieldLabel>
 
@@ -204,51 +208,38 @@ const onSubmit = handleSubmit(async (form) => {
                 Belum ada tema aktif. Coba lagi nanti.
               </p>
 
-              <RadioGroup
+              <Button
                 v-else
-                :model-value="field.value"
-                aria-labelledby="theme-label"
-                class="grid gap-2"
-                @update:model-value="field.onChange"
+                type="button"
+                variant="outline"
+                aria-labelledby="theme-label theme-button"
+                aria-haspopup="dialog"
+                class="h-auto w-full justify-start gap-3 rounded-2xl p-3 text-left"
+                @click="catalogOpen = true"
               >
-                <Label
-                  v-for="theme in themes"
-                  :key="theme.id"
-                  :for="`theme-${theme.id}`"
-                  class="flex items-center gap-3 rounded-2xl border p-3 text-sm font-normal select-none"
-                  :class="[
-                    field.value === theme.id ? 'border-primary bg-primary/5' : 'border-border',
-                    theme.tier === 'free' ? 'cursor-pointer' : 'cursor-not-allowed opacity-60',
-                  ]"
+                <span
+                  v-if="selectedTheme"
+                  class="aspect-3/4 w-24 shrink-0 overflow-hidden rounded-xl border"
                 >
-                  <RadioGroupItem
-                    :id="`theme-${theme.id}`"
-                    :value="theme.id"
-                    :disabled="theme.tier !== 'free'"
-                  />
-                  <span class="flex min-w-0 flex-1 items-center justify-between gap-2">
-                    <span class="truncate">{{ theme.name }}</span>
+                  <ThemeThumbnail :theme="selectedTheme" />
+                </span>
+                <span id="theme-button" class="flex min-w-0 flex-1 flex-col items-start gap-1.5">
+                  <template v-if="selectedTheme">
+                    <span class="max-w-full truncate">{{ selectedTheme.name }}</span>
                     <Badge
-                      :variant="PLAN_LABELS[theme.tier].variant"
-                      :class="PLAN_LABELS[theme.tier].class"
+                      :variant="PLAN_LABELS[selectedTheme.tier].variant"
+                      :class="PLAN_LABELS[selectedTheme.tier].class"
                     >
-                      {{ PLAN_LABELS[theme.tier].label }}
+                      {{ PLAN_LABELS[selectedTheme.tier].label }}
                     </Badge>
+                  </template>
+                  <span class="font-normal text-muted-foreground">
+                    {{ selectedTheme ? 'Ganti tema' : 'Pilih tema' }}
                   </span>
-                  <LockIcon
-                    v-if="theme.tier !== 'free'"
-                    class="size-4 shrink-0 text-muted-foreground"
-                    aria-hidden="true"
-                  />
-                  <span v-if="theme.tier !== 'free'" class="sr-only">
-                    Terkunci, butuh paket berbayar
-                  </span>
-                </Label>
-              </RadioGroup>
+                </span>
+                <ChevronRightIcon class="text-muted-foreground" aria-hidden="true" />
+              </Button>
 
-              <FieldDescription>
-                Tema Basic dan Premium terkunci sampai undangan di-upgrade.
-              </FieldDescription>
               <FieldError :errors="errors" />
             </Field>
           </VeeField>
@@ -305,6 +296,14 @@ const onSubmit = handleSubmit(async (form) => {
           </Button>
         </DialogFooter>
       </form>
+
+      <ThemeCatalogDialog
+        v-model:open="catalogOpen"
+        :themes="themes"
+        :selected-id="values.theme_id ?? ''"
+        :allowed-tiers="['free']"
+        @pick="setFieldValue('theme_id', $event)"
+      />
     </DialogContent>
   </Dialog>
 </template>

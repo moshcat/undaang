@@ -9,7 +9,21 @@ test.describe('FR-002, FR-004 undangan', () => {
     await page.getByRole('button', { name: 'Buat undangan' }).click()
     await page.getByLabel('Alamat undangan').pressSequentially(slug)
     await expect(page.getByLabel('Alamat undangan')).toHaveValue(slug)
-    await page.getByRole('radio', { name: /Rustic Sage/ }).click()
+    await page.getByRole('button', { name: /Ganti tema/ }).click()
+    const catalog = page.getByRole('dialog', { name: 'Pilih Tema' })
+    // The admin tests add themes of their own while this one runs.
+    const cards = catalog
+      .getByRole('listitem')
+      .filter({ hasText: /Rustic Sage|Classic Ivory|Royal Navy/ })
+    await expect(cards).toHaveText([/Rustic Sage/, /Classic Ivory/, /Royal Navy/])
+    await expect(catalog.getByRole('button', { name: /Royal Navy/ })).toBeDisabled()
+    await catalog.getByRole('combobox', { name: 'Urutkan tema' }).click()
+    await page.getByRole('option', { name: 'Premium dulu' }).click()
+    await expect(cards).toHaveText([/Royal Navy/, /Classic Ivory/, /Rustic Sage/])
+    await catalog.getByRole('button', { name: /Rustic Sage/ }).click()
+    await expect(catalog).toBeHidden()
+    // The address typed before opening the catalogue is still there.
+    await expect(page.getByLabel('Alamat undangan')).toHaveValue(slug)
     await page.getByLabel(/Nama mempelai pria/).fill('Raka Pratama')
     await page.getByRole('dialog').getByRole('button', { name: 'Buat undangan' }).click()
     await expect(page).toHaveURL(/\/edit/)
