@@ -243,7 +243,8 @@ const onSubmit = handleSubmit(async (form) => {
               </FieldSet>
             </VeeField>
 
-            <VeeField v-if="showPax" v-slot="{ field, errors }" name="pax">
+            <!-- Without keep-value, hiding this field drops `pax` and validation then fails out of sight. -->
+            <VeeField v-if="showPax" v-slot="{ field, errors }" name="pax" keep-value>
               <Field :data-invalid="!!errors.length">
                 <FieldLabel for="rsvp-pax">Jumlah orang</FieldLabel>
                 <Select
