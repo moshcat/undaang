@@ -1,12 +1,19 @@
 # Membuat tema undangan
 
-Satu tema adalah **satu file CSS** ditambah gambar dan font yang dipakainya. RSVP, musik, hitung mundur, dan galeri tetap berjalan sendiri; CSS hanya mengubah tampilannya. Contoh lengkapnya ada di [`biru-samudra/`](biru-samudra/).
+Ada dua cara membuat tema:
+
+| | File | Contoh |
+| --- | --- | --- |
+| **Ganti tampilan** | `tema.css` | [`biru-samudra/`](biru-samudra/) |
+| **Ganti tampilan dan susunan** | `tema.css` + `tema.html` | [`kabar-bahagia/`](kabar-bahagia/) |
+
+Gambar dan font ikut dalam folder yang sama. RSVP, musik, hitung mundur, dan galeri tetap berjalan sendiri di keduanya.
 
 ## Cara memasang
 
 1. Masuk sebagai admin, buka **Tema** → **Tambah Tema**.
 2. Isi kode, nama, paket, dan warna utama.
-3. Di **Desain tema**, pilih file CSS **bersama semua gambar dan fontnya sekaligus**.
+3. Di **Desain tema**, pilih **semua file di folder temanya sekaligus**.
 4. Periksa pratinjaunya, lalu simpan.
 
 Untuk menggantinya, buka **Edit** lalu pilih file yang baru.
@@ -20,7 +27,66 @@ Untuk menggantinya, buka **Edit** lalu pilih file yang baru.
 - Rancang untuk layar HP. Lebar undangan paling besar 448px.
 - Pakai gambar dan font yang boleh dipakai.
 
+## Menyusun sendiri dengan `tema.html`
+
+Tulis isi halamannya saja, tanpa `<html>` atau `<body>`:
+
+```html
+<header class="sampul">
+  <img src="bingkai.svg" alt="">
+  <h1>{{pria}} &amp; {{wanita}}</h1>
+  <p data-jika="tamu">Kepada Yth. {{tamu}}</p>
+  <div data-fitur="buka"></div>
+</header>
+
+<section>
+  <article data-ulang="acara">
+    <h2>{{nama}}</h2>
+    <p>{{hari}}, {{tanggal}}, pukul {{jam}}</p>
+    <p>{{tempat}}</p>
+  </article>
+</section>
+
+<div data-fitur="rsvp"></div>
+```
+
+- **Elemen pertama adalah sampul.** Elemen lain baru tampil setelah tombol Buka Undangan diklik.
+- **`data-fitur="rsvp"` wajib ada.** Tanpa itu tema ditolak.
+- Susunan, jumlah bagian, dan nama kelas bebas.
+- Gaya ditulis di `tema.css`, bukan di `<style>`. Skrip dan formulir buatan sendiri dibuang otomatis.
+
+### `data-fitur`: fitur undaang
+
+`buka`, `mempelai`, `hitung-mundur`, `acara`, `galeri`, `cerita`, `amplop`, `rsvp`, `ucapan`
+
+Fitur membawa judul sendiri. Kalau sudah membuat judul, sembunyikan dengan `[data-fitur] .inv-head { display: none }`.
+
+### `{{nama}}`: data pasangan
+
+| Data | Nama |
+| --- | --- |
+| Mempelai | `pria`, `pria_lengkap`, `pria_ortu`, `pria_inisial`, `pria_foto`, dan yang sama untuk `wanita` |
+| Acara pertama | `tanggal`, `hari`, `tgl`, `bulan`, `tahun`, `jam`, `nama_tempat` |
+| Foto galeri | `foto1` sampai `foto12`. Kalau fotonya kurang, diulang dari awal |
+| Tamu | `tamu` |
+
+### `data-ulang`: daftar
+
+| Daftar | Nama di dalamnya |
+| --- | --- |
+| `acara` | `nama`, `tempat`, `alamat`, `peta`, `tanggal`, `hari`, `tgl`, `bulan`, `tahun`, `jam` |
+| `cerita` | `judul`, `isi`, `tanggal` |
+| `galeri` | `foto`, `keterangan` |
+| `amplop` | `bank`, `nomor`, `pemilik` |
+
+### `data-jika`: tampil kalau ada isinya
+
+Isi dengan nama daftar, nama data, atau `ucapan`. Contohnya `<section data-jika="cerita">` hilang kalau pasangan belum menulis cerita.
+
 ## Nama bagian
+
+Berlaku untuk tema yang hanya memakai `tema.css`, dan untuk isi fitur di `tema.html`.
+
 
 | Kelas | Bagian |
 | --- | --- |
@@ -39,7 +105,7 @@ Untuk menggantinya, buka **Edit** lalu pilih file yang baru.
 
 Di dalam bagian: `.inv-head` (kepala), `.inv-eyebrow` (tulisan kecil), `.inv-title` (judul), dan `.inv-card` (kartu).
 
-## Data pasangan
+## Variabel CSS
 
 | Variabel | Isi |
 | --- | --- |
@@ -61,8 +127,8 @@ Warna dasar juga variabel: `--background`, `--foreground`, `--card`, `--muted`, 
 
 ## Meminta AI membuatkan tema
 
-Kirim gambar referensi, isi file ini, dan `biru-samudra/tema.css`, lalu minta: _"Buat tema.css baru dengan gaya gambar ini. Ikuti aturan dan nama kelas di README."_
+Kirim gambar referensi, isi file ini, serta `tema.html` dan `tema.css` dari `kabar-bahagia/`, lalu minta: _"Buat tema.html dan tema.css baru dengan gaya dan susunan gambar ini. Ikuti semua aturan di README."_
 
 ## Lisensi
 
-Font di `biru-samudra/` (Great Vibes, Italiana, Quicksand) memakai SIL Open Font License. Bunga dan tepi sobeknya dibuat untuk proyek ini.
+Semua font (Great Vibes, Italiana, Quicksand, UnifrakturCook, Playfair Display, Lora) memakai SIL Open Font License. Ornamennya dibuat untuk proyek ini.
