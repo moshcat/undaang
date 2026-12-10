@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, watch } from 'vue'
+import { computed, shallowRef, useTemplateRef, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 import { toTypedSchema } from '@vee-validate/zod'
 import { Field as VeeField, useFieldArray, useForm } from 'vee-validate'
@@ -9,11 +9,14 @@ import {
   CreditCardIcon,
   LockIcon,
   PlusIcon,
+  QrCodeIcon,
   SparklesIcon,
   Trash2Icon,
+  UploadIcon,
 } from '@lucide/vue'
 import { fieldErrors, toUserMessage } from '@/api/errors'
 import type { Invitation, UpdateInvitationBody } from '@/api/types'
+import { uploadFile } from '@/api/upload'
 import { usePlanError } from '@/composables/usePlanError'
 import { useEditorStore } from '@/stores/editor'
 import { Button } from '@/components/ui/button'
@@ -36,6 +39,7 @@ import {
 } from '@/components/ui/empty'
 import {
   Field,
+  FieldDescription,
   FieldError,
   FieldGroup,
   FieldLabel,
@@ -48,6 +52,8 @@ const props = defineProps<{ disabled?: boolean }>()
 const MAX_GIFT_ACCOUNTS = 5
 const MAX_BANK_LENGTH = 50
 const MAX_ACCOUNT_NAME_LENGTH = 100
+const ALLOWED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp'])
+const MAX_QRIS_BYTES = 5 * 1024 * 1024
 const ACCOUNT_NO_RE = /^[0-9 -]{4,40}$/
 
 type GiftAccountFormItem = {
@@ -113,10 +119,21 @@ const { handleSubmit, isSubmitting, meta, resetForm, setErrors } = useForm<{
 
 const { fields, push, remove } = useFieldArray<GiftAccountFormItem>('gift_accounts')
 
+const qrisUrl = shallowRef<string | null>(null)
+const qrisError = shallowRef<string | null>(null)
+const uploadingQris = shallowRef(false)
+const qrisInputRef = useTemplateRef<HTMLInputElement>('qrisInput')
+
+const isDirty = computed(
+  () => meta.value.dirty || qrisUrl.value !== (editor.invitation?.gift_qris_url ?? null),
+)
+
 watch(
   () => editor.invitation,
   (inv) => {
     if (!inv) return
+    qrisUrl.value = inv.gift_qris_url
+    qrisError.value = null
     resetForm({
       values: {
         gift_accounts: inv.gift_accounts.map(fromInvitationGift),
@@ -127,7 +144,7 @@ watch(
 )
 
 watch(
-  () => meta.value.dirty && !isLocked.value,
+  () => isDirty.value && !isLocked.value,
   (dirty) => {
     editor.setDirty(dirty)
   },
@@ -137,6 +154,34 @@ watch(
 function addAccount() {
   if (props.disabled || isLocked.value || fields.value.length >= MAX_GIFT_ACCOUNTS) return
   push(emptyGiftAccount())
+}
+
+async function onQrisSelected(event: Event) {
+  const input = event.target as HTMLInputElement
+  const file = input.files?.[0]
+  input.value = ''
+  const inv = editor.invitation
+  if (!file || !inv) return
+
+  qrisError.value = null
+  if (!ALLOWED_IMAGE_TYPES.has(file.type)) {
+    qrisError.value = 'Format gambar harus JPG, PNG, atau WebP.'
+    return
+  }
+  if (file.size > MAX_QRIS_BYTES) {
+    qrisError.value = 'Ukuran gambar maksimal 5 MB.'
+    return
+  }
+
+  uploadingQris.value = true
+  try {
+    qrisUrl.value = await uploadFile(inv.id, 'qris', file)
+    toast.success('QRIS diunggah. Klik Simpan untuk menerapkan.')
+  } catch (err) {
+    if (!handlePlanError(err, inv.id)) toast.error(toUserMessage(err))
+  } finally {
+    uploadingQris.value = false
+  }
 }
 
 const onSubmit = handleSubmit(async (form) => {
@@ -150,8 +195,8 @@ const onSubmit = handleSubmit(async (form) => {
   )
 
   try {
-    await editor.save({ gift_accounts: payload })
-    toast.success('Daftar rekening tersimpan.')
+    await editor.save({ gift_accounts: payload, gift_qris_url: qrisUrl.value })
+    toast.success('Amplop digital tersimpan.')
   } catch (err) {
     const errors = fieldErrors(err)
     if (Object.keys(errors).length > 0) {
@@ -303,11 +348,66 @@ const onSubmit = handleSubmit(async (form) => {
       </Card>
     </div>
 
+    <Card>
+      <CardHeader>
+        <CardTitle class="text-base">QRIS</CardTitle>
+        <CardDescription>Tamu dapat memindai kode ini dari halaman undangan.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <Field :data-invalid="!!qrisError">
+          <input
+            id="gift-qris"
+            ref="qrisInput"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            class="sr-only"
+            aria-label="Unggah gambar QRIS"
+            tabindex="-1"
+            :disabled="disabled || uploadingQris"
+            @change="onQrisSelected"
+          />
+          <img
+            v-if="qrisUrl"
+            :src="qrisUrl"
+            alt="Kode QRIS tersimpan"
+            class="max-w-48 rounded-xl border object-contain"
+          />
+          <div class="flex flex-wrap gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              :disabled="disabled || uploadingQris"
+              @click="qrisInputRef?.click()"
+            >
+              <Spinner v-if="uploadingQris" data-icon="inline-start" />
+              <UploadIcon v-else-if="qrisUrl" data-icon="inline-start" />
+              <QrCodeIcon v-else data-icon="inline-start" />
+              {{ qrisUrl ? 'Ganti QRIS' : 'Unggah QRIS' }}
+            </Button>
+            <Button
+              v-if="qrisUrl"
+              type="button"
+              variant="ghost"
+              size="sm"
+              :disabled="disabled || uploadingQris"
+              @click="qrisUrl = null"
+            >
+              <Trash2Icon data-icon="inline-start" />
+              Hapus QRIS
+            </Button>
+          </div>
+          <FieldDescription>Format JPG, PNG, atau WebP, maksimal 5 MB.</FieldDescription>
+          <FieldError v-if="qrisError" :errors="[qrisError]" />
+        </Field>
+      </CardContent>
+    </Card>
+
     <div class="flex items-center justify-end gap-3 border-t pt-4">
-      <p v-if="meta.dirty" class="text-xs text-muted-foreground">Ada perubahan belum disimpan</p>
-      <Button type="submit" :disabled="disabled || isSubmitting || editor.saving">
+      <p v-if="isDirty" class="text-xs text-muted-foreground">Ada perubahan belum disimpan</p>
+      <Button type="submit" :disabled="disabled || isSubmitting || uploadingQris || editor.saving">
         <Spinner v-if="isSubmitting || editor.saving" data-icon="inline-start" />
-        Simpan Rekening
+        Simpan Amplop Digital
       </Button>
     </div>
   </form>

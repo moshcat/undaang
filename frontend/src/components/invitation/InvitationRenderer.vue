@@ -108,7 +108,11 @@ function addWish(wish: PublicRsvp) {
 
         <Stories :stories="invitation.stories" :variant="variant" />
 
-        <Gifts :accounts="invitation.gift_accounts" :variant="variant" />
+        <Gifts
+          :accounts="invitation.gift_accounts"
+          :qris-url="invitation.gift_qris_url"
+          :variant="variant"
+        />
 
         <RsvpForm
           :slug="invitation.slug"

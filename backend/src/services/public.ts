@@ -62,6 +62,7 @@ export async function openInvitation(slug: string, code: string | undefined) {
     gallery: gallery.map((g) => ({ url: g.url, caption: g.caption, order: g.order })),
     stories: json.stories,
     gift_accounts: plan.giftAccounts ? json.gift_accounts : [],
+    gift_qris_url: plan.giftAccounts ? invitation.gift_qris_url : null,
     settings: {
       primary_color: settings?.primary_color ?? theme?.defaults?.primary_color ?? null,
       music_url: plan.music ? (settings?.music_url ?? null) : null,

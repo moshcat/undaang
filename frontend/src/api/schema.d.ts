@@ -2257,6 +2257,7 @@ export interface components {
                 account_no: string;
                 account_name: string;
             }[];
+            gift_qris_url: string | null;
             settings: {
                 primary_color: string | null;
                 music_url: string | null;
@@ -2387,6 +2388,8 @@ export interface components {
                 account_no: string;
                 account_name: string;
             }[];
+            /** Format: uri */
+            gift_qris_url?: string | null;
             settings?: {
                 /** @example #8a9a5b */
                 primary_color?: string | null;
@@ -2479,7 +2482,7 @@ export interface components {
             /** @example 6500a1b2c3d4e5f678905678 */
             invitation_id: string;
             /** @enum {string} */
-            kind: "gallery" | "couple" | "music";
+            kind: "gallery" | "couple" | "qris" | "music";
             content_type: string;
             /** @description File size in bytes */
             size: number;

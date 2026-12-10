@@ -65,10 +65,12 @@ describe('GET /public/invitations/:slug', () => {
   it('hides gift accounts and music the plan does not include', async () => {
     const invitation = await published()
     invitation.set('gift_accounts', [{ bank: 'BCA', account_no: '123456', account_name: 'Raka' }])
+    invitation.set('gift_qris_url', 'https://media.test.local/qris.png')
     invitation.set('settings.music_url', 'https://media.test.local/song.mp3')
     await invitation.save()
     const res = await api.get(pageUrl(invitation.slug))
     expect(res.json.data.gift_accounts).toEqual([])
+    expect(res.json.data.gift_qris_url).toBeNull()
     expect(res.json.data.settings.music_url).toBeNull()
   })
 

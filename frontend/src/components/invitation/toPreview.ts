@@ -17,6 +17,7 @@ export function toPreview(invitation: Invitation, theme: Theme | undefined): Pub
     gallery,
     stories: invitation.stories,
     gift_accounts: invitation.limits.gift_accounts ? invitation.gift_accounts : [],
+    gift_qris_url: invitation.limits.gift_accounts ? invitation.gift_qris_url : null,
     settings: invitation.settings,
     watermark: invitation.limits.watermark,
     guest: { name: 'Nama Tamu', group: null, pax_quota: 2 },

@@ -75,6 +75,7 @@ export const updateInvitationBody = z
     gallery: z.array(galleryItem).max(50).optional(),
     stories: z.array(story).max(20).optional(),
     gift_accounts: z.array(giftAccount).max(5).optional(),
+    gift_qris_url: httpUrl.nullable().optional(),
     settings: settings.optional(),
   })
   .openapi('UpdateInvitationBody')
@@ -120,6 +121,7 @@ export const invitationSchema = z
     gift_accounts: z.array(
       z.object({ bank: z.string(), account_no: z.string(), account_name: z.string() }),
     ),
+    gift_qris_url: z.string().nullable(),
     settings: z.object({
       primary_color: z.string().nullable(),
       music_url: z.string().nullable(),

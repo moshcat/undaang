@@ -46,6 +46,7 @@ export type PublicInvitation = {
   gallery: Invitation['gallery']
   stories: Invitation['stories']
   gift_accounts: Invitation['gift_accounts']
+  gift_qris_url: Invitation['gift_qris_url']
   settings: Invitation['settings']
   watermark: boolean
   guest: { name: string; group: string | null; pax_quota: number } | null

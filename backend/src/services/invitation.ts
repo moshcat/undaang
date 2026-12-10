@@ -79,6 +79,10 @@ export async function applyUpdate(invitation: InvitationDoc, body: UpdateBody) {
     if (body.gift_accounts.length > 0) assertFeature(plan, 'giftAccounts')
     invitation.set('gift_accounts', body.gift_accounts)
   }
+  if (body.gift_qris_url !== undefined) {
+    if (body.gift_qris_url) assertFeature(plan, 'giftAccounts')
+    invitation.set('gift_qris_url', body.gift_qris_url)
+  }
   if (body.settings) {
     const { primary_color, music_url, show_wishes } = body.settings
     if (music_url) assertFeature(plan, 'music')

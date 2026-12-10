@@ -373,6 +373,12 @@
               ]
             }
           },
+          "gift_qris_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "settings": {
             "type": "object",
             "properties": {
@@ -470,6 +476,7 @@
           "gallery",
           "stories",
           "gift_accounts",
+          "gift_qris_url",
           "settings",
           "view_count",
           "limits",
@@ -766,6 +773,13 @@
               ]
             },
             "maxItems": 5
+          },
+          "gift_qris_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
           },
           "settings": {
             "type": "object",
@@ -1134,6 +1148,7 @@
             "enum": [
               "gallery",
               "couple",
+              "qris",
               "music"
             ]
           },
