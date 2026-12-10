@@ -1,6 +1,6 @@
 import { badRequest, gone, notFound } from '../lib/errors'
 import { GuestModel, InvitationModel, RsvpModel, ThemeModel, type InvitationDoc } from '../models'
-import { themeCssUrl, type Tier } from '../models/theme'
+import { themeCssUrl, themeHtmlUrl, type Tier } from '../models/theme'
 import { isExpired, rules } from './plan'
 
 const WISHES_ON_PAGE = 20
@@ -77,6 +77,7 @@ export async function openInvitation(slug: string, code: string | undefined) {
           name: theme.name,
           defaults: theme.defaults,
           css_url: themeCssUrl(theme),
+          html_url: themeHtmlUrl(theme),
         }
       : null,
     couple: json.couple,

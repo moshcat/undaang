@@ -3,7 +3,7 @@ import { conflict, notFound } from '../lib/errors'
 import { createRouter } from '../lib/router'
 import { requireAuth, requireRole } from '../middlewares/auth'
 import { ThemeModel } from '../models'
-import { type ThemeDoc, themeCssUrl } from '../models/theme'
+import { type ThemeDoc, themeCssUrl, themeHtmlUrl } from '../models/theme'
 import { dataOf, errors, json, objectId, tier } from '../schemas/common'
 import { themeBody, themeSchema, themeUpdateBody } from '../schemas/theme'
 
@@ -11,13 +11,23 @@ function serializeTheme(theme: ThemeDoc) {
   const json = theme.toJSON() as Record<string, unknown>
   delete json.css
   delete json.css_updated_at
-  return { ...json, css_url: themeCssUrl(theme) } as unknown as z.infer<typeof themeSchema>
+  delete json.html
+  delete json.html_updated_at
+  return {
+    ...json,
+    css_url: themeCssUrl(theme),
+    html_url: themeHtmlUrl(theme),
+  } as unknown as z.infer<typeof themeSchema>
 }
 
-/** Sets the stylesheet's version whenever the stylesheet itself is sent. */
-function withCssVersion<T extends { css?: string | null }>(body: T) {
-  if (body.css === undefined) return body
-  return { ...body, css_updated_at: body.css === null ? null : new Date() }
+/** Sets the version of the stylesheet and the layout whenever they are sent. */
+function withVersions<T extends { css?: string | null; html?: string | null }>(body: T) {
+  const now = new Date()
+  return {
+    ...body,
+    ...(body.css !== undefined && { css_updated_at: body.css === null ? null : now }),
+    ...(body.html !== undefined && { html_updated_at: body.html === null ? null : now }),
+  }
 }
 
 const listThemes = createRoute({
@@ -41,6 +51,18 @@ const themeCss = createRoute({
   },
 })
 
+const themeHtml = createRoute({
+  method: 'get',
+  path: '/{id}/html',
+  tags: ['Themes'],
+  summary: 'Layout template of a theme',
+  request: { params: z.object({ id: objectId }), query: z.object({ v: z.string().optional() }) },
+  responses: {
+    200: { content: { 'text/plain': { schema: z.string() } }, description: 'Template' },
+    404: errors[404],
+  },
+})
+
 export function themeRoutes() {
   return createRouter()
     .openapi(listThemes, async (c) => {
@@ -57,6 +79,15 @@ export function themeRoutes() {
       return c.body(theme.css, 200, {
         'Content-Type': 'text/css; charset=utf-8',
         // The URL carries a version, so a changed stylesheet has another address.
+        'Cache-Control': 'public, max-age=31536000, immutable',
+      })
+    })
+    .openapi(themeHtml, async (c) => {
+      const theme = await ThemeModel.findById(c.req.valid('param').id).select('+html')
+      if (!theme?.html) throw notFound('This theme has no layout')
+      return c.body(theme.html, 200, {
+        // Never as HTML: opened on its own it must not become a page of this site.
+        'Content-Type': 'text/plain; charset=utf-8',
         'Cache-Control': 'public, max-age=31536000, immutable',
       })
     })
@@ -102,7 +133,7 @@ export function adminThemeRoutes() {
     .openapi(createTheme, async (c) => {
       const body = c.req.valid('json')
       if (await ThemeModel.exists({ code: body.code })) throw conflict('Theme code already exists')
-      const theme = await ThemeModel.create(withCssVersion(body))
+      const theme = await ThemeModel.create(withVersions(body))
       return c.json({ data: serializeTheme(theme) }, 201)
     })
     .openapi(updateTheme, async (c) => {
@@ -111,7 +142,7 @@ export function adminThemeRoutes() {
       if (body.code && (await ThemeModel.exists({ code: body.code, _id: { $ne: id } }))) {
         throw conflict('Theme code already exists')
       }
-      const theme = await ThemeModel.findByIdAndUpdate(id, withCssVersion(body), {
+      const theme = await ThemeModel.findByIdAndUpdate(id, withVersions(body), {
         returnDocument: 'after',
         runValidators: true,
       })

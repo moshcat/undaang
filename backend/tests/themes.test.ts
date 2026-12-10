@@ -77,6 +77,34 @@ describe('admin theme management', () => {
     expect((await createApp().request(css_url)).status).toBe(404)
   })
 
+  it('serves the layout of a theme as plain text', async () => {
+    const { token } = await createUser({ role: 'admin' })
+    const html = '<header><h1>{{pria}}</h1></header><div data-fitur="rsvp"></div>'
+    const created = await api.post('/api/v1/admin/themes', { token, body: { ...body, html } })
+    expect(created.status).toBe(201)
+    expect(created.json.data.html).toBeUndefined()
+    expect(created.json.data.css_url).toBeNull()
+    const served = await createApp().request(created.json.data.html_url)
+    expect(served.headers.get('content-type')).toStartWith('text/plain')
+    expect(served.headers.get('x-content-type-options')).toBe('nosniff')
+    expect(await served.text()).toBe(html)
+
+    const path = `/api/v1/admin/themes/${created.json.data.id}`
+    const removed = await api.put(path, { token, body: { html: null } })
+    expect(removed.json.data.html_url).toBeNull()
+  })
+
+  it.each([
+    '<script>alert(1)</script>',
+    '<img src="x" onerror="alert(1)">',
+    '<a href="javascript:alert(1)">x</a>',
+    '<iframe src="https://contoh.com"></iframe>',
+  ])('rejects a layout that can run code: %s', async (html) => {
+    const { token } = await createUser({ role: 'admin' })
+    const res = await api.post('/api/v1/admin/themes', { token, body: { ...body, html } })
+    expect(res.status).toBe(400)
+  })
+
   it.each([
     "@import 'https://contoh.com/a.css';",
     '.a { background: url(https://contoh.com/a.png) }',

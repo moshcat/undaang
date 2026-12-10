@@ -16,6 +16,9 @@ const themeSchema = new Schema(
     // Can be large, so it is only read by the route that serves it.
     css: { type: String, default: null, select: false },
     css_updated_at: { type: Date, default: null },
+    // A layout of the theme's own, in place of the app's sections.
+    html: { type: String, default: null, select: false },
+    html_updated_at: { type: Date, default: null },
     is_active: { type: Boolean, default: true },
   },
   { timestamps: true },
@@ -25,6 +28,12 @@ const themeSchema = new Schema(
 export function themeCssUrl(theme: { id?: string; css_updated_at?: Date | null }) {
   if (!theme.css_updated_at) return null
   return `/api/v1/themes/${theme.id}/css?v=${theme.css_updated_at.getTime()}`
+}
+
+/** Where the theme's layout is served, null when it uses the app's sections. */
+export function themeHtmlUrl(theme: { id?: string; html_updated_at?: Date | null }) {
+  if (!theme.html_updated_at) return null
+  return `/api/v1/themes/${theme.id}/html?v=${theme.html_updated_at.getTime()}`
 }
 
 export type Theme = InferSchemaType<typeof themeSchema>

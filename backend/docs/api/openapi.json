@@ -144,6 +144,13 @@
             ],
             "description": "Path of the stylesheet, null for a built-in look"
           },
+          "html_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Path of the theme's own layout, null for the app's sections"
+          },
           "is_active": {
             "type": "boolean"
           },
@@ -164,6 +171,7 @@
           "preview_url",
           "defaults",
           "css_url",
+          "html_url",
           "is_active",
           "createdAt",
           "updatedAt"
@@ -1431,6 +1439,15 @@
             "maxLength": 1000000,
             "description": "Null removes the stylesheet"
           },
+          "html": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 1000000,
+            "description": "Null removes the layout"
+          },
           "is_active": {
             "type": "boolean"
           }
@@ -1497,6 +1514,15 @@
             "minLength": 1,
             "maxLength": 1000000,
             "description": "Null removes the stylesheet"
+          },
+          "html": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 1000000,
+            "description": "Null removes the layout"
           },
           "is_active": {
             "type": "boolean"
@@ -1818,6 +1844,49 @@
             "description": "CSS",
             "content": {
               "text/css": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      }
+    },
+    "/api/v1/themes/{id}/html": {
+      "get": {
+        "tags": [
+          "Themes"
+        ],
+        "summary": "Layout template of a theme",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f\\d]{24}$/i",
+              "example": "6500a1b2c3d4e5f678905678"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "v",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Template",
+            "content": {
+              "text/plain": {
                 "schema": {
                   "type": "string"
                 }
