@@ -9,6 +9,7 @@ import Footer from './sections/Footer.vue'
 import Gallery from './sections/Gallery.vue'
 import Gifts from './sections/Gifts.vue'
 import MusicToggle from './sections/MusicToggle.vue'
+import RsvpForm from './sections/RsvpForm.vue'
 import Stories from './sections/Stories.vue'
 import Wishes from './sections/Wishes.vue'
 import { getThemeVariant } from './themes'
@@ -53,6 +54,10 @@ async function openInvitation() {
   await nextTick()
   bodyRef.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
+
+function addWish(wish: PublicRsvp) {
+  wishes.value = [wish, ...wishes.value]
+}
 </script>
 
 <template>
@@ -79,6 +84,14 @@ async function openInvitation() {
         <Stories :stories="invitation.stories" :variant="variant" />
 
         <Gifts :accounts="invitation.gift_accounts" :variant="variant" />
+
+        <RsvpForm
+          :slug="invitation.slug"
+          :guest="invitation.guest"
+          :variant="variant"
+          :preview="preview"
+          @wish-added="addWish"
+        />
 
         <Wishes v-if="invitation.settings.show_wishes" :wishes="wishes" :variant="variant" />
 
