@@ -13,10 +13,19 @@ const themeSchema = new Schema(
       primary_color: { type: String, default: '#000000' },
       font: { type: String, default: null },
     },
+    // Can be large, so it is only read by the route that serves it.
+    css: { type: String, default: null, select: false },
+    css_updated_at: { type: Date, default: null },
     is_active: { type: Boolean, default: true },
   },
   { timestamps: true },
 )
+
+/** Where the theme's stylesheet is served. The version changes with it, so browsers may cache it. */
+export function themeCssUrl(theme: { id?: string; css_updated_at?: Date | null }) {
+  if (!theme.css_updated_at) return null
+  return `/api/v1/themes/${theme.id}/css?v=${theme.css_updated_at.getTime()}`
+}
 
 export type Theme = InferSchemaType<typeof themeSchema>
 export type ThemeDoc = HydratedDocument<Theme>

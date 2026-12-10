@@ -272,6 +272,53 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/themes/{id}/css": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Stylesheet of a theme */
+        get: {
+            parameters: {
+                query?: {
+                    v?: string;
+                };
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description CSS */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/css": string;
+                    };
+                };
+                /** @description Not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/invitations": {
         parameters: {
             query?: never;
@@ -2420,6 +2467,8 @@ export interface components {
                 primary_color: string;
                 font: string | null;
             };
+            /** @description Path of the stylesheet, null for a built-in look */
+            css_url: string | null;
             is_active: boolean;
             /** Format: date-time */
             createdAt: string;
@@ -2773,6 +2822,8 @@ export interface components {
                 primary_color: string;
                 font?: string | null;
             };
+            /** @description Null removes the stylesheet */
+            css?: string | null;
             is_active?: boolean;
         };
         ThemeUpdateBody: {
@@ -2787,6 +2838,8 @@ export interface components {
                 primary_color: string;
                 font?: string | null;
             };
+            /** @description Null removes the stylesheet */
+            css?: string | null;
             is_active?: boolean;
         };
         SuspendBody: {
