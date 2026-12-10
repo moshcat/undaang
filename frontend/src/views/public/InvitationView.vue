@@ -1,13 +1,15 @@
 <script setup lang="ts">
 import { onMounted, shallowRef } from 'vue'
 import { useRoute } from 'vue-router'
-import { FileQuestionIcon, HeartOffIcon, TriangleAlertIcon } from '@lucide/vue'
+import { FileQuestionIcon, HeartOffIcon, RotateCcwIcon, TriangleAlertIcon } from '@lucide/vue'
 import { api, unwrap } from '@/api/client'
 import { ApiError, toUserMessage } from '@/api/errors'
 import type { PublicInvitation } from '@/api/types'
 import InvitationRenderer from '@/components/invitation/InvitationRenderer.vue'
+import { Button } from '@/components/ui/button'
 import {
   Empty,
+  EmptyContent,
   EmptyDescription,
   EmptyHeader,
   EmptyMedia,
@@ -48,11 +50,14 @@ async function loadInvitation() {
   } catch (err) {
     if (err instanceof ApiError && err.status === 404) {
       errorState.value = 'not_found'
+      document.title = 'Undangan tidak ditemukan · undaang'
     } else if (err instanceof ApiError && err.status === 410) {
       errorState.value = 'gone'
+      document.title = 'Undangan tidak aktif · undaang'
     } else {
       errorState.value = 'other'
       errorMessage.value = toUserMessage(err)
+      document.title = 'Gagal memuat undangan · undaang'
     }
   } finally {
     loading.value = false
@@ -116,6 +121,12 @@ onMounted(() => {
         <EmptyTitle>Gagal memuat undangan</EmptyTitle>
         <EmptyDescription>{{ errorMessage }}</EmptyDescription>
       </EmptyHeader>
+      <EmptyContent>
+        <Button variant="outline" @click="loadInvitation">
+          <RotateCcwIcon data-icon="inline-start" aria-hidden="true" />
+          Coba lagi
+        </Button>
+      </EmptyContent>
     </Empty>
   </div>
 

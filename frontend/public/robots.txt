@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /u/
+Disallow: /app/
+Disallow: /admin/
+Disallow: /orders/

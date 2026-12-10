@@ -23,11 +23,12 @@ const forwarded = useForwardProps(delegatedProps)
 <template>
   <PaginationNext
     data-slot="pagination-next"
+    aria-label="Berikutnya"
     :class="cn(buttonVariants({ variant: 'ghost', size }), 'pr-2!', props.class)"
     v-bind="forwarded"
   >
     <slot>
-      <span class="hidden sm:block">Next</span>
+      <span class="hidden sm:block">Berikutnya</span>
       <ChevronRightIcon data-icon="inline-end" class="cn-rtl-flip" />
     </slot>
   </PaginationNext>

@@ -34,7 +34,10 @@ async function copyAccount(accountNo: string, bank: string) {
         :class="variant.surface"
       >
         <div class="min-w-0">
-          <div class="flex items-center gap-1.5 text-xs font-semibold uppercase" :class="variant.accentText">
+          <div
+            class="flex items-center gap-1.5 text-xs font-semibold uppercase"
+            :class="variant.accentText"
+          >
             <GiftIcon class="size-3.5" aria-hidden="true" />
             <span>{{ account.bank }}</span>
           </div>
@@ -48,7 +51,7 @@ async function copyAccount(accountNo: string, bank: string) {
           type="button"
           variant="outline"
           size="sm"
-          class="shrink-0"
+          class="shrink-0 text-foreground"
           @click="copyAccount(account.account_no, account.bank)"
         >
           <CheckIcon
@@ -63,4 +66,3 @@ async function copyAccount(accountNo: string, bank: string) {
     </div>
   </section>
 </template>
-
