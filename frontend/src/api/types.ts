@@ -57,7 +57,8 @@ export type AdminStats = GetData<'/api/v1/admin/stats'>
 /** An order with its `user_id` and `invitation_id` populated by the admin list endpoint. */
 export type AdminOrder = Omit<Order, 'user_id' | 'invitation_id'> & {
   user_id: Pick<User, 'id' | 'name' | 'email'>
-  invitation_id: Pick<Invitation, 'slug'>
+  /** Null once the owner has deleted the invitation; the order itself stays. */
+  invitation_id: Pick<Invitation, 'slug'> | null
 }
 export type Session = NonNullable<
   paths['/api/v1/auth/login']['post']['responses'][200]['content']['application/json']['data']

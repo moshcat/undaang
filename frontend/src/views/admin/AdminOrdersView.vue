@@ -82,8 +82,7 @@ function isAdminOrder(value: unknown): value is AdminOrder {
     typeof user.id === 'string' &&
     typeof user.name === 'string' &&
     typeof user.email === 'string' &&
-    isRecord(invitation) &&
-    typeof invitation.slug === 'string'
+    (invitation === null || (isRecord(invitation) && typeof invitation.slug === 'string'))
   )
 }
 
@@ -230,7 +229,10 @@ function setStatus(value: string | number) {
                       <span class="text-xs text-muted-foreground">{{ order.user_id.email }}</span>
                     </div>
                   </TableCell>
-                  <TableCell class="font-mono text-xs">{{ order.invitation_id.slug }}</TableCell>
+                  <TableCell v-if="order.invitation_id" class="font-mono text-xs">
+                    {{ order.invitation_id.slug }}
+                  </TableCell>
+                  <TableCell v-else class="text-muted-foreground">Sudah dihapus</TableCell>
                   <TableCell>
                     <Badge
                       :variant="PLAN_LABELS[order.plan].variant"
