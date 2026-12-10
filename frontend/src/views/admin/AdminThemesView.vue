@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, shallowRef } from 'vue'
+import { computed, onMounted, shallowRef } from 'vue'
 import { toTypedSchema } from '@vee-validate/zod'
 import { Field as VeeField, useForm } from 'vee-validate'
 import { toast } from 'vue-sonner'
@@ -16,6 +16,8 @@ import { ApiError, fieldErrors, toUserMessage } from '@/api/errors'
 import type { Plan, Theme, ThemeBody } from '@/api/types'
 import { PLAN_LABELS } from '@/lib/labels'
 import PageHeader from '@/components/PageHeader.vue'
+import ThemeCssField from '@/components/themes/ThemeCssField.vue'
+import ThemePreview from '@/components/themes/ThemePreview.vue'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -107,6 +109,8 @@ const error = shallowRef<string | null>(null)
 
 const sheetOpen = shallowRef(false)
 const editingTheme = shallowRef<Theme | null>(null)
+/** undefined: unchanged, null: remove, text: a new stylesheet. */
+const css = shallowRef<string | null | undefined>(undefined)
 
 const { handleSubmit, isSubmitting, resetForm, setErrors, setFieldError, setFieldValue, values } =
   useForm({
@@ -121,6 +125,18 @@ const { handleSubmit, isSubmitting, resetForm, setErrors, setFieldError, setFiel
       is_active: true,
     },
   })
+
+const previewTheme = computed(() => ({
+  code: values.code ?? '',
+  name: values.name ?? '',
+  defaults: {
+    primary_color: HEX_COLOR_RE.test(values.primary_color ?? '')
+      ? (values.primary_color as string)
+      : '#8a9a5b',
+    font: null,
+  },
+  css_url: css.value === undefined ? (editingTheme.value?.css_url ?? null) : null,
+}))
 
 async function loadThemes() {
   loading.value = true
@@ -142,6 +158,7 @@ onMounted(() => {
 
 function openCreate() {
   editingTheme.value = null
+  css.value = undefined
   resetForm({
     values: {
       code: '',
@@ -158,6 +175,7 @@ function openCreate() {
 
 function openEdit(theme: Theme) {
   editingTheme.value = theme
+  css.value = undefined
   resetForm({
     values: {
       code: theme.code,
@@ -199,6 +217,7 @@ const onSubmit = handleSubmit(async (form) => {
       font: form.font.trim() || null,
     },
     is_active: form.is_active,
+    ...(css.value !== undefined && { css: css.value }),
   }
 
   try {
@@ -352,7 +371,7 @@ const onSubmit = handleSubmit(async (form) => {
     </Card>
 
     <Sheet v-model:open="sheetOpen">
-      <SheetContent class="overflow-y-auto sm:max-w-md">
+      <SheetContent class="overflow-y-auto data-[side=right]:sm:max-w-md data-[side=right]:lg:max-w-4xl">
         <SheetHeader>
           <SheetTitle>{{ editingTheme ? 'Edit Tema' : 'Tambah Tema' }}</SheetTitle>
           <SheetDescription>
@@ -364,7 +383,10 @@ const onSubmit = handleSubmit(async (form) => {
           </SheetDescription>
         </SheetHeader>
 
-        <form id="theme-form" class="flex flex-col gap-4 px-4" novalidate @submit="onSubmit">
+        <div class="grid gap-6 px-4 lg:min-h-0 lg:flex-1 lg:grid-cols-2">
+        <form
+          id="theme-form"
+          class="flex flex-col gap-4 lg:overflow-y-auto lg:px-1" novalidate @submit="onSubmit">
           <FieldGroup>
             <VeeField v-slot="{ componentField, errors }" name="code">
               <Field :data-invalid="errors.length > 0">
@@ -415,6 +437,12 @@ const onSubmit = handleSubmit(async (form) => {
                 <FieldError v-if="errors.length > 0" :errors="errors" />
               </Field>
             </VeeField>
+
+            <ThemeCssField
+              v-model="css"
+              :saved="!!editingTheme?.css_url"
+              :disabled="isSubmitting"
+            />
 
             <VeeField v-slot="{ componentField, errors }" name="preview_url">
               <Field :data-invalid="errors.length > 0">
@@ -491,6 +519,8 @@ const onSubmit = handleSubmit(async (form) => {
             </VeeField>
           </FieldGroup>
         </form>
+          <ThemePreview v-if="sheetOpen" :theme="previewTheme" :css="css" />
+        </div>
 
         <SheetFooter>
           <Button type="button" variant="outline" @click="sheetOpen = false">Batal</Button>

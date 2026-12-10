@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import type { Theme } from '@/api/types'
 import { getThemeVariant } from '@/components/invitation/themes'
+import ThemeCoverThumbnail from './ThemeCoverThumbnail.vue'
 
 const { theme } = defineProps<{ theme: Theme }>()
 
@@ -20,6 +21,7 @@ const style = computed(() => ({
     loading="lazy"
     class="size-full object-cover"
   />
+  <ThemeCoverThumbnail v-else-if="theme.css_url" :theme="theme" />
   <!-- No picture yet: a small cover drawn with the theme's own colours. -->
   <div v-else class="@container size-full" :class="variant.page" :style="style" aria-hidden="true">
     <div
