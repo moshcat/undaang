@@ -74,8 +74,9 @@ const firstEventDate = computed(() => invitation.events[0]?.start_at ?? null)
 
 async function openInvitation() {
   opened.value = true
-  void musicRef.value?.start()
+  // The music button only mounts once the invitation is open.
   await nextTick()
+  void musicRef.value?.start()
   bodyRef.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
