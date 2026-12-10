@@ -994,6 +994,7 @@ export interface paths {
                     attendance?: "hadir" | "tidak_hadir" | "ragu";
                     q?: string;
                     hidden?: "true" | "false";
+                    sort?: "name" | "-name" | "createdAt" | "-createdAt";
                 };
                 header?: never;
                 path: {
