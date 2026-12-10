@@ -27,6 +27,7 @@ import { ApiError, toUserMessage } from '@/api/errors'
 import { api, unwrap } from '@/api/client'
 import { formatNumber, relativeTime } from '@/lib/format'
 import { invitationTitle } from '@/lib/invitation'
+import { toWhatsAppNumber } from '@/lib/phone'
 import PageHeader from '@/components/PageHeader.vue'
 import GuestFormSheet from '@/components/guests/GuestFormSheet.vue'
 import GuestQuotaCard from '@/components/guests/GuestQuotaCard.vue'
@@ -434,7 +435,7 @@ function copyGuestText(guest: Guest) {
 }
 
 function whatsappUrl(guest: Guest) {
-  const digits = (guest.phone ?? '').replace(/\D/g, '')
+  const digits = toWhatsAppNumber(guest.phone)
   const text = encodeURIComponent(guest.share_text)
   return digits ? `https://wa.me/${digits}?text=${text}` : `https://wa.me/?text=${text}`
 }
