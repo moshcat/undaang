@@ -1,0 +1,109 @@
+<!-- Bagian pertama adalah sampul. Bagian lain tampil setelah tombol Buka Undangan diklik. -->
+<header class="depan">
+  <svg class="lampu" viewBox="0 0 390 150" aria-hidden="true">
+    <path class="kabel" d="M8 -6Q170 86 400 104"/>
+    <path class="kabel" d="M-8 122Q170 112 322 -6"/>
+    <path class="kabel" d="M128 -4Q250 34 400 14"/>
+    <g class="bohlam b2"><circle class="sinar" cx="48" cy="26" r="13"/><rect x="45.4" y="15" width="5" height="5"/><circle cx="48" cy="26" r="6.5"/></g>
+    <g class="bohlam b3"><circle class="sinar" cx="104" cy="51" r="13"/><rect x="101.6" y="40" width="5" height="5"/><circle cx="104" cy="51" r="6.5"/></g>
+    <g class="bohlam b1"><circle class="sinar" cx="164" cy="72" r="13"/><rect x="161.2" y="61" width="5" height="5"/><circle cx="164" cy="72" r="6.5"/></g>
+    <g class="bohlam b2"><circle class="sinar" cx="227" cy="89" r="13"/><rect x="224.4" y="78" width="5" height="5"/><circle cx="227" cy="89" r="6.5"/></g>
+    <g class="bohlam b3"><circle class="sinar" cx="294" cy="102" r="13"/><rect x="291.0" y="91" width="5" height="5"/><circle cx="294" cy="102" r="6.5"/></g>
+    <g class="bohlam b1"><circle class="sinar" cx="359" cy="111" r="13"/><rect x="356.7" y="100" width="5" height="5"/><circle cx="359" cy="111" r="6.5"/></g>
+    <g class="bohlam b2"><circle class="sinar" cx="27" cy="130" r="13"/><rect x="24.8" y="119" width="5" height="5"/><circle cx="27" cy="130" r="6.5"/></g>
+    <g class="bohlam b3"><circle class="sinar" cx="76" cy="122" r="13"/><rect x="73.4" y="111" width="5" height="5"/><circle cx="76" cy="122" r="6.5"/></g>
+    <g class="bohlam b1"><circle class="sinar" cx="124" cy="110" r="13"/><rect x="121.0" y="99" width="5" height="5"/><circle cx="124" cy="110" r="6.5"/></g>
+    <g class="bohlam b2"><circle class="sinar" cx="216" cy="73" r="13"/><rect x="213.1" y="62" width="5" height="5"/><circle cx="216" cy="73" r="6.5"/></g>
+    <g class="bohlam b3"><circle class="sinar" cx="266" cy="44" r="13"/><rect x="263.9" y="33" width="5" height="5"/><circle cx="266" cy="44" r="6.5"/></g>
+    <g class="bohlam b1"><circle class="sinar" cx="163" cy="17" r="13"/><rect x="160.2" y="6" width="5" height="5"/><circle cx="163" cy="17" r="6.5"/></g>
+    <g class="bohlam b2"><circle class="sinar" cx="230" cy="28" r="13"/><rect x="227.6" y="17" width="5" height="5"/><circle cx="230" cy="28" r="6.5"/></g>
+    <g class="bohlam b3"><circle class="sinar" cx="301" cy="32" r="13"/><rect x="298.7" y="21" width="5" height="5"/><circle cx="301" cy="32" r="6.5"/></g>
+    <g class="bohlam b1"><circle class="sinar" cx="364" cy="29" r="13"/><rect x="361.9" y="18" width="5" height="5"/><circle cx="364" cy="29" r="6.5"/></g>
+  </svg>
+  <div class="sambutan">
+    <p class="kecil">Undangan Pernikahan</p>
+    <h1><span>{{pria}}</span> <i>&amp;</i> <span>{{wanita}}</span></h1>
+    <p class="tanggal" data-jika="tanggal">{{hari}}, {{tanggal}}</p>
+    <div class="kepada" data-jika="tamu">
+      <p>Kepada Yth.</p>
+      <strong>{{tamu}}</strong>
+    </div>
+    <div data-fitur="buka"></div>
+  </div>
+  <img class="taman" src="taman.webp" width="920" height="1327" alt="Ilustrasi sepasang pengantin di taman bersama para tamu">
+</header>
+
+<section class="pembuka">
+  <div class="ranting"></div>
+  <p class="inisial">{{pria_inisial}}<i>&amp;</i>{{wanita_inisial}}</p>
+  <p>Di bawah rindang pohon dan hangat cahaya sore, kami ingin memulai perjalanan baru bersama orang-orang tersayang.</p>
+</section>
+
+<section class="mempelai">
+  <article>
+    <div class="jendela" data-jika="pria_foto"><img src="{{pria_foto}}" alt="{{pria_lengkap}}"></div>
+    <h2>{{pria_lengkap}}</h2>
+    <p>{{pria_ortu}}</p>
+  </article>
+  <p class="dan">&amp;</p>
+  <article>
+    <div class="jendela" data-jika="wanita_foto"><img src="{{wanita_foto}}" alt="{{wanita_lengkap}}"></div>
+    <h2>{{wanita_lengkap}}</h2>
+    <p>{{wanita_ortu}}</p>
+  </article>
+</section>
+
+<section class="kebun">
+  <h2>Menuju Hari Bahagia</h2>
+  <div data-fitur="hitung-mundur"></div>
+
+  <div class="papan" data-jika="acara" data-ulang="acara">
+    <h3>{{nama}}</h3>
+    <p class="hari"><span>{{hari}}</span><strong>{{tgl}}</strong><span>{{bulan}} {{tahun}}</span></p>
+    <p>Pukul {{jam}}</p>
+    <p><b>{{tempat}}</b></p>
+    <p>{{alamat}}</p>
+    <a href="{{peta}}" data-jika="peta">Buka peta</a>
+  </div>
+</section>
+
+<section class="cerita" data-jika="cerita">
+  <div class="ranting kanan"></div>
+  <h2>Cerita Kami</h2>
+  <article data-ulang="cerita">
+    <p class="kapan" data-jika="tanggal">{{tanggal}}</p>
+    <h3>{{judul}}</h3>
+    <p class="isi">{{isi}}</p>
+  </article>
+</section>
+
+<section class="galeri" data-jika="galeri">
+  <h2>Galeri</h2>
+  <div data-fitur="galeri"></div>
+</section>
+
+<section class="jamuan">
+  <img class="meja" src="meja.webp" width="400" height="290" alt="">
+  <h2>Duduklah Bersama Kami</h2>
+  <p>Beri tahu kami apakah Anda dapat hadir.</p>
+  <div data-fitur="rsvp"></div>
+</section>
+
+<section class="hadiah" data-jika="amplop">
+  <h2>Tanda Kasih</h2>
+  <div data-fitur="amplop"></div>
+</section>
+
+<section class="doa" data-jika="ucapan">
+  <img class="tamu" src="tamu.webp" width="520" height="322" alt="">
+  <div class="rumput">
+    <h2>Doa &amp; Ucapan</h2>
+    <div data-fitur="ucapan"></div>
+  </div>
+</section>
+
+<footer class="akhir">
+  <p>Sampai jumpa di taman,</p>
+  <p class="nama">{{pria}} &amp; {{wanita}}</p>
+  <div class="semak"></div>
+</footer>

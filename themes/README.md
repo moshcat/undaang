@@ -5,7 +5,7 @@ Ada dua cara membuat tema:
 | | File | Contoh |
 | --- | --- | --- |
 | **Ganti tampilan** | `tema.css` | [`biru-samudra/`](biru-samudra/) |
-| **Ganti tampilan dan susunan** | `tema.css` + `tema.html` | [`kabar-bahagia/`](kabar-bahagia/) |
+| **Ganti tampilan dan susunan** | `tema.css` + `tema.html` | [`kabar-bahagia/`](kabar-bahagia/), [`taman-cahaya/`](taman-cahaya/) |
 
 Gambar dan font ikut dalam folder yang sama. RSVP, musik, hitung mundur, dan galeri tetap berjalan sendiri di keduanya.
 
@@ -131,4 +131,4 @@ Kirim gambar referensi, isi file ini, serta `tema.html` dan `tema.css` dari `kab
 
 ## Lisensi
 
-Semua font (Great Vibes, Italiana, Quicksand, UnifrakturCook, Playfair Display, Lora) memakai SIL Open Font License. Ornamennya dibuat untuk proyek ini.
+Semua font (Great Vibes, Italiana, Quicksand, UnifrakturCook, Playfair Display, Lora, Cormorant Infant, Mulish) memakai SIL Open Font License. Ornamennya dibuat untuk proyek ini. Ilustrasi `taman-cahaya/` dilukis oleh [`ilustrasi/taman_cahaya.py`](ilustrasi/taman_cahaya.py) dengan [claude-drawing-skill](https://github.com/cloveric/claude-drawing-skill) (MIT).
