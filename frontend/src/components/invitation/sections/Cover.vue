@@ -22,27 +22,26 @@ const {
 
 const emit = defineEmits<{ open: [] }>()
 
-const coupleLabel = computed(() => {
-  const groom = couple.groom.nickname || couple.groom.name || 'Mempelai Pria'
-  const bride = couple.bride.nickname || couple.bride.name || 'Mempelai Wanita'
-  return `${groom} & ${bride}`
-})
+const groomName = computed(() => couple.groom.nickname || couple.groom.name || 'Mempelai Pria')
+const brideName = computed(() => couple.bride.nickname || couple.bride.name || 'Mempelai Wanita')
 </script>
 
 <template>
   <section
-    class="relative flex min-h-[78svh] flex-col items-center justify-center px-6 py-14 text-center"
+class="inv-section inv-cover relative flex min-h-[var(--cover-min-height,78svh)] flex-col items-center justify-center px-6 py-14 text-center"
     :class="variant.cover"
   >
-    <p class="text-xs font-medium tracking-[0.25em] uppercase opacity-75">Undangan Pernikahan</p>
+    <p class="inv-eyebrow text-xs font-medium tracking-[0.25em] uppercase opacity-75">Undangan Pernikahan</p>
 
-    <h1 class="mt-4 text-3xl leading-tight font-semibold sm:text-4xl" :class="variant.heading">
-      {{ coupleLabel }}
+    <h1 class="inv-names mt-4 text-3xl leading-tight font-semibold sm:text-4xl" :class="variant.heading">
+      <span class="inv-groom">{{ groomName }}</span>
+      <span class="inv-and">{{ ' & ' }}</span>
+      <span class="inv-bride">{{ brideName }}</span>
     </h1>
 
     <div
       v-if="firstEventDate"
-      class="mt-4 inline-flex items-center gap-2 text-sm opacity-85"
+      class="inv-date mt-4 inline-flex items-center gap-2 text-sm opacity-85"
     >
       <CalendarIcon class="size-4" aria-hidden="true" />
       <span>{{ formatDate(firstEventDate) }}</span>
@@ -50,7 +49,7 @@ const coupleLabel = computed(() => {
 
     <div
       v-if="guest"
-      class="mt-8 w-full max-w-xs rounded-xl px-4 py-3 text-center"
+      class="inv-card inv-guest mt-8 w-full max-w-xs rounded-xl px-4 py-3 text-center"
       :class="variant.surface"
     >
       <p class="text-xs opacity-70">Kepada Yth.</p>
@@ -58,7 +57,7 @@ const coupleLabel = computed(() => {
       <p v-if="guest.group" class="mt-0.5 text-xs opacity-70">{{ guest.group }}</p>
     </div>
 
-    <div class="mt-8">
+    <div class="inv-open mt-8">
       <Button v-if="!opened" type="button" size="lg" @click="emit('open')">
         <MailOpenIcon data-icon="inline-start" aria-hidden="true" />
         Buka Undangan

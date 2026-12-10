@@ -22,15 +22,15 @@ async function copyAccount(accountNo: string, bank: string) {
 </script>
 
 <template>
-  <section v-if="accounts.length > 0 || qrisUrl" class="px-5 py-10">
-    <div class="text-center">
-      <p class="text-xs font-medium tracking-[0.2em] uppercase opacity-70">Tanda Kasih</p>
-      <h2 class="mt-1 text-2xl font-semibold" :class="variant.heading">Amplop Digital</h2>
+  <section v-if="accounts.length > 0 || qrisUrl" class="inv-section inv-gifts px-5 py-10">
+    <div class="inv-head text-center">
+      <p class="inv-eyebrow text-xs font-medium tracking-[0.2em] uppercase opacity-70">Tanda Kasih</p>
+      <h2 class="inv-title mt-1 text-2xl font-semibold" :class="variant.heading">Amplop Digital</h2>
     </div>
 
     <figure
       v-if="qrisUrl"
-      class="mt-6 flex flex-col items-center gap-3 rounded-2xl p-4"
+      class="inv-card mt-6 flex flex-col items-center gap-3 rounded-2xl p-4"
       :class="variant.surface"
     >
       <img
@@ -48,7 +48,7 @@ async function copyAccount(accountNo: string, bank: string) {
       <div
         v-for="(account, index) in accounts"
         :key="`${account.bank}-${account.account_no}-${index}`"
-        class="flex items-center justify-between gap-3 rounded-2xl p-4"
+        class="inv-card flex items-center justify-between gap-3 rounded-2xl p-4"
         :class="variant.surface"
       >
         <div class="min-w-0">

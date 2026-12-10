@@ -21,13 +21,13 @@ const activePhoto = shallowRef<PublicInvitation['gallery'][number] | null>(null)
 </script>
 
 <template>
-  <section v-if="sortedGallery.length > 0" class="px-5 py-10">
-    <div class="text-center">
-      <p class="text-xs font-medium tracking-[0.2em] uppercase opacity-70">Galeri</p>
-      <h2 class="mt-1 text-2xl font-semibold" :class="variant.heading">Momen Bahagia</h2>
+  <section v-if="sortedGallery.length > 0" class="inv-section inv-gallery px-5 py-10">
+    <div class="inv-head text-center">
+      <p class="inv-eyebrow text-xs font-medium tracking-[0.2em] uppercase opacity-70">Galeri</p>
+      <h2 class="inv-title mt-1 text-2xl font-semibold" :class="variant.heading">Momen Bahagia</h2>
     </div>
 
-    <div class="mt-6 grid grid-cols-2 gap-3">
+    <div class="inv-grid mt-6 grid grid-cols-2 gap-3">
       <button
         v-for="(item, index) in sortedGallery"
         :key="`${item.url}-${index}`"

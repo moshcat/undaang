@@ -41,7 +41,7 @@ type GetData<P extends keyof paths> = paths[P] extends {
 
 export type PublicInvitation = {
   slug: Invitation['slug']
-  theme: Pick<Theme, 'code' | 'name' | 'defaults'> | null
+  theme: Pick<Theme, 'code' | 'name' | 'defaults' | 'css_url'> | null
   couple: Invitation['couple']
   events: Invitation['events']
   gallery: Invitation['gallery']

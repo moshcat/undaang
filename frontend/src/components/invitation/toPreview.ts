@@ -11,7 +11,14 @@ export function toPreview(invitation: Invitation, theme: Theme | undefined): Pub
 
   return {
     slug: invitation.slug,
-    theme: theme ? { code: theme.code, name: theme.name, defaults: theme.defaults } : null,
+    theme: theme
+      ? {
+          code: theme.code,
+          name: theme.name,
+          defaults: theme.defaults,
+          css_url: theme.css_url,
+        }
+      : null,
     couple: invitation.couple,
     events: invitation.events,
     gallery,

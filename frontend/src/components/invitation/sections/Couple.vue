@@ -17,10 +17,10 @@ const persons = computed(() => [
 </script>
 
 <template>
-  <section class="px-5 py-10">
-    <div class="text-center">
-      <p class="text-xs font-medium tracking-[0.2em] uppercase opacity-70">Mempelai</p>
-      <h2 class="mt-1 text-2xl font-semibold" :class="variant.heading">
+  <section class="inv-section inv-couple px-5 py-10">
+    <div class="inv-head text-center">
+      <p class="inv-eyebrow text-xs font-medium tracking-[0.2em] uppercase opacity-70">Mempelai</p>
+      <h2 class="inv-title mt-1 text-2xl font-semibold" :class="variant.heading">
         Pasangan yang Berbahagia
       </h2>
     </div>
@@ -29,11 +29,11 @@ const persons = computed(() => [
       <div
         v-for="person in persons"
         :key="person.key"
-        class="flex flex-col items-center rounded-2xl p-6 text-center"
+        class="inv-card flex flex-col items-center rounded-2xl p-6 text-center"
         :class="variant.surface"
       >
         <div
-          class="flex size-24 items-center justify-center overflow-hidden rounded-full bg-muted ring-2 ring-primary/25"
+          class="inv-photo flex size-24 items-center justify-center overflow-hidden rounded-full bg-muted ring-2 ring-primary/25"
         >
           <img
             v-if="person.data.photo_url"

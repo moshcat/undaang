@@ -12,11 +12,15 @@ import MusicToggle from './sections/MusicToggle.vue'
 import RsvpForm from './sections/RsvpForm.vue'
 import Stories from './sections/Stories.vue'
 import Wishes from './sections/Wishes.vue'
+import { useThemeCss } from '@/composables/useThemeCss'
 import { getThemeVariant } from './themes'
+import { themeVars } from './themeVars'
 
-const { invitation, preview = false } = defineProps<{
+const { invitation, preview = false, themeCss = null } = defineProps<{
   invitation: PublicInvitation
   preview?: boolean
+  /** A stylesheet that has not been saved yet, shown instead of the theme's own. */
+  themeCss?: string | null
 }>()
 
 const opened = shallowRef(preview)
@@ -32,6 +36,15 @@ watch(
 
 const bodyRef = useTemplateRef<HTMLElement>('bodySection')
 const musicRef = useTemplateRef<InstanceType<typeof MusicToggle>>('musicToggle')
+
+const {
+  scopeId,
+  styleSheet,
+  loading: themeLoading,
+} = useThemeCss(
+  () => invitation.theme?.css_url,
+  () => themeCss,
+)
 
 const variant = computed(() => getThemeVariant(invitation.theme?.code))
 
@@ -53,7 +66,7 @@ function readableForeground(color: string) {
 
 const rootStyle = computed((): Record<string, string> | undefined => {
   const color = invitation.settings.primary_color ?? invitation.theme?.defaults.primary_color
-  const style: Record<string, string> = {}
+  const style: Record<string, string> = themeVars(invitation)
   if (color) {
     style['--primary'] = color
     const foreground = readableForeground(color)
@@ -86,8 +99,15 @@ function addWish(wish: PublicRsvp) {
 </script>
 
 <template>
-  <div class="min-h-svh w-full" :class="variant.page" :style="rootStyle">
-    <main class="mx-auto min-h-svh w-full max-w-md shadow-sm">
+  <!-- Hidden rather than absent while the theme loads, so the page never flashes another look. -->
+  <div
+    class="inv-page min-h-svh w-full"
+    :class="[variant.page, themeLoading && 'invisible']"
+    :style="rootStyle"
+    :data-theme-scope="scopeId"
+  >
+    <component :is="'style'" v-if="styleSheet">{{ styleSheet }}</component>
+    <main class="inv-main mx-auto min-h-svh w-full max-w-md shadow-sm">
       <Cover
         :couple="invitation.couple"
         :guest="invitation.guest"

@@ -39,17 +39,17 @@ function calendarUrl(ev: PublicInvitation['events'][number]): string {
 </script>
 
 <template>
-  <section v-if="events.length > 0" class="px-5 py-10">
-    <div class="text-center">
-      <p class="text-xs font-medium tracking-[0.2em] uppercase opacity-70">Rangkaian Acara</p>
-      <h2 class="mt-1 text-2xl font-semibold" :class="variant.heading">Jadwal &amp; Lokasi</h2>
+  <section v-if="events.length > 0" class="inv-section inv-events px-5 py-10">
+    <div class="inv-head text-center">
+      <p class="inv-eyebrow text-xs font-medium tracking-[0.2em] uppercase opacity-70">Rangkaian Acara</p>
+      <h2 class="inv-title mt-1 text-2xl font-semibold" :class="variant.heading">Jadwal &amp; Lokasi</h2>
     </div>
 
-    <div class="mt-6 flex flex-col gap-4">
+    <div class="inv-list mt-6 flex flex-col gap-4">
       <article
         v-for="(ev, idx) in events"
         :key="ev.id || idx"
-        class="rounded-2xl p-5"
+        class="inv-card rounded-2xl p-5"
         :class="variant.surface"
       >
         <p class="text-xs font-semibold tracking-wider uppercase" :class="variant.accentText">
