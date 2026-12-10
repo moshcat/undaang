@@ -1,12 +1,14 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, shallowRef, useTemplateRef, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { PauseIcon, PlayIcon } from '@lucide/vue'
 import { mediaSrc } from '@/lib/media'
-import { createYouTubePlayer, youtubeId } from '@/lib/youtube'
+import { createYouTubeMusic, youtubeId } from '@/lib/youtube'
 import { Button } from '@/components/ui/button'
 
-const { musicUrl, preview } = defineProps<{
+const { musicUrl, visible, preview } = defineProps<{
   musicUrl: string
+  /** The music loads while the cover is still showing; the button appears once it is open. */
+  visible: boolean
   preview?: boolean
 }>()
 
@@ -21,6 +23,7 @@ let music: Promise<Music> | null = null
 function createAudio(): Music {
   const audio = new Audio(mediaSrc(musicUrl))
   audio.loop = true
+  audio.preload = 'auto'
   audio.addEventListener('play', () => (playing.value = true))
   audio.addEventListener('pause', () => (playing.value = false))
   return {
@@ -35,21 +38,31 @@ function createAudio(): Music {
 
 async function createYouTube(id: string): Promise<Music> {
   if (!youtubeHost.value) throw new Error('The music player is not on the page')
-  const player = await createYouTubePlayer(youtubeHost.value, id, (value) => {
+  const player = await createYouTubeMusic(youtubeHost.value, id, (value) => {
     playing.value = value
   })
   return {
-    play: () => player.playVideo(),
-    pause: () => player.pauseVideo(),
+    play: () => player.play(),
+    pause: () => player.pause(),
     stop: () => player.destroy(),
   }
+}
+
+function prepare(): Promise<Music> {
+  if (music) return music
+  const loading = videoId.value ? createYouTube(videoId.value) : Promise.resolve(createAudio())
+  music = loading
+  // A failed load must not stick: the next click tries again.
+  loading.catch(() => {
+    if (music === loading) music = null
+  })
+  return loading
 }
 
 async function start() {
   if (preview) return
   try {
-    music ??= videoId.value ? createYouTube(videoId.value) : Promise.resolve(createAudio())
-    await (await music).play()
+    await (await prepare()).play()
   } catch {
     playing.value = false
   }
@@ -72,6 +85,9 @@ function stop() {
 }
 
 watch(() => musicUrl, stop)
+onMounted(() => {
+  if (!preview) void prepare().catch(() => {})
+})
 onBeforeUnmount(stop)
 
 defineExpose({ start })
@@ -88,6 +104,7 @@ defineExpose({ start })
       inert
     />
     <Button
+      v-if="visible"
       type="button"
       size="icon"
       variant="secondary"

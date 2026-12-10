@@ -97,6 +97,9 @@ test.describe('FR-003 tema', () => {
           }
           playVideo() { this.options.events.onStateChange({ data: 1 }) }
           pauseVideo() { this.options.events.onStateChange({ data: 2 }) }
+          mute() {}
+          unMute() {}
+          getPlayerState() { return 2 }
           destroy() {}
         } }
         window.onYouTubeIframeAPIReady()`,

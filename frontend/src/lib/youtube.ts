@@ -1,6 +1,7 @@
 const VIDEO_ID_RE = /^[\w-]{11}$/
 const API_SRC = 'https://www.youtube.com/iframe_api'
 const PLAYING = 1
+const BUFFERING = 3
 
 /** The video id of a YouTube link, or null when the link is something else. */
 export function youtubeId(link: string): string | null {
@@ -42,7 +43,15 @@ export async function lookupYouTube(id: string): Promise<YouTubeLookup> {
   }
 }
 
-type Player = { playVideo(): void; pauseVideo(): void; destroy(): void }
+type Player = {
+  playVideo(): void
+  pauseVideo(): void
+  mute(): void
+  unMute(): void
+  getPlayerState(): number
+  destroy(): void
+}
+export type YouTubeMusic = { play(): void; pause(): void; destroy(): void }
 type PlayerOptions = {
   videoId: string
   width: number
@@ -81,16 +90,21 @@ function loadApi(): Promise<YouTubeApi> {
   return apiPromise
 }
 
-/** Plays a video on repeat inside `host` and reports whether it is really playing. */
-export async function createYouTubePlayer(
+/**
+ * Prepares a video that plays on repeat inside `host` and reports whether it is playing.
+ * It starts muted and pauses as soon as it has loaded, so `play` answers a click at once.
+ */
+export async function createYouTubeMusic(
   host: HTMLElement,
   videoId: string,
   onPlaying: (playing: boolean) => void,
-): Promise<Player> {
+): Promise<YouTubeMusic> {
   const { Player } = await loadApi()
   // The API replaces this element with its iframe, so it must not be one that Vue owns.
   const target = document.createElement('div')
   host.append(target)
+  let wanted = false
+
   return new Promise((resolve, reject) => {
     const player = new Player(target, {
       videoId,
@@ -98,8 +112,28 @@ export async function createYouTubePlayer(
       height: 200,
       playerVars: { controls: 0, playsinline: 1, loop: 1, playlist: videoId },
       events: {
-        onReady: () => resolve(player),
-        onStateChange: (event) => onPlaying(event.data === PLAYING),
+        onReady: () => {
+          player.mute()
+          player.playVideo()
+          resolve({
+            play() {
+              wanted = true
+              player.unMute()
+              player.playVideo()
+              // Still playing from the muted start, so no state change will follow.
+              if (player.getPlayerState() === PLAYING) onPlaying(true)
+            },
+            pause: () => player.pauseVideo(),
+            destroy: () => player.destroy(),
+          })
+        },
+        onStateChange: ({ data }) => {
+          if (!wanted) {
+            if (data === PLAYING) player.pauseVideo()
+            return
+          }
+          if (data !== BUFFERING) onPlaying(data === PLAYING)
+        },
         onError: () => {
           onPlaying(false)
           reject(new Error('YouTube could not play this video'))

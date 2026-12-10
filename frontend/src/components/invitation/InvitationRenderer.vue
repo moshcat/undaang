@@ -74,9 +74,9 @@ const firstEventDate = computed(() => invitation.events[0]?.start_at ?? null)
 
 async function openInvitation() {
   opened.value = true
-  // The music button only mounts once the invitation is open.
-  await nextTick()
+  // Started inside the click itself, or the browser may refuse to play sound.
   void musicRef.value?.start()
+  await nextTick()
   bodyRef.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
@@ -129,9 +129,10 @@ function addWish(wish: PublicRsvp) {
     </main>
 
     <MusicToggle
-      v-if="invitation.settings.music_url && (opened || preview)"
+      v-if="invitation.settings.music_url"
       ref="musicToggle"
       :music-url="invitation.settings.music_url"
+      :visible="opened"
       :preview="preview"
     />
   </div>
