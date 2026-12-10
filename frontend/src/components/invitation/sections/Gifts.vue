@@ -4,6 +4,7 @@ import { toast } from 'vue-sonner'
 import { CheckIcon, CopyIcon, GiftIcon } from '@lucide/vue'
 import type { PublicInvitation } from '@/api/types'
 import type { ThemeVariant } from '../themes'
+import { mediaSrc } from '@/lib/media'
 import { Button } from '@/components/ui/button'
 
 const { accounts, qrisUrl, variant } = defineProps<{
@@ -33,7 +34,7 @@ async function copyAccount(accountNo: string, bank: string) {
       :class="variant.surface"
     >
       <img
-        :src="qrisUrl"
+        :src="mediaSrc(qrisUrl)"
         alt="Kode QRIS untuk tanda kasih"
         loading="lazy"
         class="w-full max-w-64 rounded-xl object-contain"

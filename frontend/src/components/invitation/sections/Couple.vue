@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { mediaSrc } from '@/lib/media'
 import { computed } from 'vue'
 import { HeartIcon, UserIcon } from '@lucide/vue'
 import type { PublicInvitation } from '@/api/types'
@@ -36,7 +37,7 @@ const persons = computed(() => [
         >
           <img
             v-if="person.data.photo_url"
-            :src="person.data.photo_url"
+            :src="mediaSrc(person.data.photo_url)"
             :alt="person.data.name || person.role"
             loading="lazy"
             class="size-full object-cover"

@@ -2,6 +2,7 @@
 import { computed, shallowRef } from 'vue'
 import type { PublicInvitation } from '@/api/types'
 import type { ThemeVariant } from '../themes'
+import { mediaSrc } from '@/lib/media'
 import {
   Dialog,
   DialogContent,
@@ -35,7 +36,7 @@ const activePhoto = shallowRef<PublicInvitation['gallery'][number] | null>(null)
         @click="activePhoto = item"
       >
         <img
-          :src="item.url"
+          :src="mediaSrc(item.url)"
           :alt="item.caption || `Foto galeri ${index + 1}`"
           loading="lazy"
           class="size-full object-cover transition-transform duration-300 group-hover:scale-105"
@@ -51,7 +52,7 @@ const activePhoto = shallowRef<PublicInvitation['gallery'][number] | null>(null)
         </DialogDescription>
         <img
           v-if="activePhoto"
-          :src="activePhoto.url"
+          :src="mediaSrc(activePhoto.url)"
           :alt="activePhoto.caption || 'Foto galeri'"
           class="max-h-[75svh] w-full rounded-lg object-contain"
         />

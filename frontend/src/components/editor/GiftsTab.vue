@@ -19,6 +19,7 @@ import type { Invitation, UpdateInvitationBody } from '@/api/types'
 import { uploadFile } from '@/api/upload'
 import { usePlanError } from '@/composables/usePlanError'
 import { useEditorStore } from '@/stores/editor'
+import { mediaSrc } from '@/lib/media'
 import { Button } from '@/components/ui/button'
 import {
   Card,
@@ -368,7 +369,7 @@ const onSubmit = handleSubmit(async (form) => {
           />
           <img
             v-if="qrisUrl"
-            :src="qrisUrl"
+            :src="mediaSrc(qrisUrl)"
             alt="Kode QRIS tersimpan"
             class="max-w-48 rounded-xl border object-contain"
           />

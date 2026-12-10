@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, shallowRef, watch } from 'vue'
 import { PauseIcon, PlayIcon } from '@lucide/vue'
+import { mediaSrc } from '@/lib/media'
 import { Button } from '@/components/ui/button'
 
 const { musicUrl, preview } = defineProps<{
@@ -13,7 +14,7 @@ let audio: HTMLAudioElement | null = null
 
 function ensureAudio(): HTMLAudioElement {
   if (!audio) {
-    audio = new Audio(musicUrl)
+    audio = new Audio(mediaSrc(musicUrl))
     audio.loop = true
     audio.addEventListener('ended', () => {
       playing.value = false
@@ -28,7 +29,7 @@ watch(
     if (!audio) return
     const wasPlaying = playing.value
     audio.pause()
-    audio.src = nextUrl
+    audio.src = mediaSrc(nextUrl)
     if (wasPlaying) {
       void audio.play().catch(() => {
         playing.value = false

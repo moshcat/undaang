@@ -1,7 +1,7 @@
 {
   "item": [
     {
-      "id": "9d097b3e-b445-4926-9279-459694f4b4e3",
+      "id": "93c5471c-d208-4c70-8196-92e8831cf639",
       "name": "System",
       "description": {
         "content": "",
@@ -9,7 +9,7 @@
       },
       "item": [
         {
-          "id": "dabe6ec4-a9a8-440e-800e-1598ebdb5d99",
+          "id": "e7e7cd78-12c6-4391-a0af-3037709c1490",
           "name": "Service health",
           "request": {
             "name": "Service health",
@@ -37,7 +37,7 @@
           },
           "response": [
             {
-              "id": "c412cc8f-40da-4243-8290-687213ac9d61",
+              "id": "a1fd73f1-93fb-4c45-beff-8cfe270fcdd6",
               "name": "Service is running",
               "originalRequest": {
                 "url": {
@@ -67,7 +67,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"status\": \"ok\",\n    \"db\": \"down\"\n  }\n}",
+              "body": "{\n  \"data\": {\n    \"status\": \"ok\",\n    \"db\": \"up\"\n  }\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             }
@@ -81,7 +81,7 @@
       "event": []
     },
     {
-      "id": "d7e74add-1da9-4409-9968-9de09dcf5ed4",
+      "id": "fb0f6882-2325-48bb-a79a-bc2c88ec55ad",
       "name": "Auth",
       "description": {
         "content": "",
@@ -89,7 +89,7 @@
       },
       "item": [
         {
-          "id": "4b7183f4-0c57-4b08-b5d2-f5c2811d02c1",
+          "id": "6b6a9224-bec3-4999-af14-da4f55912ad4",
           "name": "Register a new account",
           "request": {
             "name": "Register a new account",
@@ -133,7 +133,7 @@
           },
           "response": [
             {
-              "id": "5eb1bffc-0154-4dab-a876-44cececac290",
+              "id": "e20d1500-0074-4b61-abf3-00075cd3e38b",
               "name": "Account created",
               "originalRequest": {
                 "url": {
@@ -174,12 +174,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"user\": {\n      \"id\": \"string\",\n      \"name\": \"string\",\n      \"email\": \"rzrv2XrIjAPK@lKBOHVJfDMiBQXfheA.dtv\",\n      \"role\": \"user\",\n      \"createdAt\": \"1994-10-24T23:58:57.186Z\",\n      \"updatedAt\": \"1999-06-01T19:22:25.386Z\"\n    },\n    \"token\": \"string\",\n    \"token_type\": \"Bearer\",\n    \"expires_in\": 843.7234721278041\n  }\n}",
+              "body": "{\n  \"data\": {\n    \"user\": {\n      \"id\": \"string\",\n      \"name\": \"string\",\n      \"email\": \"FLsLo@UkU.jm\",\n      \"role\": \"user\",\n      \"createdAt\": \"1979-02-20T16:04:29.945Z\",\n      \"updatedAt\": \"1989-04-25T00:29:23.873Z\"\n    },\n    \"token\": \"string\",\n    \"token_type\": \"Bearer\",\n    \"expires_in\": 4710.719223274263\n  }\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "23b9c337-2aca-47f2-b94f-7778d902e10f",
+              "id": "5ce8b72c-4196-43c4-95ff-5dc0f3a9333e",
               "name": "Invalid request",
               "originalRequest": {
                 "url": {
@@ -219,7 +219,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "d306b01c-2e22-4145-9470-c79b4a6e483d",
+              "id": "86ca95d4-4853-4307-8966-ba6f8977a28a",
               "name": "Email is already registered",
               "originalRequest": {
                 "url": {
@@ -276,7 +276,7 @@
           }
         },
         {
-          "id": "c5f0738f-ede4-4ce8-a708-d2537e01eef2",
+          "id": "59af8846-5ff4-4e43-8b03-57063bac490c",
           "name": "Log in and receive a JWT",
           "request": {
             "name": "Log in and receive a JWT",
@@ -320,7 +320,7 @@
           },
           "response": [
             {
-              "id": "2bf0e6d3-4a03-43d8-9881-b4865e291ecf",
+              "id": "551cacf7-20f6-4d74-9276-d1fff40306b1",
               "name": "Logged in",
               "originalRequest": {
                 "url": {
@@ -361,12 +361,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"user\": {\n      \"id\": \"string\",\n      \"name\": \"string\",\n      \"email\": \"rzrv2XrIjAPK@lKBOHVJfDMiBQXfheA.dtv\",\n      \"role\": \"user\",\n      \"createdAt\": \"1994-10-24T23:58:57.186Z\",\n      \"updatedAt\": \"1999-06-01T19:22:25.386Z\"\n    },\n    \"token\": \"string\",\n    \"token_type\": \"Bearer\",\n    \"expires_in\": 843.7234721278041\n  }\n}",
+              "body": "{\n  \"data\": {\n    \"user\": {\n      \"id\": \"string\",\n      \"name\": \"string\",\n      \"email\": \"FLsLo@UkU.jm\",\n      \"role\": \"user\",\n      \"createdAt\": \"1979-02-20T16:04:29.945Z\",\n      \"updatedAt\": \"1989-04-25T00:29:23.873Z\"\n    },\n    \"token\": \"string\",\n    \"token_type\": \"Bearer\",\n    \"expires_in\": 4710.719223274263\n  }\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "37d059b5-8a86-46c6-b76c-275a4407def2",
+              "id": "f67ecaaa-42ca-468f-9e4e-3689b70252ca",
               "name": "Invalid request",
               "originalRequest": {
                 "url": {
@@ -406,7 +406,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "fa64f043-8550-4cb2-a71e-c5b061d4b9c4",
+              "id": "8cccdfb9-0737-4ab7-9d31-2a8b9e2095aa",
               "name": "Wrong email or password",
               "originalRequest": {
                 "url": {
@@ -446,7 +446,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "8105ca9e-b78f-40fd-b2b2-3f215e12933e",
+              "id": "611a8b2a-2f96-488e-a159-e79e94aad214",
               "name": "Too many requests",
               "originalRequest": {
                 "url": {
@@ -503,7 +503,7 @@
           }
         },
         {
-          "id": "69d7a45a-c07b-4a33-9b98-22600a6d924b",
+          "id": "bfcc09eb-7afa-47d3-ba3c-72f1e857406b",
           "name": "Current user profile",
           "request": {
             "name": "Current user profile",
@@ -531,7 +531,7 @@
           },
           "response": [
             {
-              "id": "b34e92ea-d5c1-47b5-b644-9e0351f66cd1",
+              "id": "f40f4549-3d75-4f41-ba33-865c89ee20a0",
               "name": "Profile",
               "originalRequest": {
                 "url": {
@@ -564,12 +564,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"name\": \"string\",\n    \"email\": \"6dv@VIn.yfa\",\n    \"role\": \"admin\",\n    \"createdAt\": \"1956-04-16T05:32:34.134Z\",\n    \"updatedAt\": \"1979-11-03T12:40:54.800Z\"\n  }\n}",
+              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"name\": \"string\",\n    \"email\": \"nFvSdnU@xnxZIkaoKSTsKBxZCfGkCAwylcGUxuP.grkr\",\n    \"role\": \"user\",\n    \"createdAt\": \"1980-03-10T09:15:04.428Z\",\n    \"updatedAt\": \"1963-12-29T03:53:57.120Z\"\n  }\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "1503e6b2-d326-4320-b8f6-9897ddd01a46",
+              "id": "63e1005b-f008-416c-9764-e10ea13e9c97",
               "name": "Missing or invalid token",
               "originalRequest": {
                 "url": {
@@ -610,7 +610,7 @@
       "event": []
     },
     {
-      "id": "be5f9f9a-4903-4eb3-835f-7832177cceab",
+      "id": "9e6854f0-f889-43b7-bf98-453198c88b86",
       "name": "Themes",
       "description": {
         "content": "",
@@ -618,7 +618,7 @@
       },
       "item": [
         {
-          "id": "36154da0-fbb6-4bc2-8944-64cb0485d810",
+          "id": "1b45d019-49f2-4af5-92c2-99e7533a1782",
           "name": "Active theme catalog",
           "request": {
             "name": "Active theme catalog",
@@ -654,7 +654,7 @@
           },
           "response": [
             {
-              "id": "29cc4fb4-ae52-4b5b-8c56-fc115f039e9d",
+              "id": "6124421e-af7e-4bf3-b1d8-f9139c872f8c",
               "name": "Themes",
               "originalRequest": {
                 "url": {
@@ -691,12 +691,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": [\n    {\n      \"id\": \"string\",\n      \"code\": \"string\",\n      \"name\": \"string\",\n      \"tier\": \"premium\",\n      \"preview_url\": \"string\",\n      \"defaults\": {\n        \"primary_color\": \"string\",\n        \"font\": \"string\"\n      },\n      \"is_active\": true,\n      \"createdAt\": \"1974-07-09T19:27:52.463Z\",\n      \"updatedAt\": \"1951-11-06T04:03:18.595Z\"\n    },\n    {\n      \"id\": \"string\",\n      \"code\": \"string\",\n      \"name\": \"string\",\n      \"tier\": \"free\",\n      \"preview_url\": \"string\",\n      \"defaults\": {\n        \"primary_color\": \"string\",\n        \"font\": \"string\"\n      },\n      \"is_active\": true,\n      \"createdAt\": \"1986-10-04T07:00:38.713Z\",\n      \"updatedAt\": \"1970-12-05T19:53:18.706Z\"\n    }\n  ]\n}",
+              "body": "{\n  \"data\": [\n    {\n      \"id\": \"string\",\n      \"code\": \"string\",\n      \"name\": \"string\",\n      \"tier\": \"premium\",\n      \"preview_url\": \"string\",\n      \"defaults\": {\n        \"primary_color\": \"string\",\n        \"font\": \"string\"\n      },\n      \"is_active\": false,\n      \"createdAt\": \"2015-03-15T17:08:28.916Z\",\n      \"updatedAt\": \"1962-11-30T16:17:30.422Z\"\n    },\n    {\n      \"id\": \"string\",\n      \"code\": \"string\",\n      \"name\": \"string\",\n      \"tier\": \"premium\",\n      \"preview_url\": \"string\",\n      \"defaults\": {\n        \"primary_color\": \"string\",\n        \"font\": \"string\"\n      },\n      \"is_active\": true,\n      \"createdAt\": \"1954-07-29T00:35:50.761Z\",\n      \"updatedAt\": \"2025-11-02T09:17:33.251Z\"\n    }\n  ]\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "b2dbd17b-566d-4922-9675-7e8e02347323",
+              "id": "c704da12-222a-43c9-9a65-9d9f2e1965e8",
               "name": "Invalid request",
               "originalRequest": {
                 "url": {
@@ -741,7 +741,7 @@
       "event": []
     },
     {
-      "id": "49b02298-1193-45ad-863d-cf413e91608b",
+      "id": "ab3e454c-070a-42c6-8a8f-7c51717af49b",
       "name": "Invitations",
       "description": {
         "content": "",
@@ -749,7 +749,7 @@
       },
       "item": [
         {
-          "id": "03614ef6-3b67-4c3b-9afa-947e993559e5",
+          "id": "3d1bd1d7-275e-46e1-a9b4-e0e58a866791",
           "name": "List my invitations",
           "request": {
             "name": "List my invitations",
@@ -792,7 +792,7 @@
           },
           "response": [
             {
-              "id": "239c5017-6eb6-4e72-8885-e53681f7ebb7",
+              "id": "4a1f94d2-248a-40c9-bece-a7d81c2a748f",
               "name": "Invitations",
               "originalRequest": {
                 "url": {
@@ -837,12 +837,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": [\n    {\n      \"id\": \"string\",\n      \"owner_id\": \"string\",\n      \"slug\": \"string\",\n      \"theme_id\": \"string\",\n      \"status\": \"draft\",\n      \"plan\": \"free\",\n      \"plan_expires_at\": \"1958-07-23T00:42:44.041Z\",\n      \"couple\": {\n        \"groom\": {\n          \"name\": \"string\",\n          \"nickname\": \"string\",\n          \"parents\": \"string\",\n          \"photo_url\": \"string\"\n        },\n        \"bride\": {\n          \"name\": \"string\",\n          \"nickname\": \"string\",\n          \"parents\": \"string\",\n          \"photo_url\": \"string\"\n        }\n      },\n      \"events\": [\n        {\n          \"id\": \"string\",\n          \"type\": \"string\",\n          \"start_at\": \"2003-07-12T08:48:55.216Z\",\n          \"end_at\": \"1957-10-17T08:22:54.487Z\",\n          \"venue\": \"string\",\n          \"address\": \"string\",\n          \"maps_url\": \"string\"\n        },\n        {\n          \"id\": \"string\",\n          \"type\": \"string\",\n          \"start_at\": \"1990-10-13T23:54:12.722Z\",\n          \"end_at\": \"1949-07-21T17:40:22.474Z\",\n          \"venue\": \"string\",\n          \"address\": \"string\",\n          \"maps_url\": \"string\"\n        }\n      ],\n      \"gallery\": [\n        {\n          \"url\": \"string\",\n          \"caption\": \"string\",\n          \"order\": 945.3465984266674\n        },\n        {\n          \"url\": \"string\",\n          \"caption\": \"string\",\n          \"order\": 6299.87110489752\n        }\n      ],\n      \"stories\": [\n        {\n          \"date\": \"1961-03-28T09:57:12.980Z\",\n          \"title\": \"string\",\n          \"body\": \"string\"\n        },\n        {\n          \"date\": \"1995-06-04T10:49:56.406Z\",\n          \"title\": \"string\",\n          \"body\": \"string\"\n        }\n      ],\n      \"gift_accounts\": [\n        {\n          \"bank\": \"string\",\n          \"account_no\": \"string\",\n          \"account_name\": \"string\"\n        },\n        {\n          \"bank\": \"string\",\n          \"account_no\": \"string\",\n          \"account_name\": \"string\"\n        }\n      ],\n      \"gift_qris_url\": \"string\",\n      \"settings\": {\n        \"primary_color\": \"string\",\n        \"music_url\": \"string\",\n        \"show_wishes\": false\n      },\n      \"view_count\": 6758.191019076188,\n      \"limits\": {\n        \"guest_quota\": 7567.856362022532,\n        \"gallery_limit\": 6887.950091273129,\n        \"theme_tiers\": [\n          \"basic\",\n          \"free\"\n        ],\n        \"watermark\": false,\n        \"music\": false,\n        \"gift_accounts\": true,\n        \"csv_import\": false,\n        \"rsvp_export\": false\n      },\n      \"createdAt\": \"1957-09-15T01:45:02.451Z\",\n      \"updatedAt\": \"1994-05-29T22:30:30.341Z\"\n    },\n    {\n      \"id\": \"string\",\n      \"owner_id\": \"string\",\n      \"slug\": \"string\",\n      \"theme_id\": \"string\",\n      \"status\": \"published\",\n      \"plan\": \"basic\",\n      \"plan_expires_at\": \"1950-02-06T14:22:39.059Z\",\n      \"couple\": {\n        \"groom\": {\n          \"name\": \"string\",\n          \"nickname\": \"string\",\n          \"parents\": \"string\",\n          \"photo_url\": \"string\"\n        },\n        \"bride\": {\n          \"name\": \"string\",\n          \"nickname\": \"string\",\n          \"parents\": \"string\",\n          \"photo_url\": \"string\"\n        }\n      },\n      \"events\": [\n        {\n          \"id\": \"string\",\n          \"type\": \"string\",\n          \"start_at\": \"1969-11-16T09:11:16.666Z\",\n          \"end_at\": \"1993-11-12T04:19:17.076Z\",\n          \"venue\": \"string\",\n          \"address\": \"string\",\n          \"maps_url\": \"string\"\n        },\n        {\n          \"id\": \"string\",\n          \"type\": \"string\",\n          \"start_at\": \"2005-07-15T19:20:54.321Z\",\n          \"end_at\": \"2013-06-25T09:59:35.940Z\",\n          \"venue\": \"string\",\n          \"address\": \"string\",\n          \"maps_url\": \"string\"\n        }\n      ],\n      \"gallery\": [\n        {\n          \"url\": \"string\",\n          \"caption\": \"string\",\n          \"order\": 8778.073613905635\n        },\n        {\n          \"url\": \"string\",\n          \"caption\": \"string\",\n          \"order\": 4192.790378937104\n        }\n      ],\n      \"stories\": [\n        {\n          \"date\": \"1968-06-11T15:18:28.259Z\",\n          \"title\": \"string\",\n          \"body\": \"string\"\n        },\n        {\n          \"date\": \"1987-03-29T01:29:25.920Z\",\n          \"title\": \"string\",\n          \"body\": \"string\"\n        }\n      ],\n      \"gift_accounts\": [\n        {\n          \"bank\": \"string\",\n          \"account_no\": \"string\",\n          \"account_name\": \"string\"\n        },\n        {\n          \"bank\": \"string\",\n          \"account_no\": \"string\",\n          \"account_name\": \"string\"\n        }\n      ],\n      \"gift_qris_url\": \"string\",\n      \"settings\": {\n        \"primary_color\": \"string\",\n        \"music_url\": \"string\",\n        \"show_wishes\": false\n      },\n      \"view_count\": 6513.76731849298,\n      \"limits\": {\n        \"guest_quota\": 5289.088713793988,\n        \"gallery_limit\": 8513.024049932139,\n        \"theme_tiers\": [\n          \"free\",\n          \"free\"\n        ],\n        \"watermark\": false,\n        \"music\": false,\n        \"gift_accounts\": false,\n        \"csv_import\": true,\n        \"rsvp_export\": true\n      },\n      \"createdAt\": \"2002-02-24T10:24:06.366Z\",\n      \"updatedAt\": \"2018-05-18T07:03:20.238Z\"\n    }\n  ],\n  \"meta\": {\n    \"page\": 6014.277808648336,\n    \"limit\": 5935.290657343344,\n    \"total\": 2913.2942118023784,\n    \"total_pages\": 8200.094567988228\n  }\n}",
+              "body": "{\n  \"data\": [\n    {\n      \"id\": \"string\",\n      \"owner_id\": \"string\",\n      \"slug\": \"string\",\n      \"theme_id\": \"string\",\n      \"status\": \"suspended\",\n      \"plan\": \"premium\",\n      \"plan_expires_at\": \"1995-09-01T15:17:09.005Z\",\n      \"couple\": {\n        \"groom\": {\n          \"name\": \"string\",\n          \"nickname\": \"string\",\n          \"parents\": \"string\",\n          \"photo_url\": \"string\"\n        },\n        \"bride\": {\n          \"name\": \"string\",\n          \"nickname\": \"string\",\n          \"parents\": \"string\",\n          \"photo_url\": \"string\"\n        }\n      },\n      \"events\": [\n        {\n          \"id\": \"string\",\n          \"type\": \"string\",\n          \"start_at\": \"1987-12-21T08:45:00.012Z\",\n          \"end_at\": \"1956-05-20T02:16:27.659Z\",\n          \"venue\": \"string\",\n          \"address\": \"string\",\n          \"maps_url\": \"string\"\n        },\n        {\n          \"id\": \"string\",\n          \"type\": \"string\",\n          \"start_at\": \"2001-08-29T08:29:07.042Z\",\n          \"end_at\": \"2001-08-01T10:29:58.540Z\",\n          \"venue\": \"string\",\n          \"address\": \"string\",\n          \"maps_url\": \"string\"\n        }\n      ],\n      \"gallery\": [\n        {\n          \"url\": \"string\",\n          \"caption\": \"string\",\n          \"order\": 9018.870256805667\n        },\n        {\n          \"url\": \"string\",\n          \"caption\": \"string\",\n          \"order\": 8031.612272931237\n        }\n      ],\n      \"stories\": [\n        {\n          \"date\": \"1966-05-27T09:11:42.841Z\",\n          \"title\": \"string\",\n          \"body\": \"string\"\n        },\n        {\n          \"date\": \"2026-08-21T18:00:13.547Z\",\n          \"title\": \"string\",\n          \"body\": \"string\"\n        }\n      ],\n      \"gift_accounts\": [\n        {\n          \"bank\": \"string\",\n          \"account_no\": \"string\",\n          \"account_name\": \"string\"\n        },\n        {\n          \"bank\": \"string\",\n          \"account_no\": \"string\",\n          \"account_name\": \"string\"\n        }\n      ],\n      \"gift_qris_url\": \"string\",\n      \"settings\": {\n        \"primary_color\": \"string\",\n        \"music_url\": \"string\",\n        \"show_wishes\": true\n      },\n      \"view_count\": 2882.690328520229,\n      \"limits\": {\n        \"guest_quota\": 8188.062300069856,\n        \"gallery_limit\": 9386.13750188369,\n        \"theme_tiers\": [\n          \"premium\",\n          \"basic\"\n        ],\n        \"watermark\": false,\n        \"music\": true,\n        \"gift_accounts\": true,\n        \"csv_import\": false,\n        \"rsvp_export\": false\n      },\n      \"createdAt\": \"2019-07-02T18:50:04.267Z\",\n      \"updatedAt\": \"1996-11-10T08:46:17.858Z\"\n    },\n    {\n      \"id\": \"string\",\n      \"owner_id\": \"string\",\n      \"slug\": \"string\",\n      \"theme_id\": \"string\",\n      \"status\": \"draft\",\n      \"plan\": \"basic\",\n      \"plan_expires_at\": \"2015-11-28T01:31:59.157Z\",\n      \"couple\": {\n        \"groom\": {\n          \"name\": \"string\",\n          \"nickname\": \"string\",\n          \"parents\": \"string\",\n          \"photo_url\": \"string\"\n        },\n        \"bride\": {\n          \"name\": \"string\",\n          \"nickname\": \"string\",\n          \"parents\": \"string\",\n          \"photo_url\": \"string\"\n        }\n      },\n      \"events\": [\n        {\n          \"id\": \"string\",\n          \"type\": \"string\",\n          \"start_at\": \"1975-03-08T15:07:57.257Z\",\n          \"end_at\": \"2023-11-05T08:48:38.181Z\",\n          \"venue\": \"string\",\n          \"address\": \"string\",\n          \"maps_url\": \"string\"\n        },\n        {\n          \"id\": \"string\",\n          \"type\": \"string\",\n          \"start_at\": \"1986-07-05T05:58:21.476Z\",\n          \"end_at\": \"1962-12-12T20:44:52.910Z\",\n          \"venue\": \"string\",\n          \"address\": \"string\",\n          \"maps_url\": \"string\"\n        }\n      ],\n      \"gallery\": [\n        {\n          \"url\": \"string\",\n          \"caption\": \"string\",\n          \"order\": 2446.9191717100703\n        },\n        {\n          \"url\": \"string\",\n          \"caption\": \"string\",\n          \"order\": 6423.709547116854\n        }\n      ],\n      \"stories\": [\n        {\n          \"date\": \"1956-08-12T10:49:43.055Z\",\n          \"title\": \"string\",\n          \"body\": \"string\"\n        },\n        {\n          \"date\": \"1950-08-02T07:03:34.144Z\",\n          \"title\": \"string\",\n          \"body\": \"string\"\n        }\n      ],\n      \"gift_accounts\": [\n        {\n          \"bank\": \"string\",\n          \"account_no\": \"string\",\n          \"account_name\": \"string\"\n        },\n        {\n          \"bank\": \"string\",\n          \"account_no\": \"string\",\n          \"account_name\": \"string\"\n        }\n      ],\n      \"gift_qris_url\": \"string\",\n      \"settings\": {\n        \"primary_color\": \"string\",\n        \"music_url\": \"string\",\n        \"show_wishes\": true\n      },\n      \"view_count\": 5016.296054725302,\n      \"limits\": {\n        \"guest_quota\": 2804.631203372806,\n        \"gallery_limit\": 38.23590757878414,\n        \"theme_tiers\": [\n          \"premium\",\n          \"premium\"\n        ],\n        \"watermark\": false,\n        \"music\": true,\n        \"gift_accounts\": true,\n        \"csv_import\": true,\n        \"rsvp_export\": false\n      },\n      \"createdAt\": \"1978-01-21T20:38:50.025Z\",\n      \"updatedAt\": \"1954-10-06T14:22:43.574Z\"\n    }\n  ],\n  \"meta\": {\n    \"page\": 9380.40796664701,\n    \"limit\": 3661.5212764298567,\n    \"total\": 6494.242837093878,\n    \"total_pages\": 8474.267844508617\n  }\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "ded2e415-6efb-42b3-9889-60d58d6aa9f7",
+              "id": "9c61d3c1-7257-4a1c-96f2-2bd06bfbea9f",
               "name": "Missing or invalid token",
               "originalRequest": {
                 "url": {
@@ -892,7 +892,7 @@
           }
         },
         {
-          "id": "32292477-d73e-4d2e-bf0d-12d5e76264d1",
+          "id": "96fda26e-5b97-486f-a566-58d6e4a92d18",
           "name": "Create a draft invitation on the free plan",
           "request": {
             "name": "Create a draft invitation on the free plan",
@@ -932,7 +932,7 @@
           },
           "response": [
             {
-              "id": "cdb6f66c-463d-4fb8-80a0-03a0938e6e37",
+              "id": "bdef449a-e780-4a8e-8fc4-e2131b0b231d",
               "name": "Invitation created",
               "originalRequest": {
                 "url": {
@@ -972,12 +972,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"owner_id\": \"string\",\n    \"slug\": \"string\",\n    \"theme_id\": \"string\",\n    \"status\": \"suspended\",\n    \"plan\": \"free\",\n    \"plan_expires_at\": \"1970-10-26T01:46:19.607Z\",\n    \"couple\": {\n      \"groom\": {\n        \"name\": \"string\",\n        \"nickname\": \"string\",\n        \"parents\": \"string\",\n        \"photo_url\": \"string\"\n      },\n      \"bride\": {\n        \"name\": \"string\",\n        \"nickname\": \"string\",\n        \"parents\": \"string\",\n        \"photo_url\": \"string\"\n      }\n    },\n    \"events\": [\n      {\n        \"id\": \"string\",\n        \"type\": \"string\",\n        \"start_at\": \"1971-02-10T10:39:20.556Z\",\n        \"end_at\": \"1994-01-08T00:50:50.471Z\",\n        \"venue\": \"string\",\n        \"address\": \"string\",\n        \"maps_url\": \"string\"\n      },\n      {\n        \"id\": \"string\",\n        \"type\": \"string\",\n        \"start_at\": \"2004-11-14T00:21:55.230Z\",\n        \"end_at\": \"1959-10-12T09:51:04.640Z\",\n        \"venue\": \"string\",\n        \"address\": \"string\",\n        \"maps_url\": \"string\"\n      }\n    ],\n    \"gallery\": [\n      {\n        \"url\": \"string\",\n        \"caption\": \"string\",\n        \"order\": 5595.488017839255\n      },\n      {\n        \"url\": \"string\",\n        \"caption\": \"string\",\n        \"order\": 5209.335697377085\n      }\n    ],\n    \"stories\": [\n      {\n        \"date\": \"1953-06-28T20:45:40.514Z\",\n        \"title\": \"string\",\n        \"body\": \"string\"\n      },\n      {\n        \"date\": \"1965-05-10T08:20:50.552Z\",\n        \"title\": \"string\",\n        \"body\": \"string\"\n      }\n    ],\n    \"gift_accounts\": [\n      {\n        \"bank\": \"string\",\n        \"account_no\": \"string\",\n        \"account_name\": \"string\"\n      },\n      {\n        \"bank\": \"string\",\n        \"account_no\": \"string\",\n        \"account_name\": \"string\"\n      }\n    ],\n    \"gift_qris_url\": \"string\",\n    \"settings\": {\n      \"primary_color\": \"string\",\n      \"music_url\": \"string\",\n      \"show_wishes\": false\n    },\n    \"view_count\": 3626.0729176726627,\n    \"limits\": {\n      \"guest_quota\": 4069.778606588247,\n      \"gallery_limit\": 6812.311482152291,\n      \"theme_tiers\": [\n        \"premium\",\n        \"premium\"\n      ],\n      \"watermark\": false,\n      \"music\": true,\n      \"gift_accounts\": true,\n      \"csv_import\": false,\n      \"rsvp_export\": true\n    },\n    \"createdAt\": \"1993-12-27T19:23:16.636Z\",\n    \"updatedAt\": \"1985-12-08T14:35:47.993Z\"\n  }\n}",
+              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"owner_id\": \"string\",\n    \"slug\": \"string\",\n    \"theme_id\": \"string\",\n    \"status\": \"suspended\",\n    \"plan\": \"free\",\n    \"plan_expires_at\": \"1974-01-31T00:19:47.294Z\",\n    \"couple\": {\n      \"groom\": {\n        \"name\": \"string\",\n        \"nickname\": \"string\",\n        \"parents\": \"string\",\n        \"photo_url\": \"string\"\n      },\n      \"bride\": {\n        \"name\": \"string\",\n        \"nickname\": \"string\",\n        \"parents\": \"string\",\n        \"photo_url\": \"string\"\n      }\n    },\n    \"events\": [\n      {\n        \"id\": \"string\",\n        \"type\": \"string\",\n        \"start_at\": \"2009-05-23T10:14:17.171Z\",\n        \"end_at\": \"1985-02-02T17:05:01.390Z\",\n        \"venue\": \"string\",\n        \"address\": \"string\",\n        \"maps_url\": \"string\"\n      },\n      {\n        \"id\": \"string\",\n        \"type\": \"string\",\n        \"start_at\": \"2002-10-18T22:01:50.097Z\",\n        \"end_at\": \"2006-06-01T08:36:15.260Z\",\n        \"venue\": \"string\",\n        \"address\": \"string\",\n        \"maps_url\": \"string\"\n      }\n    ],\n    \"gallery\": [\n      {\n        \"url\": \"string\",\n        \"caption\": \"string\",\n        \"order\": 4307.426431099536\n      },\n      {\n        \"url\": \"string\",\n        \"caption\": \"string\",\n        \"order\": 1167.485130794247\n      }\n    ],\n    \"stories\": [\n      {\n        \"date\": \"2009-06-11T06:08:38.161Z\",\n        \"title\": \"string\",\n        \"body\": \"string\"\n      },\n      {\n        \"date\": \"1999-11-03T12:09:20.932Z\",\n        \"title\": \"string\",\n        \"body\": \"string\"\n      }\n    ],\n    \"gift_accounts\": [\n      {\n        \"bank\": \"string\",\n        \"account_no\": \"string\",\n        \"account_name\": \"string\"\n      },\n      {\n        \"bank\": \"string\",\n        \"account_no\": \"string\",\n        \"account_name\": \"string\"\n      }\n    ],\n    \"gift_qris_url\": \"string\",\n    \"settings\": {\n      \"primary_color\": \"string\",\n      \"music_url\": \"string\",\n      \"show_wishes\": true\n    },\n    \"view_count\": 9229.247346344695,\n    \"limits\": {\n      \"guest_quota\": 5912.397229316414,\n      \"gallery_limit\": 2422.311591199633,\n      \"theme_tiers\": [\n        \"basic\",\n        \"premium\"\n      ],\n      \"watermark\": false,\n      \"music\": true,\n      \"gift_accounts\": true,\n      \"csv_import\": false,\n      \"rsvp_export\": false\n    },\n    \"createdAt\": \"1953-02-09T11:54:49.819Z\",\n    \"updatedAt\": \"2021-12-24T22:13:00.186Z\"\n  }\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "76d55a61-0442-40ad-9f7f-752a791c8950",
+              "id": "5afd7dfd-eeb2-4b65-aed6-6eaaa8ac7c41",
               "name": "Invalid request",
               "originalRequest": {
                 "url": {
@@ -1016,7 +1016,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "c5e616e7-6f06-42b8-919e-f5ab8a537071",
+              "id": "eb9fe359-5889-42df-8d8f-879273f03468",
               "name": "Missing or invalid token",
               "originalRequest": {
                 "url": {
@@ -1055,7 +1055,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "69420f0a-0fb2-4687-a880-467ec68b4bff",
+              "id": "59d1b4cf-2034-4a10-9963-12e9859eb736",
               "name": "Feature is not included in the invitation plan",
               "originalRequest": {
                 "url": {
@@ -1094,7 +1094,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "cc41ccc3-671d-440b-a9fa-7d926f22dbb5",
+              "id": "616ce22c-0dff-414a-808f-d241549b4e74",
               "name": "Slug is already taken",
               "originalRequest": {
                 "url": {
@@ -1139,7 +1139,7 @@
           }
         },
         {
-          "id": "ce448b48-90a1-4d36-9021-1e6c478fa516",
+          "id": "b970349c-f898-4ce8-9fbf-c953ba48c7f9",
           "name": "Invitation detail for the editor",
           "request": {
             "name": "Invitation detail for the editor",
@@ -1175,7 +1175,7 @@
           },
           "response": [
             {
-              "id": "3c2944e7-b4d9-40a0-986c-bdd4bd0db73b",
+              "id": "67efff6a-ba27-4ed9-a90f-b8f25a254cfa",
               "name": "Invitation",
               "originalRequest": {
                 "url": {
@@ -1216,12 +1216,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"owner_id\": \"string\",\n    \"slug\": \"string\",\n    \"theme_id\": \"string\",\n    \"status\": \"suspended\",\n    \"plan\": \"free\",\n    \"plan_expires_at\": \"1970-10-26T01:46:19.607Z\",\n    \"couple\": {\n      \"groom\": {\n        \"name\": \"string\",\n        \"nickname\": \"string\",\n        \"parents\": \"string\",\n        \"photo_url\": \"string\"\n      },\n      \"bride\": {\n        \"name\": \"string\",\n        \"nickname\": \"string\",\n        \"parents\": \"string\",\n        \"photo_url\": \"string\"\n      }\n    },\n    \"events\": [\n      {\n        \"id\": \"string\",\n        \"type\": \"string\",\n        \"start_at\": \"1971-02-10T10:39:20.556Z\",\n        \"end_at\": \"1994-01-08T00:50:50.471Z\",\n        \"venue\": \"string\",\n        \"address\": \"string\",\n        \"maps_url\": \"string\"\n      },\n      {\n        \"id\": \"string\",\n        \"type\": \"string\",\n        \"start_at\": \"2004-11-14T00:21:55.230Z\",\n        \"end_at\": \"1959-10-12T09:51:04.640Z\",\n        \"venue\": \"string\",\n        \"address\": \"string\",\n        \"maps_url\": \"string\"\n      }\n    ],\n    \"gallery\": [\n      {\n        \"url\": \"string\",\n        \"caption\": \"string\",\n        \"order\": 5595.488017839255\n      },\n      {\n        \"url\": \"string\",\n        \"caption\": \"string\",\n        \"order\": 5209.335697377085\n      }\n    ],\n    \"stories\": [\n      {\n        \"date\": \"1953-06-28T20:45:40.514Z\",\n        \"title\": \"string\",\n        \"body\": \"string\"\n      },\n      {\n        \"date\": \"1965-05-10T08:20:50.552Z\",\n        \"title\": \"string\",\n        \"body\": \"string\"\n      }\n    ],\n    \"gift_accounts\": [\n      {\n        \"bank\": \"string\",\n        \"account_no\": \"string\",\n        \"account_name\": \"string\"\n      },\n      {\n        \"bank\": \"string\",\n        \"account_no\": \"string\",\n        \"account_name\": \"string\"\n      }\n    ],\n    \"gift_qris_url\": \"string\",\n    \"settings\": {\n      \"primary_color\": \"string\",\n      \"music_url\": \"string\",\n      \"show_wishes\": false\n    },\n    \"view_count\": 3626.0729176726627,\n    \"limits\": {\n      \"guest_quota\": 4069.778606588247,\n      \"gallery_limit\": 6812.311482152291,\n      \"theme_tiers\": [\n        \"premium\",\n        \"premium\"\n      ],\n      \"watermark\": false,\n      \"music\": true,\n      \"gift_accounts\": true,\n      \"csv_import\": false,\n      \"rsvp_export\": true\n    },\n    \"createdAt\": \"1993-12-27T19:23:16.636Z\",\n    \"updatedAt\": \"1985-12-08T14:35:47.993Z\"\n  }\n}",
+              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"owner_id\": \"string\",\n    \"slug\": \"string\",\n    \"theme_id\": \"string\",\n    \"status\": \"suspended\",\n    \"plan\": \"free\",\n    \"plan_expires_at\": \"1974-01-31T00:19:47.294Z\",\n    \"couple\": {\n      \"groom\": {\n        \"name\": \"string\",\n        \"nickname\": \"string\",\n        \"parents\": \"string\",\n        \"photo_url\": \"string\"\n      },\n      \"bride\": {\n        \"name\": \"string\",\n        \"nickname\": \"string\",\n        \"parents\": \"string\",\n        \"photo_url\": \"string\"\n      }\n    },\n    \"events\": [\n      {\n        \"id\": \"string\",\n        \"type\": \"string\",\n        \"start_at\": \"2009-05-23T10:14:17.171Z\",\n        \"end_at\": \"1985-02-02T17:05:01.390Z\",\n        \"venue\": \"string\",\n        \"address\": \"string\",\n        \"maps_url\": \"string\"\n      },\n      {\n        \"id\": \"string\",\n        \"type\": \"string\",\n        \"start_at\": \"2002-10-18T22:01:50.097Z\",\n        \"end_at\": \"2006-06-01T08:36:15.260Z\",\n        \"venue\": \"string\",\n        \"address\": \"string\",\n        \"maps_url\": \"string\"\n      }\n    ],\n    \"gallery\": [\n      {\n        \"url\": \"string\",\n        \"caption\": \"string\",\n        \"order\": 4307.426431099536\n      },\n      {\n        \"url\": \"string\",\n        \"caption\": \"string\",\n        \"order\": 1167.485130794247\n      }\n    ],\n    \"stories\": [\n      {\n        \"date\": \"2009-06-11T06:08:38.161Z\",\n        \"title\": \"string\",\n        \"body\": \"string\"\n      },\n      {\n        \"date\": \"1999-11-03T12:09:20.932Z\",\n        \"title\": \"string\",\n        \"body\": \"string\"\n      }\n    ],\n    \"gift_accounts\": [\n      {\n        \"bank\": \"string\",\n        \"account_no\": \"string\",\n        \"account_name\": \"string\"\n      },\n      {\n        \"bank\": \"string\",\n        \"account_no\": \"string\",\n        \"account_name\": \"string\"\n      }\n    ],\n    \"gift_qris_url\": \"string\",\n    \"settings\": {\n      \"primary_color\": \"string\",\n      \"music_url\": \"string\",\n      \"show_wishes\": true\n    },\n    \"view_count\": 9229.247346344695,\n    \"limits\": {\n      \"guest_quota\": 5912.397229316414,\n      \"gallery_limit\": 2422.311591199633,\n      \"theme_tiers\": [\n        \"basic\",\n        \"premium\"\n      ],\n      \"watermark\": false,\n      \"music\": true,\n      \"gift_accounts\": true,\n      \"csv_import\": false,\n      \"rsvp_export\": false\n    },\n    \"createdAt\": \"1953-02-09T11:54:49.819Z\",\n    \"updatedAt\": \"2021-12-24T22:13:00.186Z\"\n  }\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "9a8ab28d-dadc-4ce0-a32f-a46f51a4e902",
+              "id": "f3679c8e-7e2d-4ab0-bcb4-af78e6ad7eab",
               "name": "Missing or invalid token",
               "originalRequest": {
                 "url": {
@@ -1261,7 +1261,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "320717da-e495-4a99-acc3-3fd2251e121e",
+              "id": "d72426ac-4ff7-4f55-9927-9bdc68b0cf0f",
               "name": "Not the owner, or role not allowed",
               "originalRequest": {
                 "url": {
@@ -1301,7 +1301,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "dc7eb8b5-8e66-4632-b213-f29353b83275",
+              "id": "5e96719d-8112-4d69-b1f8-ddefb7f9be1c",
               "name": "Not found",
               "originalRequest": {
                 "url": {
@@ -1347,7 +1347,7 @@
           }
         },
         {
-          "id": "3cb486a8-029d-4e3f-905b-93e82bf78eb5",
+          "id": "2bf8ca77-2656-4814-a910-5ebe0ced56fb",
           "name": "Update content, theme and settings",
           "request": {
             "name": "Update content, theme and settings",
@@ -1399,7 +1399,7 @@
           },
           "response": [
             {
-              "id": "33acd9ad-971e-4d51-9ab5-48caa88cac04",
+              "id": "4a9cddd2-b453-4283-9873-9b15683285c2",
               "name": "Invitation updated",
               "originalRequest": {
                 "url": {
@@ -1448,12 +1448,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"owner_id\": \"string\",\n    \"slug\": \"string\",\n    \"theme_id\": \"string\",\n    \"status\": \"suspended\",\n    \"plan\": \"free\",\n    \"plan_expires_at\": \"1970-10-26T01:46:19.607Z\",\n    \"couple\": {\n      \"groom\": {\n        \"name\": \"string\",\n        \"nickname\": \"string\",\n        \"parents\": \"string\",\n        \"photo_url\": \"string\"\n      },\n      \"bride\": {\n        \"name\": \"string\",\n        \"nickname\": \"string\",\n        \"parents\": \"string\",\n        \"photo_url\": \"string\"\n      }\n    },\n    \"events\": [\n      {\n        \"id\": \"string\",\n        \"type\": \"string\",\n        \"start_at\": \"1971-02-10T10:39:20.556Z\",\n        \"end_at\": \"1994-01-08T00:50:50.471Z\",\n        \"venue\": \"string\",\n        \"address\": \"string\",\n        \"maps_url\": \"string\"\n      },\n      {\n        \"id\": \"string\",\n        \"type\": \"string\",\n        \"start_at\": \"2004-11-14T00:21:55.230Z\",\n        \"end_at\": \"1959-10-12T09:51:04.640Z\",\n        \"venue\": \"string\",\n        \"address\": \"string\",\n        \"maps_url\": \"string\"\n      }\n    ],\n    \"gallery\": [\n      {\n        \"url\": \"string\",\n        \"caption\": \"string\",\n        \"order\": 5595.488017839255\n      },\n      {\n        \"url\": \"string\",\n        \"caption\": \"string\",\n        \"order\": 5209.335697377085\n      }\n    ],\n    \"stories\": [\n      {\n        \"date\": \"1953-06-28T20:45:40.514Z\",\n        \"title\": \"string\",\n        \"body\": \"string\"\n      },\n      {\n        \"date\": \"1965-05-10T08:20:50.552Z\",\n        \"title\": \"string\",\n        \"body\": \"string\"\n      }\n    ],\n    \"gift_accounts\": [\n      {\n        \"bank\": \"string\",\n        \"account_no\": \"string\",\n        \"account_name\": \"string\"\n      },\n      {\n        \"bank\": \"string\",\n        \"account_no\": \"string\",\n        \"account_name\": \"string\"\n      }\n    ],\n    \"gift_qris_url\": \"string\",\n    \"settings\": {\n      \"primary_color\": \"string\",\n      \"music_url\": \"string\",\n      \"show_wishes\": false\n    },\n    \"view_count\": 3626.0729176726627,\n    \"limits\": {\n      \"guest_quota\": 4069.778606588247,\n      \"gallery_limit\": 6812.311482152291,\n      \"theme_tiers\": [\n        \"premium\",\n        \"premium\"\n      ],\n      \"watermark\": false,\n      \"music\": true,\n      \"gift_accounts\": true,\n      \"csv_import\": false,\n      \"rsvp_export\": true\n    },\n    \"createdAt\": \"1993-12-27T19:23:16.636Z\",\n    \"updatedAt\": \"1985-12-08T14:35:47.993Z\"\n  }\n}",
+              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"owner_id\": \"string\",\n    \"slug\": \"string\",\n    \"theme_id\": \"string\",\n    \"status\": \"suspended\",\n    \"plan\": \"free\",\n    \"plan_expires_at\": \"1974-01-31T00:19:47.294Z\",\n    \"couple\": {\n      \"groom\": {\n        \"name\": \"string\",\n        \"nickname\": \"string\",\n        \"parents\": \"string\",\n        \"photo_url\": \"string\"\n      },\n      \"bride\": {\n        \"name\": \"string\",\n        \"nickname\": \"string\",\n        \"parents\": \"string\",\n        \"photo_url\": \"string\"\n      }\n    },\n    \"events\": [\n      {\n        \"id\": \"string\",\n        \"type\": \"string\",\n        \"start_at\": \"2009-05-23T10:14:17.171Z\",\n        \"end_at\": \"1985-02-02T17:05:01.390Z\",\n        \"venue\": \"string\",\n        \"address\": \"string\",\n        \"maps_url\": \"string\"\n      },\n      {\n        \"id\": \"string\",\n        \"type\": \"string\",\n        \"start_at\": \"2002-10-18T22:01:50.097Z\",\n        \"end_at\": \"2006-06-01T08:36:15.260Z\",\n        \"venue\": \"string\",\n        \"address\": \"string\",\n        \"maps_url\": \"string\"\n      }\n    ],\n    \"gallery\": [\n      {\n        \"url\": \"string\",\n        \"caption\": \"string\",\n        \"order\": 4307.426431099536\n      },\n      {\n        \"url\": \"string\",\n        \"caption\": \"string\",\n        \"order\": 1167.485130794247\n      }\n    ],\n    \"stories\": [\n      {\n        \"date\": \"2009-06-11T06:08:38.161Z\",\n        \"title\": \"string\",\n        \"body\": \"string\"\n      },\n      {\n        \"date\": \"1999-11-03T12:09:20.932Z\",\n        \"title\": \"string\",\n        \"body\": \"string\"\n      }\n    ],\n    \"gift_accounts\": [\n      {\n        \"bank\": \"string\",\n        \"account_no\": \"string\",\n        \"account_name\": \"string\"\n      },\n      {\n        \"bank\": \"string\",\n        \"account_no\": \"string\",\n        \"account_name\": \"string\"\n      }\n    ],\n    \"gift_qris_url\": \"string\",\n    \"settings\": {\n      \"primary_color\": \"string\",\n      \"music_url\": \"string\",\n      \"show_wishes\": true\n    },\n    \"view_count\": 9229.247346344695,\n    \"limits\": {\n      \"guest_quota\": 5912.397229316414,\n      \"gallery_limit\": 2422.311591199633,\n      \"theme_tiers\": [\n        \"basic\",\n        \"premium\"\n      ],\n      \"watermark\": false,\n      \"music\": true,\n      \"gift_accounts\": true,\n      \"csv_import\": false,\n      \"rsvp_export\": false\n    },\n    \"createdAt\": \"1953-02-09T11:54:49.819Z\",\n    \"updatedAt\": \"2021-12-24T22:13:00.186Z\"\n  }\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "f123496a-377e-4c2b-971b-6daa2295f430",
+              "id": "fe50768d-e18f-4fdd-bbcf-c21ae8d56832",
               "name": "Invalid request",
               "originalRequest": {
                 "url": {
@@ -1501,7 +1501,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "31ad9826-d925-46e8-8bba-98cc17b6645d",
+              "id": "a1f0ba1d-8c69-4d47-8cd4-72be4ac8853b",
               "name": "Missing or invalid token",
               "originalRequest": {
                 "url": {
@@ -1549,7 +1549,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "dc7e3ff3-2165-4cf0-9ff9-f8d1415d4df7",
+              "id": "fbafc389-84ee-4318-90e7-61d7fb4f20a5",
               "name": "Feature is not included in the invitation plan",
               "originalRequest": {
                 "url": {
@@ -1597,7 +1597,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "b382a3ee-f8bc-4509-94cd-d504acd01344",
+              "id": "400b207a-4505-4542-bdb2-17167d329744",
               "name": "Not the owner, or role not allowed",
               "originalRequest": {
                 "url": {
@@ -1645,7 +1645,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "1ca4a46e-9017-45a8-8cbd-c66f1f2d12ca",
+              "id": "4ea3f5dd-cb96-4162-a34d-f625a445a532",
               "name": "Not found",
               "originalRequest": {
                 "url": {
@@ -1693,7 +1693,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "8b584007-a4a9-4bc2-92f7-59d4c3847c66",
+              "id": "f9fd68c2-5a7b-454a-b95e-9fed90267ef7",
               "name": "Slug is already taken",
               "originalRequest": {
                 "url": {
@@ -1747,7 +1747,7 @@
           }
         },
         {
-          "id": "1535f619-a28c-4c33-b02f-ad4c9997d31f",
+          "id": "8346d0cd-6ec4-4d2a-a442-ab6ef6c33d67",
           "name": "Delete an invitation with its guests and RSVPs",
           "request": {
             "name": "Delete an invitation with its guests and RSVPs",
@@ -1783,7 +1783,7 @@
           },
           "response": [
             {
-              "id": "cbb5a018-77db-4d3e-a89a-bf9067cbd446",
+              "id": "4573cad8-885a-4bef-b71a-47272a568248",
               "name": "Deleted",
               "originalRequest": {
                 "url": {
@@ -1829,7 +1829,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "a7b2556b-0390-4882-8ee2-b4b82ebc142a",
+              "id": "de1d40d3-7080-47e9-b8af-e053eba324f3",
               "name": "Missing or invalid token",
               "originalRequest": {
                 "url": {
@@ -1869,7 +1869,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "42e44455-50af-48aa-be1b-36d55095f2d8",
+              "id": "2329ace5-f071-4fea-ae70-cd33b3b82aec",
               "name": "Not the owner, or role not allowed",
               "originalRequest": {
                 "url": {
@@ -1909,7 +1909,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "71a3a9cb-ea49-4c89-8f8e-407422f9d77a",
+              "id": "632f82ad-3681-473e-a67e-24c690d056c1",
               "name": "Not found",
               "originalRequest": {
                 "url": {
@@ -1955,7 +1955,7 @@
           }
         },
         {
-          "id": "a35754c6-e459-438b-953b-ed320613431a",
+          "id": "88dc3779-f489-463a-ac0c-44dc5a3372ea",
           "name": "Publish or unpublish",
           "request": {
             "name": "Publish or unpublish",
@@ -2005,7 +2005,7 @@
           },
           "response": [
             {
-              "id": "b6283ea2-2d75-4b9f-a8fe-6e315a291d4c",
+              "id": "4180914a-c3f8-45d3-a687-ee4474093517",
               "name": "Status changed",
               "originalRequest": {
                 "url": {
@@ -2055,12 +2055,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"owner_id\": \"string\",\n    \"slug\": \"string\",\n    \"theme_id\": \"string\",\n    \"status\": \"suspended\",\n    \"plan\": \"free\",\n    \"plan_expires_at\": \"1970-10-26T01:46:19.607Z\",\n    \"couple\": {\n      \"groom\": {\n        \"name\": \"string\",\n        \"nickname\": \"string\",\n        \"parents\": \"string\",\n        \"photo_url\": \"string\"\n      },\n      \"bride\": {\n        \"name\": \"string\",\n        \"nickname\": \"string\",\n        \"parents\": \"string\",\n        \"photo_url\": \"string\"\n      }\n    },\n    \"events\": [\n      {\n        \"id\": \"string\",\n        \"type\": \"string\",\n        \"start_at\": \"1971-02-10T10:39:20.556Z\",\n        \"end_at\": \"1994-01-08T00:50:50.471Z\",\n        \"venue\": \"string\",\n        \"address\": \"string\",\n        \"maps_url\": \"string\"\n      },\n      {\n        \"id\": \"string\",\n        \"type\": \"string\",\n        \"start_at\": \"2004-11-14T00:21:55.230Z\",\n        \"end_at\": \"1959-10-12T09:51:04.640Z\",\n        \"venue\": \"string\",\n        \"address\": \"string\",\n        \"maps_url\": \"string\"\n      }\n    ],\n    \"gallery\": [\n      {\n        \"url\": \"string\",\n        \"caption\": \"string\",\n        \"order\": 5595.488017839255\n      },\n      {\n        \"url\": \"string\",\n        \"caption\": \"string\",\n        \"order\": 5209.335697377085\n      }\n    ],\n    \"stories\": [\n      {\n        \"date\": \"1953-06-28T20:45:40.514Z\",\n        \"title\": \"string\",\n        \"body\": \"string\"\n      },\n      {\n        \"date\": \"1965-05-10T08:20:50.552Z\",\n        \"title\": \"string\",\n        \"body\": \"string\"\n      }\n    ],\n    \"gift_accounts\": [\n      {\n        \"bank\": \"string\",\n        \"account_no\": \"string\",\n        \"account_name\": \"string\"\n      },\n      {\n        \"bank\": \"string\",\n        \"account_no\": \"string\",\n        \"account_name\": \"string\"\n      }\n    ],\n    \"gift_qris_url\": \"string\",\n    \"settings\": {\n      \"primary_color\": \"string\",\n      \"music_url\": \"string\",\n      \"show_wishes\": false\n    },\n    \"view_count\": 3626.0729176726627,\n    \"limits\": {\n      \"guest_quota\": 4069.778606588247,\n      \"gallery_limit\": 6812.311482152291,\n      \"theme_tiers\": [\n        \"premium\",\n        \"premium\"\n      ],\n      \"watermark\": false,\n      \"music\": true,\n      \"gift_accounts\": true,\n      \"csv_import\": false,\n      \"rsvp_export\": true\n    },\n    \"createdAt\": \"1993-12-27T19:23:16.636Z\",\n    \"updatedAt\": \"1985-12-08T14:35:47.993Z\"\n  }\n}",
+              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"owner_id\": \"string\",\n    \"slug\": \"string\",\n    \"theme_id\": \"string\",\n    \"status\": \"suspended\",\n    \"plan\": \"free\",\n    \"plan_expires_at\": \"1974-01-31T00:19:47.294Z\",\n    \"couple\": {\n      \"groom\": {\n        \"name\": \"string\",\n        \"nickname\": \"string\",\n        \"parents\": \"string\",\n        \"photo_url\": \"string\"\n      },\n      \"bride\": {\n        \"name\": \"string\",\n        \"nickname\": \"string\",\n        \"parents\": \"string\",\n        \"photo_url\": \"string\"\n      }\n    },\n    \"events\": [\n      {\n        \"id\": \"string\",\n        \"type\": \"string\",\n        \"start_at\": \"2009-05-23T10:14:17.171Z\",\n        \"end_at\": \"1985-02-02T17:05:01.390Z\",\n        \"venue\": \"string\",\n        \"address\": \"string\",\n        \"maps_url\": \"string\"\n      },\n      {\n        \"id\": \"string\",\n        \"type\": \"string\",\n        \"start_at\": \"2002-10-18T22:01:50.097Z\",\n        \"end_at\": \"2006-06-01T08:36:15.260Z\",\n        \"venue\": \"string\",\n        \"address\": \"string\",\n        \"maps_url\": \"string\"\n      }\n    ],\n    \"gallery\": [\n      {\n        \"url\": \"string\",\n        \"caption\": \"string\",\n        \"order\": 4307.426431099536\n      },\n      {\n        \"url\": \"string\",\n        \"caption\": \"string\",\n        \"order\": 1167.485130794247\n      }\n    ],\n    \"stories\": [\n      {\n        \"date\": \"2009-06-11T06:08:38.161Z\",\n        \"title\": \"string\",\n        \"body\": \"string\"\n      },\n      {\n        \"date\": \"1999-11-03T12:09:20.932Z\",\n        \"title\": \"string\",\n        \"body\": \"string\"\n      }\n    ],\n    \"gift_accounts\": [\n      {\n        \"bank\": \"string\",\n        \"account_no\": \"string\",\n        \"account_name\": \"string\"\n      },\n      {\n        \"bank\": \"string\",\n        \"account_no\": \"string\",\n        \"account_name\": \"string\"\n      }\n    ],\n    \"gift_qris_url\": \"string\",\n    \"settings\": {\n      \"primary_color\": \"string\",\n      \"music_url\": \"string\",\n      \"show_wishes\": true\n    },\n    \"view_count\": 9229.247346344695,\n    \"limits\": {\n      \"guest_quota\": 5912.397229316414,\n      \"gallery_limit\": 2422.311591199633,\n      \"theme_tiers\": [\n        \"basic\",\n        \"premium\"\n      ],\n      \"watermark\": false,\n      \"music\": true,\n      \"gift_accounts\": true,\n      \"csv_import\": false,\n      \"rsvp_export\": false\n    },\n    \"createdAt\": \"1953-02-09T11:54:49.819Z\",\n    \"updatedAt\": \"2021-12-24T22:13:00.186Z\"\n  }\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "1dd25dc2-5804-4cb4-885d-56d4d4687729",
+              "id": "87f9cac4-2077-43a3-b27e-9e71d43ac714",
               "name": "Missing or invalid token",
               "originalRequest": {
                 "url": {
@@ -2109,7 +2109,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "07c161c2-f635-4cba-8312-0843665e208f",
+              "id": "1ea00016-f0d3-40e9-9cf2-6a0e75d4583b",
               "name": "Feature is not included in the invitation plan",
               "originalRequest": {
                 "url": {
@@ -2158,7 +2158,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "4692e1d2-1d21-442b-8592-70a906338405",
+              "id": "9566b1bf-4d03-4268-a19b-c095186b8124",
               "name": "Not the owner, or the invitation is suspended",
               "originalRequest": {
                 "url": {
@@ -2207,7 +2207,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "df3139ad-3238-4e3b-b83e-08e70389190a",
+              "id": "7417e512-e947-44ee-90b5-60f96c4b2d83",
               "name": "Not found",
               "originalRequest": {
                 "url": {
@@ -2256,7 +2256,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "24e4a959-76ba-4d96-a3f4-b1b881464fc5",
+              "id": "4fcea311-2d30-47a2-aeae-53d518ca31eb",
               "name": "Required data is incomplete",
               "originalRequest": {
                 "url": {
@@ -2311,7 +2311,7 @@
           }
         },
         {
-          "id": "3712046e-cff4-49e8-9b94-175e1329dc4e",
+          "id": "7967f7d0-db86-4f0e-89ce-bb81cab6654b",
           "name": "Dashboard statistics",
           "request": {
             "name": "Dashboard statistics",
@@ -2348,7 +2348,7 @@
           },
           "response": [
             {
-              "id": "03c5467f-43c6-4283-9813-1a0ee9804445",
+              "id": "c6a4b6d2-a963-4757-bb95-e2b7d116fd4b",
               "name": "Statistics",
               "originalRequest": {
                 "url": {
@@ -2390,12 +2390,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"view_count\": 9705.555125518915,\n    \"guests\": {\n      \"total\": 2968.937186838172,\n      \"opened\": 5937.844814930792,\n      \"not_opened\": 3686.096670637825,\n      \"responded\": 156.39219818822326,\n      \"quota\": 73.7962307626494,\n      \"remaining_quota\": 804.0314940445204\n    },\n    \"rsvps\": {\n      \"total\": 9702.167683486263,\n      \"by_attendance\": {\n        \"hadir\": {\n          \"count\": 8302.099279265629,\n          \"pax\": 1839.65955428113\n        },\n        \"tidak_hadir\": {\n          \"count\": 1264.7499515596871,\n          \"pax\": 6248.833896656023\n        },\n        \"ragu\": {\n          \"count\": 45.13741346593103,\n          \"pax\": 7176.3205301065145\n        }\n      }\n    },\n    \"estimated_attendance\": 1113.450363500188\n  }\n}",
+              "body": "{\n  \"data\": {\n    \"view_count\": 8641.942067325917,\n    \"guests\": {\n      \"total\": 9999.41057214409,\n      \"opened\": 8703.006667175861,\n      \"not_opened\": 9269.844816402716,\n      \"responded\": 7550.416684907853,\n      \"quota\": 4011.8806533030593,\n      \"remaining_quota\": 1892.6889875105658\n    },\n    \"rsvps\": {\n      \"total\": 5665.422019650862,\n      \"by_attendance\": {\n        \"hadir\": {\n          \"count\": 8428.195819524732,\n          \"pax\": 745.1722330510802\n        },\n        \"tidak_hadir\": {\n          \"count\": 2364.4761345176557,\n          \"pax\": 7849.232254135973\n        },\n        \"ragu\": {\n          \"count\": 5044.23399557173,\n          \"pax\": 138.90580436538679\n        }\n      }\n    },\n    \"estimated_attendance\": 354.3689247315585\n  }\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "b4fdff49-0ad8-4678-88b7-36d734c6d5cb",
+              "id": "aa57d409-1e34-44f9-8dc8-c24d80355f4b",
               "name": "Missing or invalid token",
               "originalRequest": {
                 "url": {
@@ -2436,7 +2436,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "695ce6d1-0e30-44d7-9e92-94ef13236e32",
+              "id": "c9ebdd9f-3565-40bf-b6ab-1e536ebc5218",
               "name": "Not the owner, or role not allowed",
               "originalRequest": {
                 "url": {
@@ -2477,7 +2477,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "fa820a8b-50f7-495f-9e50-1443818f0363",
+              "id": "0afdaeb7-4969-4b25-af18-6b4d42b2c069",
               "name": "Not found",
               "originalRequest": {
                 "url": {
@@ -2527,7 +2527,7 @@
       "event": []
     },
     {
-      "id": "d86f4ced-3773-4226-a59f-a3671b618f33",
+      "id": "8b7c0044-103d-4e64-a582-b03828bf9494",
       "name": "Guests",
       "description": {
         "content": "",
@@ -2535,7 +2535,7 @@
       },
       "item": [
         {
-          "id": "2027f87f-192c-4389-969c-cc9e8a3ac126",
+          "id": "54503b7a-752b-4b86-b127-009c2be371d6",
           "name": "List guests with search, filter, sort and pagination",
           "request": {
             "name": "List guests with search, filter, sort and pagination",
@@ -2608,7 +2608,7 @@
           },
           "response": [
             {
-              "id": "1111bb6c-80a1-497a-a829-77ceb1cf0e36",
+              "id": "ffa751a6-c610-4c9a-afcd-b2cb2fab8148",
               "name": "Guests",
               "originalRequest": {
                 "url": {
@@ -2679,12 +2679,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": [\n    {\n      \"id\": \"string\",\n      \"invitation_id\": \"string\",\n      \"name\": \"string\",\n      \"code\": \"string\",\n      \"phone\": \"string\",\n      \"group\": \"string\",\n      \"pax_quota\": 5434.90278146273,\n      \"opened_at\": \"1963-05-04T08:08:00.060Z\",\n      \"rsvp\": {\n        \"attendance\": \"hadir\",\n        \"pax\": 6920.264746153762\n      },\n      \"personal_url\": \"string\",\n      \"share_text\": \"string\",\n      \"createdAt\": \"2008-01-22T15:10:43.216Z\",\n      \"updatedAt\": \"2020-07-25T02:34:23.957Z\"\n    },\n    {\n      \"id\": \"string\",\n      \"invitation_id\": \"string\",\n      \"name\": \"string\",\n      \"code\": \"string\",\n      \"phone\": \"string\",\n      \"group\": \"string\",\n      \"pax_quota\": 1940.096739660594,\n      \"opened_at\": \"2014-07-07T06:47:16.389Z\",\n      \"rsvp\": {\n        \"attendance\": \"tidak_hadir\",\n        \"pax\": 9675.247670817398\n      },\n      \"personal_url\": \"string\",\n      \"share_text\": \"string\",\n      \"createdAt\": \"1960-05-18T03:06:58.894Z\",\n      \"updatedAt\": \"1952-03-26T12:10:19.525Z\"\n    }\n  ],\n  \"meta\": {\n    \"page\": 8147.701320467012,\n    \"limit\": 2664.3839404144364,\n    \"total\": 1058.6081808134672,\n    \"total_pages\": 287.14100253325546\n  }\n}",
+              "body": "{\n  \"data\": [\n    {\n      \"id\": \"string\",\n      \"invitation_id\": \"string\",\n      \"name\": \"string\",\n      \"code\": \"string\",\n      \"phone\": \"string\",\n      \"group\": \"string\",\n      \"pax_quota\": 8568.161883025596,\n      \"opened_at\": \"1990-03-08T12:40:16.048Z\",\n      \"rsvp\": {\n        \"attendance\": \"hadir\",\n        \"pax\": 9561.121562801616\n      },\n      \"personal_url\": \"string\",\n      \"share_text\": \"string\",\n      \"createdAt\": \"1983-06-21T00:33:54.837Z\",\n      \"updatedAt\": \"1990-04-13T04:15:41.705Z\"\n    },\n    {\n      \"id\": \"string\",\n      \"invitation_id\": \"string\",\n      \"name\": \"string\",\n      \"code\": \"string\",\n      \"phone\": \"string\",\n      \"group\": \"string\",\n      \"pax_quota\": 8151.607697740588,\n      \"opened_at\": \"1997-08-23T13:58:28.205Z\",\n      \"rsvp\": {\n        \"attendance\": \"hadir\",\n        \"pax\": 1828.0479443504917\n      },\n      \"personal_url\": \"string\",\n      \"share_text\": \"string\",\n      \"createdAt\": \"1999-06-06T09:31:05.611Z\",\n      \"updatedAt\": \"1978-02-17T18:57:13.613Z\"\n    }\n  ],\n  \"meta\": {\n    \"page\": 5944.683880666905,\n    \"limit\": 2634.438282482049,\n    \"total\": 9268.422452642082,\n    \"total_pages\": 7315.809914511867\n  }\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "c20f6414-9118-4d44-8903-2c74d3e665d6",
+              "id": "94983332-6b54-4ed0-931b-cf4cf4f030a7",
               "name": "Missing or invalid token",
               "originalRequest": {
                 "url": {
@@ -2754,7 +2754,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "de4bc87b-5d0a-49c7-84c0-498aef4ab603",
+              "id": "75126a38-4e11-401c-868c-95e0845a9840",
               "name": "Not the owner, or role not allowed",
               "originalRequest": {
                 "url": {
@@ -2824,7 +2824,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "f9d6c510-62b2-483a-a7f8-3515837dbbb4",
+              "id": "7ee9872b-31d5-4be4-8039-e4ecbd317c9e",
               "name": "Not found",
               "originalRequest": {
                 "url": {
@@ -2900,7 +2900,7 @@
           }
         },
         {
-          "id": "dd774e7e-6d4b-448b-8b48-23aea1c550a3",
+          "id": "cd59a2ec-3521-4e34-ad20-92f4d48ea229",
           "name": "Add a guest and generate the personal link",
           "request": {
             "name": "Add a guest and generate the personal link",
@@ -2950,7 +2950,7 @@
           },
           "response": [
             {
-              "id": "f36ad10d-c564-494e-92a8-90fac72ea40f",
+              "id": "fad8c278-fe3d-4b6c-90c3-b83323acbc30",
               "name": "Guest added",
               "originalRequest": {
                 "url": {
@@ -3000,12 +3000,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"invitation_id\": \"string\",\n    \"name\": \"string\",\n    \"code\": \"string\",\n    \"phone\": \"string\",\n    \"group\": \"string\",\n    \"pax_quota\": 3529.99998793056,\n    \"opened_at\": \"1984-08-10T05:26:25.916Z\",\n    \"rsvp\": {\n      \"attendance\": \"ragu\",\n      \"pax\": 5719.627613515586\n    },\n    \"personal_url\": \"string\",\n    \"share_text\": \"string\",\n    \"createdAt\": \"2012-08-13T19:18:45.558Z\",\n    \"updatedAt\": \"2011-03-02T05:53:38.265Z\"\n  }\n}",
+              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"invitation_id\": \"string\",\n    \"name\": \"string\",\n    \"code\": \"string\",\n    \"phone\": \"string\",\n    \"group\": \"string\",\n    \"pax_quota\": 2020.3665286776484,\n    \"opened_at\": \"2013-03-01T10:15:50.892Z\",\n    \"rsvp\": {\n      \"attendance\": \"ragu\",\n      \"pax\": 8438.72359023347\n    },\n    \"personal_url\": \"string\",\n    \"share_text\": \"string\",\n    \"createdAt\": \"1955-08-10T15:43:32.702Z\",\n    \"updatedAt\": \"1952-12-21T01:44:13.768Z\"\n  }\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "b1256ba2-c898-49c9-9f07-8a95d0b6ed44",
+              "id": "fb70eeb0-c987-4750-9d78-b4f25ef311db",
               "name": "Invalid request",
               "originalRequest": {
                 "url": {
@@ -3054,7 +3054,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "948d33b9-8780-459d-8af7-399bb74699ab",
+              "id": "d54a4642-f7f1-4a22-a633-ec8dbe837835",
               "name": "Missing or invalid token",
               "originalRequest": {
                 "url": {
@@ -3103,7 +3103,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "ff411601-3587-4f37-b232-8fa94c81e89c",
+              "id": "d1633cb5-7fc9-46d1-bdab-90c1da34ed53",
               "name": "Guest quota of the plan is used up",
               "originalRequest": {
                 "url": {
@@ -3152,7 +3152,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "9e1829a1-0388-4744-8043-e9d5c232a5d0",
+              "id": "cc8b00c8-fdf1-48e4-bcde-b14b1e638cbe",
               "name": "Not the owner, or role not allowed",
               "originalRequest": {
                 "url": {
@@ -3207,7 +3207,7 @@
           }
         },
         {
-          "id": "588019cf-3843-4482-a63e-6c536bc22b6a",
+          "id": "e7c9b4d1-1bd4-496b-97d1-818e9d8b71b3",
           "name": "Import guests from a CSV file (premium)",
           "request": {
             "name": "Import guests from a CSV file (premium)",
@@ -3262,7 +3262,7 @@
           },
           "response": [
             {
-              "id": "e020b1bb-40ea-4cd3-b9a4-a1b5d4d35637",
+              "id": "789f4114-b18f-450b-87fa-ccf08f829290",
               "name": "Imported",
               "originalRequest": {
                 "url": {
@@ -3318,12 +3318,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"imported\": 1197.5662831886991,\n    \"guests\": [\n      {\n        \"id\": \"string\",\n        \"invitation_id\": \"string\",\n        \"name\": \"string\",\n        \"code\": \"string\",\n        \"phone\": \"string\",\n        \"group\": \"string\",\n        \"pax_quota\": 5867.949331388876,\n        \"opened_at\": \"2023-11-15T12:21:40.279Z\",\n        \"rsvp\": {\n          \"attendance\": \"tidak_hadir\",\n          \"pax\": 2079.433547781445\n        },\n        \"personal_url\": \"string\",\n        \"share_text\": \"string\",\n        \"createdAt\": \"1974-09-26T02:47:16.139Z\",\n        \"updatedAt\": \"1991-09-02T18:26:53.815Z\"\n      },\n      {\n        \"id\": \"string\",\n        \"invitation_id\": \"string\",\n        \"name\": \"string\",\n        \"code\": \"string\",\n        \"phone\": \"string\",\n        \"group\": \"string\",\n        \"pax_quota\": 4167.825581070207,\n        \"opened_at\": \"1956-11-21T01:56:18.539Z\",\n        \"rsvp\": {\n          \"attendance\": \"tidak_hadir\",\n          \"pax\": 3882.5837800754425\n        },\n        \"personal_url\": \"string\",\n        \"share_text\": \"string\",\n        \"createdAt\": \"2006-06-24T02:30:00.080Z\",\n        \"updatedAt\": \"2000-03-20T12:16:58.967Z\"\n      }\n    ]\n  }\n}",
+              "body": "{\n  \"data\": {\n    \"imported\": 2508.979378957601,\n    \"guests\": [\n      {\n        \"id\": \"string\",\n        \"invitation_id\": \"string\",\n        \"name\": \"string\",\n        \"code\": \"string\",\n        \"phone\": \"string\",\n        \"group\": \"string\",\n        \"pax_quota\": 91.8477514828675,\n        \"opened_at\": \"1978-02-12T06:32:40.092Z\",\n        \"rsvp\": {\n          \"attendance\": \"hadir\",\n          \"pax\": 7364.905582891605\n        },\n        \"personal_url\": \"string\",\n        \"share_text\": \"string\",\n        \"createdAt\": \"1991-06-25T23:04:29.861Z\",\n        \"updatedAt\": \"1972-01-06T23:32:41.475Z\"\n      },\n      {\n        \"id\": \"string\",\n        \"invitation_id\": \"string\",\n        \"name\": \"string\",\n        \"code\": \"string\",\n        \"phone\": \"string\",\n        \"group\": \"string\",\n        \"pax_quota\": 2960.955405805079,\n        \"opened_at\": \"2001-11-01T01:01:40.094Z\",\n        \"rsvp\": {\n          \"attendance\": \"hadir\",\n          \"pax\": 2632.959742832006\n        },\n        \"personal_url\": \"string\",\n        \"share_text\": \"string\",\n        \"createdAt\": \"1973-03-02T00:02:30.995Z\",\n        \"updatedAt\": \"1994-07-18T11:26:33.141Z\"\n      }\n    ]\n  }\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "69678e6b-9153-4278-b356-b4c381ef18d0",
+              "id": "dbc0dfbb-5a14-4f7f-b962-4b7d707ebd23",
               "name": "Invalid CSV, with the failing rows in details",
               "originalRequest": {
                 "url": {
@@ -3378,7 +3378,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "2553a966-564f-4f6e-809d-67a4944ff6d1",
+              "id": "7d462e18-7066-4427-909a-3e8863390c3a",
               "name": "Missing or invalid token",
               "originalRequest": {
                 "url": {
@@ -3433,7 +3433,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "61d252d5-2351-488f-95c7-97a65fabcd0a",
+              "id": "ec6b4dea-2559-40e8-96ef-f0f9a988b7a4",
               "name": "Not a premium invitation, or the quota would be exceeded",
               "originalRequest": {
                 "url": {
@@ -3488,7 +3488,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "a63cd2a8-19e5-4083-a3fe-cc1e623eef4e",
+              "id": "03afb837-5cde-4297-8d13-72af94977700",
               "name": "Not the owner, or role not allowed",
               "originalRequest": {
                 "url": {
@@ -3549,7 +3549,7 @@
           }
         },
         {
-          "id": "2877d6e3-1b77-45bf-b0dd-5ac29c62950e",
+          "id": "3bf447ad-315b-44ea-bfc1-58dbc613ec19",
           "name": "Update a guest",
           "request": {
             "name": "Update a guest",
@@ -3607,7 +3607,7 @@
           },
           "response": [
             {
-              "id": "dd59ec05-a6ee-43e7-bb42-18c8b0385384",
+              "id": "89df31a9-4311-43b2-b54b-e69eab2e9f39",
               "name": "Guest updated",
               "originalRequest": {
                 "url": {
@@ -3665,12 +3665,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"invitation_id\": \"string\",\n    \"name\": \"string\",\n    \"code\": \"string\",\n    \"phone\": \"string\",\n    \"group\": \"string\",\n    \"pax_quota\": 3529.99998793056,\n    \"opened_at\": \"1984-08-10T05:26:25.916Z\",\n    \"rsvp\": {\n      \"attendance\": \"ragu\",\n      \"pax\": 5719.627613515586\n    },\n    \"personal_url\": \"string\",\n    \"share_text\": \"string\",\n    \"createdAt\": \"2012-08-13T19:18:45.558Z\",\n    \"updatedAt\": \"2011-03-02T05:53:38.265Z\"\n  }\n}",
+              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"invitation_id\": \"string\",\n    \"name\": \"string\",\n    \"code\": \"string\",\n    \"phone\": \"string\",\n    \"group\": \"string\",\n    \"pax_quota\": 2020.3665286776484,\n    \"opened_at\": \"2013-03-01T10:15:50.892Z\",\n    \"rsvp\": {\n      \"attendance\": \"ragu\",\n      \"pax\": 8438.72359023347\n    },\n    \"personal_url\": \"string\",\n    \"share_text\": \"string\",\n    \"createdAt\": \"1955-08-10T15:43:32.702Z\",\n    \"updatedAt\": \"1952-12-21T01:44:13.768Z\"\n  }\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "cbb13059-dae0-4452-9507-872aa5f812f8",
+              "id": "20405823-8834-468b-91b7-67b6b80ab64c",
               "name": "Invalid request",
               "originalRequest": {
                 "url": {
@@ -3727,7 +3727,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "cc20ca18-606b-42b2-af87-44ed278e88d9",
+              "id": "a450c894-8692-49ae-9c17-5b04f25a2dda",
               "name": "Missing or invalid token",
               "originalRequest": {
                 "url": {
@@ -3784,7 +3784,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "1917dbaa-607f-4884-b028-4c1edef3586a",
+              "id": "282504a8-c3a4-4dd7-b25a-490e3d708ccb",
               "name": "Not the owner, or role not allowed",
               "originalRequest": {
                 "url": {
@@ -3841,7 +3841,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "3ef1b7bb-b236-4b5b-ae61-9ceb2d9e02ad",
+              "id": "b2bbc2ac-3eba-496c-919c-17d426538d02",
               "name": "Not found",
               "originalRequest": {
                 "url": {
@@ -3904,7 +3904,7 @@
           }
         },
         {
-          "id": "844495e7-e4de-44a1-97a8-66acbb0fb19f",
+          "id": "551d7ccf-4bf5-48f9-b0c1-ad242c443cbc",
           "name": "Delete a guest",
           "request": {
             "name": "Delete a guest",
@@ -3949,7 +3949,7 @@
           },
           "response": [
             {
-              "id": "15004955-33e5-4ef4-a173-2020ddcd6f09",
+              "id": "4935253d-1c4c-4ee8-a052-b283432bb6b5",
               "name": "Guest deleted",
               "originalRequest": {
                 "url": {
@@ -4004,7 +4004,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "f32202f3-fb1e-4eb1-a6a7-fa8c64576d0f",
+              "id": "688090f9-0843-4f40-9e8c-8d8b2b3b1a4a",
               "name": "Missing or invalid token",
               "originalRequest": {
                 "url": {
@@ -4053,7 +4053,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "d1a2c1b1-bf45-4b87-ba13-e0c167516e1f",
+              "id": "ea7a5e4a-9f8d-4edc-9b1c-c4e63f2300c7",
               "name": "Not the owner, or role not allowed",
               "originalRequest": {
                 "url": {
@@ -4102,7 +4102,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "3327b5ce-19b5-48fe-acb9-9f5816b21ee3",
+              "id": "17a2497a-97e0-4b07-9c82-b10a8f168bb3",
               "name": "Not found",
               "originalRequest": {
                 "url": {
@@ -4160,7 +4160,7 @@
       "event": []
     },
     {
-      "id": "e262ebf4-e1e0-406d-88c5-d280e316e763",
+      "id": "13f5fc5d-63dc-4c3f-afb2-c461ae4920b3",
       "name": "RSVPs",
       "description": {
         "content": "",
@@ -4168,7 +4168,7 @@
       },
       "item": [
         {
-          "id": "46faf53f-f18a-4e77-bd4d-4f9b3c928cd5",
+          "id": "6522b8dd-d790-47c9-aef0-a242c88b44ce",
           "name": "List RSVPs and wishes",
           "request": {
             "name": "List RSVPs and wishes",
@@ -4236,7 +4236,7 @@
           },
           "response": [
             {
-              "id": "b1211081-ff24-4571-97a8-37c50e616a60",
+              "id": "0259f94f-2ec5-4fad-a8be-2554501dab6f",
               "name": "RSVPs",
               "originalRequest": {
                 "url": {
@@ -4303,12 +4303,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": [\n    {\n      \"id\": \"string\",\n      \"invitation_id\": \"string\",\n      \"guest_id\": \"string\",\n      \"name\": \"string\",\n      \"attendance\": \"tidak_hadir\",\n      \"pax\": 2267.355409720483,\n      \"message\": \"string\",\n      \"is_hidden\": true,\n      \"createdAt\": \"1982-01-14T07:30:03.658Z\"\n    },\n    {\n      \"id\": \"string\",\n      \"invitation_id\": \"string\",\n      \"guest_id\": \"string\",\n      \"name\": \"string\",\n      \"attendance\": \"hadir\",\n      \"pax\": 2287.9678562228587,\n      \"message\": \"string\",\n      \"is_hidden\": true,\n      \"createdAt\": \"2016-07-10T22:23:59.413Z\"\n    }\n  ],\n  \"meta\": {\n    \"page\": 6257.807306157278,\n    \"limit\": 9475.14809414503,\n    \"total\": 4251.965040677243,\n    \"total_pages\": 1911.7298820151873\n  }\n}",
+              "body": "{\n  \"data\": [\n    {\n      \"id\": \"string\",\n      \"invitation_id\": \"string\",\n      \"guest_id\": \"string\",\n      \"name\": \"string\",\n      \"attendance\": \"ragu\",\n      \"pax\": 786.7064636043375,\n      \"message\": \"string\",\n      \"is_hidden\": false,\n      \"createdAt\": \"1973-12-04T04:26:59.486Z\"\n    },\n    {\n      \"id\": \"string\",\n      \"invitation_id\": \"string\",\n      \"guest_id\": \"string\",\n      \"name\": \"string\",\n      \"attendance\": \"hadir\",\n      \"pax\": 7274.441930647769,\n      \"message\": \"string\",\n      \"is_hidden\": false,\n      \"createdAt\": \"1965-06-27T08:47:16.522Z\"\n    }\n  ],\n  \"meta\": {\n    \"page\": 8086.526894537454,\n    \"limit\": 6461.741162915363,\n    \"total\": 2571.026896962655,\n    \"total_pages\": 2050.061284220187\n  }\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "6d095e28-6b49-4ba5-9f80-920b6d695b9d",
+              "id": "466866c2-12c4-48f2-b75e-0a0d1fa4c2f5",
               "name": "Missing or invalid token",
               "originalRequest": {
                 "url": {
@@ -4374,7 +4374,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "18fba3e3-2a25-4288-be0f-65df185a04ce",
+              "id": "cedb8d25-3ec9-4acf-a536-93363fc83e2f",
               "name": "Not the owner, or role not allowed",
               "originalRequest": {
                 "url": {
@@ -4440,7 +4440,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "b2cd70dc-f7c4-455c-a01e-acd384dac321",
+              "id": "22c6ab96-4a6e-424b-bb0e-b33b0f5ff0e6",
               "name": "Not found",
               "originalRequest": {
                 "url": {
@@ -4512,7 +4512,7 @@
           }
         },
         {
-          "id": "894c0469-aa0e-4501-a91d-73260f2e0b15",
+          "id": "13a1ab6b-3bb0-4111-bcb3-9d2c1ada8d9a",
           "name": "Download every RSVP as CSV (premium)",
           "request": {
             "name": "Download every RSVP as CSV (premium)",
@@ -4550,7 +4550,7 @@
           },
           "response": [
             {
-              "id": "9a6cd4a7-9250-46ed-8beb-6913b9e0b065",
+              "id": "a0c6aaf2-1f3b-4f2e-8413-efb0f958c8ec",
               "name": "CSV file",
               "originalRequest": {
                 "url": {
@@ -4598,7 +4598,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "7f15399b-f49b-4db0-a69d-3ab59056359f",
+              "id": "956132de-24c1-48b4-a4bf-88c8a49a2ee3",
               "name": "Missing or invalid token",
               "originalRequest": {
                 "url": {
@@ -4640,7 +4640,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "6be38a61-e82d-4900-a51e-d08b98f46d44",
+              "id": "f4d00d7f-f873-4a6a-9993-7a49d9104184",
               "name": "Feature is not included in the invitation plan",
               "originalRequest": {
                 "url": {
@@ -4682,7 +4682,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "0f25a602-82c2-48f2-a3a1-469cd381e416",
+              "id": "c3305118-0fec-4c74-8b0f-dc1a746fe649",
               "name": "Not the owner, or role not allowed",
               "originalRequest": {
                 "url": {
@@ -4730,7 +4730,7 @@
           }
         },
         {
-          "id": "d074e75c-471e-49c8-b7b5-85c5ed71b0fd",
+          "id": "178f6f22-efbf-40b0-8f02-e5464626b852",
           "name": "Hide or show a wish on the public page",
           "request": {
             "name": "Hide or show a wish on the public page",
@@ -4788,7 +4788,7 @@
           },
           "response": [
             {
-              "id": "4663a2b4-1648-4618-8a13-493cb1a66cf1",
+              "id": "9f8b4824-ffdf-49a6-90fa-e8e8abb71f55",
               "name": "RSVP updated",
               "originalRequest": {
                 "url": {
@@ -4846,12 +4846,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"invitation_id\": \"string\",\n    \"guest_id\": \"string\",\n    \"name\": \"string\",\n    \"attendance\": \"hadir\",\n    \"pax\": 5629.576085526056,\n    \"message\": \"string\",\n    \"is_hidden\": true,\n    \"createdAt\": \"1998-11-28T13:09:41.181Z\"\n  }\n}",
+              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"invitation_id\": \"string\",\n    \"guest_id\": \"string\",\n    \"name\": \"string\",\n    \"attendance\": \"tidak_hadir\",\n    \"pax\": 5526.162704696468,\n    \"message\": \"string\",\n    \"is_hidden\": true,\n    \"createdAt\": \"1972-09-24T13:52:14.764Z\"\n  }\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "387f3748-6598-4657-9195-0b97b36b05f0",
+              "id": "9a522497-3476-45b3-bc71-3e9701cdb531",
               "name": "Missing or invalid token",
               "originalRequest": {
                 "url": {
@@ -4908,7 +4908,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "c064a1b2-99b9-457d-a044-075351c3fbc6",
+              "id": "70f775c2-e9f5-4b93-8ce2-0d496a960ead",
               "name": "Not the owner, or role not allowed",
               "originalRequest": {
                 "url": {
@@ -4965,7 +4965,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "d30a2a15-381e-435a-8db8-17d88a9342ed",
+              "id": "b38bbb94-abcb-422b-8d20-ccca41bdd7ff",
               "name": "Not found",
               "originalRequest": {
                 "url": {
@@ -5031,7 +5031,7 @@
       "event": []
     },
     {
-      "id": "c127dfb0-768d-4af1-8f5a-4ea645ebdf83",
+      "id": "df61ed9f-a5be-4219-9dc3-f963977492f3",
       "name": "Uploads",
       "description": {
         "content": "",
@@ -5039,7 +5039,7 @@
       },
       "item": [
         {
-          "id": "3aab70d1-698f-4273-afce-bb69fde16c8e",
+          "id": "8ab177b7-4ab6-4224-a571-5fff160321b8",
           "name": "Get a presigned URL to upload a photo or song to R2",
           "request": {
             "name": "Get a presigned URL to upload a photo or song to R2",
@@ -5083,7 +5083,7 @@
           },
           "response": [
             {
-              "id": "82ebf843-96f5-4834-8a83-7c4abb72476d",
+              "id": "80965b70-1a83-4c4d-b591-13a31a3420da",
               "name": "Presigned upload",
               "originalRequest": {
                 "url": {
@@ -5124,12 +5124,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"upload_url\": \"string\",\n    \"public_url\": \"string\",\n    \"method\": \"PUT\",\n    \"headers\": {\n      \"key_0\": \"string\",\n      \"key_1\": \"string\",\n      \"key_2\": \"string\"\n    },\n    \"expires_in\": 4387.625717744771\n  }\n}",
+              "body": "{\n  \"data\": {\n    \"upload_url\": \"string\",\n    \"public_url\": \"string\",\n    \"method\": \"PUT\",\n    \"headers\": {\n      \"key_0\": \"string\",\n      \"key_1\": \"string\",\n      \"key_2\": \"string\",\n      \"key_3\": \"string\"\n    },\n    \"expires_in\": 3448.246728287749\n  }\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "7eaab21d-218a-4d18-b43d-648187dd6ce7",
+              "id": "b6717e15-b8bd-495b-a4e6-aa040539dab4",
               "name": "Invalid request",
               "originalRequest": {
                 "url": {
@@ -5169,7 +5169,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "859c9187-1b78-4a8d-9f25-2b0081783746",
+              "id": "b833520b-b85e-4843-83d9-8ef125dd401b",
               "name": "Missing or invalid token",
               "originalRequest": {
                 "url": {
@@ -5209,7 +5209,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "61d5776c-f40a-4c35-baa5-f01540ea50d8",
+              "id": "c506c23b-5cc1-47ea-86c6-0a0c35d7566b",
               "name": "Feature is not included in the invitation plan",
               "originalRequest": {
                 "url": {
@@ -5249,7 +5249,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "7c3ab5ac-6080-436b-aba2-6b3932de27c9",
+              "id": "e7472c8c-2bbd-45a1-b422-1f19b6a1acf1",
               "name": "Not the owner, or role not allowed",
               "originalRequest": {
                 "url": {
@@ -5289,7 +5289,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "47c50865-8fa0-49a0-9299-b9c098c2853d",
+              "id": "0b9210e9-448d-4ff8-af7c-0fc5e91a6099",
               "name": "Not found",
               "originalRequest": {
                 "url": {
@@ -5329,7 +5329,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "da147065-0eb0-4f04-90eb-aaea09bcfb78",
+              "id": "82a90a05-86e0-42a8-9134-714abcbb87c5",
               "name": "External service not configured",
               "originalRequest": {
                 "url": {
@@ -5373,12 +5373,470 @@
           "protocolProfileBehavior": {
             "disableBodyPruning": true
           }
+        },
+        {
+          "id": "d799b072-fdc9-4d7d-97ef-06f167171c02",
+          "name": "Uploaded photo or song",
+          "request": {
+            "name": "Uploaded photo or song",
+            "description": {
+              "content": "Streams the file from R2. Some Indonesian networks block the public r2.dev domain, so guests read media through the API instead.",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "api",
+                "v1",
+                "media",
+                "invitations",
+                ":id",
+                ":kind",
+                ":file"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "type": "any",
+                  "value": "<string>",
+                  "key": "id",
+                  "description": "(Required) "
+                },
+                {
+                  "disabled": false,
+                  "type": "any",
+                  "value": "<string>",
+                  "key": "kind",
+                  "description": "(Required) "
+                },
+                {
+                  "disabled": false,
+                  "type": "any",
+                  "value": "<string>",
+                  "key": "file",
+                  "description": "(Required) "
+                }
+              ]
+            },
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "id": "35ca9b72-585a-4826-928a-2738eb9daee0",
+              "name": "The file",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "api",
+                    "v1",
+                    "media",
+                    "invitations",
+                    ":id",
+                    ":kind",
+                    ":file"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "<string>",
+                      "key": "id",
+                      "description": "(Required) "
+                    },
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "<string>",
+                      "key": "kind",
+                      "description": "(Required) "
+                    },
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "<string>",
+                      "key": "file",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "method": "GET",
+                "body": {}
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "fc37eac5-2e81-47e0-953e-7bd6530e8b83",
+              "name": "The requested byte range",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "api",
+                    "v1",
+                    "media",
+                    "invitations",
+                    ":id",
+                    ":kind",
+                    ":file"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "<string>",
+                      "key": "id",
+                      "description": "(Required) "
+                    },
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "<string>",
+                      "key": "kind",
+                      "description": "(Required) "
+                    },
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "<string>",
+                      "key": "file",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Partial Content",
+              "code": 206,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "9a5e0d4b-da5c-4859-88d5-90393b83fc74",
+              "name": "Not modified",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "api",
+                    "v1",
+                    "media",
+                    "invitations",
+                    ":id",
+                    ":kind",
+                    ":file"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "<string>",
+                      "key": "id",
+                      "description": "(Required) "
+                    },
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "<string>",
+                      "key": "kind",
+                      "description": "(Required) "
+                    },
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "<string>",
+                      "key": "file",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Not Modified",
+              "code": 304,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "2dc3b241-911d-45fc-ad59-0df0d4d5e438",
+              "name": "Not found",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "api",
+                    "v1",
+                    "media",
+                    "invitations",
+                    ":id",
+                    ":kind",
+                    ":file"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "<string>",
+                      "key": "id",
+                      "description": "(Required) "
+                    },
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "<string>",
+                      "key": "kind",
+                      "description": "(Required) "
+                    },
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "<string>",
+                      "key": "file",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "4e53f119-8ca2-4d78-959c-367b04fa37db",
+              "name": "Byte range out of bounds",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "api",
+                    "v1",
+                    "media",
+                    "invitations",
+                    ":id",
+                    ":kind",
+                    ":file"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "<string>",
+                      "key": "id",
+                      "description": "(Required) "
+                    },
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "<string>",
+                      "key": "kind",
+                      "description": "(Required) "
+                    },
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "<string>",
+                      "key": "file",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Requested Range Not Satisfiable",
+              "code": 416,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "ac89b639-722f-4179-a42c-90917e531713",
+              "name": "Payment gateway error",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "api",
+                    "v1",
+                    "media",
+                    "invitations",
+                    ":id",
+                    ":kind",
+                    ":file"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "<string>",
+                      "key": "id",
+                      "description": "(Required) "
+                    },
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "<string>",
+                      "key": "kind",
+                      "description": "(Required) "
+                    },
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "<string>",
+                      "key": "file",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Bad Gateway",
+              "code": 502,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "6b8b4a46-0925-4344-b484-9e2fcc946826",
+              "name": "External service not configured",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "api",
+                    "v1",
+                    "media",
+                    "invitations",
+                    ":id",
+                    ":kind",
+                    ":file"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "<string>",
+                      "key": "id",
+                      "description": "(Required) "
+                    },
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "<string>",
+                      "key": "kind",
+                      "description": "(Required) "
+                    },
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "<string>",
+                      "key": "file",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Service Unavailable",
+              "code": 503,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            }
+          ],
+          "event": [],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
         }
       ],
       "event": []
     },
     {
-      "id": "56b457fb-8a89-4780-bc92-3cfd9bb49d89",
+      "id": "480d7426-67df-4f12-8123-967eec456fa4",
       "name": "Public",
       "description": {
         "content": "",
@@ -5386,7 +5844,7 @@
       },
       "item": [
         {
-          "id": "7526f85c-1d50-4aac-b29a-16c1d1b56f2f",
+          "id": "e7681888-50bd-4b68-8447-5e64c4255f9a",
           "name": "Public invitation content",
           "request": {
             "name": "Public invitation content",
@@ -5435,7 +5893,7 @@
           },
           "response": [
             {
-              "id": "05e1caef-b45e-4daf-82ac-0eb18f11b71e",
+              "id": "0d8beeae-2b10-4734-a121-ea306619ce4a",
               "name": "Invitation page data",
               "originalRequest": {
                 "url": {
@@ -5482,12 +5940,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"key_0\": {}\n  }\n}",
+              "body": "{\n  \"data\": {\n    \"key_0\": {},\n    \"key_1\": {}\n  }\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "9dfd5518-3be2-4fa7-b73b-4980e15fd08c",
+              "id": "c299ce71-b93e-4ec4-abe4-88662b7b0fcb",
               "name": "Invalid request",
               "originalRequest": {
                 "url": {
@@ -5533,7 +5991,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "4d25441d-0125-4891-85aa-bb96caa9010c",
+              "id": "f8e6f5d5-d872-49a6-ad36-3243a548659a",
               "name": "Not found or not published",
               "originalRequest": {
                 "url": {
@@ -5579,7 +6037,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "0bbdd6d5-6b18-4ed2-8f6a-843bc3c3ab71",
+              "id": "f91cbd31-1ff3-49cd-a4b6-e62fc37916e0",
               "name": "Invitation has expired",
               "originalRequest": {
                 "url": {
@@ -5631,7 +6089,7 @@
           }
         },
         {
-          "id": "bb9f5eef-577b-4c74-a98c-4851cf9c0d79",
+          "id": "3aa33f04-b9f4-42cf-95f2-9f295c420158",
           "name": "Link preview title and photo",
           "request": {
             "name": "Link preview title and photo",
@@ -5675,7 +6133,7 @@
           },
           "response": [
             {
-              "id": "b24ca141-7dbb-4f06-a249-e8cd35c046cd",
+              "id": "85da48f9-0ab3-44bf-8cba-78cfaf7422bc",
               "name": "Open Graph data",
               "originalRequest": {
                 "url": {
@@ -5723,7 +6181,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "c674715f-f796-4ead-9066-a9c000d01020",
+              "id": "32782228-33e4-4d02-9c96-67ae20aee2c9",
               "name": "Not found or not published",
               "originalRequest": {
                 "url": {
@@ -5765,7 +6223,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "96ed098b-6c82-4001-8d8d-c3e11b26841b",
+              "id": "16031660-7b21-4df0-86aa-5e1ae18da28c",
               "name": "Invitation has expired",
               "originalRequest": {
                 "url": {
@@ -5813,7 +6271,7 @@
           }
         },
         {
-          "id": "832603eb-873e-4183-adae-a577f6acb28b",
+          "id": "052bc474-f560-4883-936a-68274e0b877d",
           "name": "Send an RSVP and wish",
           "request": {
             "name": "Send an RSVP and wish",
@@ -5870,7 +6328,7 @@
           },
           "response": [
             {
-              "id": "6add209c-a7a9-4677-b6da-4dee22445a5f",
+              "id": "1e7ee041-9b72-4712-a5c0-26c9fbb5cc7d",
               "name": "RSVP updated",
               "originalRequest": {
                 "url": {
@@ -5921,12 +6379,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"name\": \"string\",\n    \"attendance\": \"ragu\",\n    \"pax\": 7428.470269167893,\n    \"message\": \"string\",\n    \"createdAt\": \"1967-11-08T15:45:27.709Z\"\n  }\n}",
+              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"name\": \"string\",\n    \"attendance\": \"tidak_hadir\",\n    \"pax\": 310.3275950505013,\n    \"message\": \"string\",\n    \"createdAt\": \"1956-05-03T13:48:32.246Z\"\n  }\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "c0d724fd-8b36-4cf3-bea1-b09191583b7c",
+              "id": "d43e2a6d-2347-4061-9385-10f13f425bc2",
               "name": "RSVP recorded",
               "originalRequest": {
                 "url": {
@@ -5977,12 +6435,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"name\": \"string\",\n    \"attendance\": \"ragu\",\n    \"pax\": 7428.470269167893,\n    \"message\": \"string\",\n    \"createdAt\": \"1967-11-08T15:45:27.709Z\"\n  }\n}",
+              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"name\": \"string\",\n    \"attendance\": \"tidak_hadir\",\n    \"pax\": 310.3275950505013,\n    \"message\": \"string\",\n    \"createdAt\": \"1956-05-03T13:48:32.246Z\"\n  }\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "8f1f63d0-09af-4ac5-a05c-dbb008a34dc1",
+              "id": "9273d727-54ec-4538-98d0-7bded998a031",
               "name": "Invalid request",
               "originalRequest": {
                 "url": {
@@ -6032,7 +6490,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "e819ff8d-c1ae-4bf2-be21-32831e2934d1",
+              "id": "f4a16064-6eae-4553-aab2-a8b7d31f1b75",
               "name": "Not found",
               "originalRequest": {
                 "url": {
@@ -6082,7 +6540,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "8cb3b147-b54b-45fc-95ad-59add500145b",
+              "id": "a01a8dad-45b1-42a1-9874-ff1b6b0323f6",
               "name": "Invitation has expired",
               "originalRequest": {
                 "url": {
@@ -6132,7 +6590,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "ef631cee-4d74-48e6-b6f6-95bdc02fe178",
+              "id": "9c008c31-e5c2-43f6-9dde-af4c057a31eb",
               "name": "Too many requests",
               "originalRequest": {
                 "url": {
@@ -6191,7 +6649,7 @@
       "event": []
     },
     {
-      "id": "d5dfb796-05cd-4570-9d2d-9b90638b2865",
+      "id": "2d8fbcdf-96f9-4e51-86ed-6afb0964a773",
       "name": "Orders",
       "description": {
         "content": "",
@@ -6199,7 +6657,7 @@
       },
       "item": [
         {
-          "id": "e894b7e0-04f3-42f4-9bf8-43cb6a13f7d5",
+          "id": "a17cc5b6-22b2-4b43-8c37-5afd0cbbbe42",
           "name": "Order a plan and get the DOKU payment page",
           "request": {
             "name": "Order a plan and get the DOKU payment page",
@@ -6242,7 +6700,7 @@
           },
           "response": [
             {
-              "id": "6a7cf6ea-5b6b-49f9-9a87-85d19584d6b5",
+              "id": "26f88988-c643-456a-804f-07caa0ab36ec",
               "name": "Order created, redirect the user to payment_url",
               "originalRequest": {
                 "url": {
@@ -6282,12 +6740,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"invoice_number\": \"string\",\n    \"user_id\": \"string\",\n    \"invitation_id\": \"string\",\n    \"plan\": \"premium\",\n    \"amount\": 2063.133892600476,\n    \"status\": \"expired\",\n    \"payment_url\": \"string\",\n    \"payment_method\": \"string\",\n    \"paid_at\": \"1965-04-03T02:02:40.652Z\",\n    \"createdAt\": \"1984-10-10T13:01:27.439Z\",\n    \"updatedAt\": \"1950-11-28T22:13:37.872Z\"\n  }\n}",
+              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"invoice_number\": \"string\",\n    \"user_id\": \"string\",\n    \"invitation_id\": \"string\",\n    \"plan\": \"basic\",\n    \"amount\": 2005.68660445528,\n    \"status\": \"pending\",\n    \"payment_url\": \"string\",\n    \"payment_method\": \"string\",\n    \"paid_at\": \"2005-03-10T05:16:03.644Z\",\n    \"createdAt\": \"1968-12-05T09:05:25.559Z\",\n    \"updatedAt\": \"1964-04-04T09:27:01.563Z\"\n  }\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "d3c648f5-1c0b-4a3d-82a1-605b6c94b783",
+              "id": "e915197b-df16-47f7-bf69-136221c75f29",
               "name": "Invalid request",
               "originalRequest": {
                 "url": {
@@ -6326,7 +6784,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "68b6b017-e84e-456b-bc86-87899caeb517",
+              "id": "dc4a6d6a-467d-4851-a3e6-d02fd716583d",
               "name": "Missing or invalid token",
               "originalRequest": {
                 "url": {
@@ -6365,7 +6823,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "c9dddced-3590-4617-aa80-74a30e2884f8",
+              "id": "8174d774-4db9-40c9-8671-f2159ea48f36",
               "name": "Not the owner, or role not allowed",
               "originalRequest": {
                 "url": {
@@ -6404,7 +6862,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "98106285-b6b8-43ff-bff3-1d0ad84722c3",
+              "id": "2dce7f4f-ccd0-48bf-900e-902bd05a5828",
               "name": "Not found",
               "originalRequest": {
                 "url": {
@@ -6443,7 +6901,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "9975c501-09ba-4e09-a65e-2cc69f769ec5",
+              "id": "d64b02b6-ea79-4236-aeea-cc31a76059e0",
               "name": "Payment gateway error",
               "originalRequest": {
                 "url": {
@@ -6482,7 +6940,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "121aad33-5d43-4906-b46c-5dd25723ea84",
+              "id": "617e8a6f-25e7-4d64-81b9-c2b684c72b42",
               "name": "External service not configured",
               "originalRequest": {
                 "url": {
@@ -6527,7 +6985,7 @@
           }
         },
         {
-          "id": "bd3f95d4-b648-487f-926c-f5a71635eabe",
+          "id": "ca8066a1-9f91-42e5-a73f-015c70b63d34",
           "name": "My transaction history",
           "request": {
             "name": "My transaction history",
@@ -6565,7 +7023,7 @@
           },
           "response": [
             {
-              "id": "f24605cb-51fc-4a2c-93f4-a5879feb1ae7",
+              "id": "63558224-c720-417c-b414-9a1a6003645e",
               "name": "Orders",
               "originalRequest": {
                 "url": {
@@ -6606,12 +7064,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": [\n    {\n      \"id\": \"string\",\n      \"invoice_number\": \"string\",\n      \"user_id\": \"string\",\n      \"invitation_id\": \"string\",\n      \"plan\": \"basic\",\n      \"amount\": 8643.887159962062,\n      \"status\": \"pending\",\n      \"payment_url\": \"string\",\n      \"payment_method\": \"string\",\n      \"paid_at\": \"1960-04-07T20:44:36.524Z\",\n      \"createdAt\": \"2000-04-26T06:54:11.174Z\",\n      \"updatedAt\": \"1985-05-19T08:45:37.966Z\"\n    },\n    {\n      \"id\": \"string\",\n      \"invoice_number\": \"string\",\n      \"user_id\": \"string\",\n      \"invitation_id\": \"string\",\n      \"plan\": \"basic\",\n      \"amount\": 6044.0808659756485,\n      \"status\": \"failed\",\n      \"payment_url\": \"string\",\n      \"payment_method\": \"string\",\n      \"paid_at\": \"1982-10-13T12:50:01.627Z\",\n      \"createdAt\": \"1966-10-12T19:53:59.887Z\",\n      \"updatedAt\": \"2010-06-29T09:42:30.265Z\"\n    }\n  ],\n  \"meta\": {\n    \"page\": 3741.9591974528144,\n    \"limit\": 9438.774684327722,\n    \"total\": 5212.614682450809,\n    \"total_pages\": 7394.427308928741\n  }\n}",
+              "body": "{\n  \"data\": [\n    {\n      \"id\": \"string\",\n      \"invoice_number\": \"string\",\n      \"user_id\": \"string\",\n      \"invitation_id\": \"string\",\n      \"plan\": \"basic\",\n      \"amount\": 4848.707145491904,\n      \"status\": \"pending\",\n      \"payment_url\": \"string\",\n      \"payment_method\": \"string\",\n      \"paid_at\": \"1963-06-23T10:37:23.819Z\",\n      \"createdAt\": \"1968-03-13T13:51:35.040Z\",\n      \"updatedAt\": \"2016-08-28T20:49:09.417Z\"\n    },\n    {\n      \"id\": \"string\",\n      \"invoice_number\": \"string\",\n      \"user_id\": \"string\",\n      \"invitation_id\": \"string\",\n      \"plan\": \"basic\",\n      \"amount\": 5533.312147445277,\n      \"status\": \"failed\",\n      \"payment_url\": \"string\",\n      \"payment_method\": \"string\",\n      \"paid_at\": \"1957-01-09T21:49:14.067Z\",\n      \"createdAt\": \"2020-01-14T01:30:17.178Z\",\n      \"updatedAt\": \"1961-03-06T18:04:10.364Z\"\n    }\n  ],\n  \"meta\": {\n    \"page\": 2687.803380054886,\n    \"limit\": 7978.669378706376,\n    \"total\": 784.0499057962413,\n    \"total_pages\": 6699.045175707571\n  }\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "7fcc11fe-e8f8-45f2-8996-416635d1120d",
+              "id": "ebc86d87-50a7-42a1-980c-a007972cafdc",
               "name": "Missing or invalid token",
               "originalRequest": {
                 "url": {
@@ -6657,7 +7115,7 @@
           }
         },
         {
-          "id": "6a83e866-1bf4-4ed9-8057-b072e710f674",
+          "id": "aa489b2d-99d3-4cff-a914-99444accd2a4",
           "name": "Order status, used by the page after payment",
           "request": {
             "name": "Order status, used by the page after payment",
@@ -6696,7 +7154,7 @@
           },
           "response": [
             {
-              "id": "b3309429-155d-41a9-90d4-dc501bab9091",
+              "id": "5da40b91-7817-4d57-8f70-02029906e879",
               "name": "Order",
               "originalRequest": {
                 "url": {
@@ -6737,12 +7195,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"invoice_number\": \"string\",\n    \"user_id\": \"string\",\n    \"invitation_id\": \"string\",\n    \"plan\": \"premium\",\n    \"amount\": 2063.133892600476,\n    \"status\": \"expired\",\n    \"payment_url\": \"string\",\n    \"payment_method\": \"string\",\n    \"paid_at\": \"1965-04-03T02:02:40.652Z\",\n    \"createdAt\": \"1984-10-10T13:01:27.439Z\",\n    \"updatedAt\": \"1950-11-28T22:13:37.872Z\"\n  }\n}",
+              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"invoice_number\": \"string\",\n    \"user_id\": \"string\",\n    \"invitation_id\": \"string\",\n    \"plan\": \"basic\",\n    \"amount\": 2005.68660445528,\n    \"status\": \"pending\",\n    \"payment_url\": \"string\",\n    \"payment_method\": \"string\",\n    \"paid_at\": \"2005-03-10T05:16:03.644Z\",\n    \"createdAt\": \"1968-12-05T09:05:25.559Z\",\n    \"updatedAt\": \"1964-04-04T09:27:01.563Z\"\n  }\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "ce44e407-1a48-4aee-bd7f-94f360ac862f",
+              "id": "1b599b15-6e26-4e46-834f-440cbe7abaa7",
               "name": "Missing or invalid token",
               "originalRequest": {
                 "url": {
@@ -6782,7 +7240,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "ecfeae09-6615-4952-967c-47501a5c28fe",
+              "id": "aede731c-e50b-4a03-befb-ca4c3f35b73a",
               "name": "Not found",
               "originalRequest": {
                 "url": {
@@ -6831,7 +7289,7 @@
       "event": []
     },
     {
-      "id": "00506446-0340-42ac-aa0c-2a59ab059b1e",
+      "id": "39338ed2-cba8-4694-b52c-a4b964db471e",
       "name": "Payments",
       "description": {
         "content": "",
@@ -6839,7 +7297,7 @@
       },
       "item": [
         {
-          "id": "88d4327d-8df7-4df8-a2ba-562786603477",
+          "id": "f882307e-061e-4298-83ff-63e49a99cf9b",
           "name": "DOKU HTTP notification",
           "request": {
             "name": "DOKU HTTP notification",
@@ -6874,7 +7332,7 @@
           },
           "response": [
             {
-              "id": "cfbd04b0-4eba-457b-872f-ba242acb627d",
+              "id": "dc2665be-23b7-44ea-98f1-6dc6401e5ae0",
               "name": "Notification processed",
               "originalRequest": {
                 "url": {
@@ -6908,12 +7366,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"result\": \"already_paid\"\n  }\n}",
+              "body": "{\n  \"data\": {\n    \"result\": \"expired\"\n  }\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "f1eb2163-f667-4758-adb1-084a773e4ad3",
+              "id": "5c1ce25f-168d-4ca9-8bfe-251ebaa96daf",
               "name": "Malformed body or amount mismatch",
               "originalRequest": {
                 "url": {
@@ -6946,7 +7404,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "5b164234-5b06-4a80-b224-145ac3118b9c",
+              "id": "2c227a77-1ca4-4d27-b0e2-2f1a657fd2e8",
               "name": "Signature is not valid",
               "originalRequest": {
                 "url": {
@@ -6979,7 +7437,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "4c29dd7a-d0d9-4860-b606-affd34b74841",
+              "id": "1bc8eac4-37d9-4a00-9986-cc3723d4c823",
               "name": "Not found",
               "originalRequest": {
                 "url": {
@@ -7021,7 +7479,7 @@
       "event": []
     },
     {
-      "id": "32a3a88c-9d2e-4c12-8fe8-530fa766778d",
+      "id": "8812c843-05f0-47eb-bc0d-7488a3804066",
       "name": "Admin",
       "description": {
         "content": "",
@@ -7029,7 +7487,7 @@
       },
       "item": [
         {
-          "id": "2f7f13e5-8b96-49bf-912c-48036a4bb03e",
+          "id": "8502f20d-3011-4a94-a713-bf01f5272f16",
           "name": "Add a theme to the catalog",
           "request": {
             "name": "Add a theme to the catalog",
@@ -7070,7 +7528,7 @@
           },
           "response": [
             {
-              "id": "1cf47b44-0e09-426b-8964-de8fae543a9e",
+              "id": "488e9732-6a93-4df4-ae31-97c1f77c6c86",
               "name": "Theme created",
               "originalRequest": {
                 "url": {
@@ -7111,12 +7569,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"code\": \"string\",\n    \"name\": \"string\",\n    \"tier\": \"premium\",\n    \"preview_url\": \"string\",\n    \"defaults\": {\n      \"primary_color\": \"string\",\n      \"font\": \"string\"\n    },\n    \"is_active\": true,\n    \"createdAt\": \"1970-05-10T03:06:19.853Z\",\n    \"updatedAt\": \"2025-09-24T14:29:26.982Z\"\n  }\n}",
+              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"code\": \"string\",\n    \"name\": \"string\",\n    \"tier\": \"free\",\n    \"preview_url\": \"string\",\n    \"defaults\": {\n      \"primary_color\": \"string\",\n      \"font\": \"string\"\n    },\n    \"is_active\": false,\n    \"createdAt\": \"2013-07-09T10:24:55.278Z\",\n    \"updatedAt\": \"2024-11-26T07:11:07.720Z\"\n  }\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "fc47a01c-244b-49c0-bcc5-238c11ae7ce2",
+              "id": "efb8f8fd-e513-489c-bc3f-c027a94a90bb",
               "name": "Invalid request",
               "originalRequest": {
                 "url": {
@@ -7156,7 +7614,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "de51ea51-c3a1-4dc4-b6b5-5e0509cc3d7f",
+              "id": "ae3b754e-f4b4-4dc6-a0f0-1512c6914303",
               "name": "Missing or invalid token",
               "originalRequest": {
                 "url": {
@@ -7196,7 +7654,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "4bdb6437-c70d-45da-85a0-869d7672a979",
+              "id": "e6d40744-dadb-4ea7-a1af-e8d46fe8c3ab",
               "name": "Not the owner, or role not allowed",
               "originalRequest": {
                 "url": {
@@ -7236,7 +7694,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "bb7b1e28-0d43-4166-839a-7a628f80b60f",
+              "id": "1c545307-43d3-40d6-9772-3f01ddb9cc37",
               "name": "Theme code already exists",
               "originalRequest": {
                 "url": {
@@ -7282,7 +7740,7 @@
           }
         },
         {
-          "id": "10034df3-36f9-4889-b16b-ffe28525cdb9",
+          "id": "5f22e211-6ab5-43c7-8b2b-56317c3d32b7",
           "name": "Update a catalog theme",
           "request": {
             "name": "Update a catalog theme",
@@ -7332,7 +7790,7 @@
           },
           "response": [
             {
-              "id": "97603c0c-2678-4433-bd58-f48f5e888b88",
+              "id": "02188fa6-6469-4ca3-8081-6f5d7f0fa01a",
               "name": "Theme updated",
               "originalRequest": {
                 "url": {
@@ -7382,12 +7840,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"code\": \"string\",\n    \"name\": \"string\",\n    \"tier\": \"premium\",\n    \"preview_url\": \"string\",\n    \"defaults\": {\n      \"primary_color\": \"string\",\n      \"font\": \"string\"\n    },\n    \"is_active\": true,\n    \"createdAt\": \"1970-05-10T03:06:19.853Z\",\n    \"updatedAt\": \"2025-09-24T14:29:26.982Z\"\n  }\n}",
+              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"code\": \"string\",\n    \"name\": \"string\",\n    \"tier\": \"free\",\n    \"preview_url\": \"string\",\n    \"defaults\": {\n      \"primary_color\": \"string\",\n      \"font\": \"string\"\n    },\n    \"is_active\": false,\n    \"createdAt\": \"2013-07-09T10:24:55.278Z\",\n    \"updatedAt\": \"2024-11-26T07:11:07.720Z\"\n  }\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "87382670-897d-49b3-a2d8-e1bd7c472815",
+              "id": "22223360-3dea-4ab7-ab77-eb65731203c1",
               "name": "Invalid request",
               "originalRequest": {
                 "url": {
@@ -7436,7 +7894,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "68399394-dcb2-4b65-a219-a5a379e7f47d",
+              "id": "d0e79137-3d00-4711-a5a7-a1983acee6d3",
               "name": "Missing or invalid token",
               "originalRequest": {
                 "url": {
@@ -7485,7 +7943,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "a3a2f3ac-c7da-41bc-9d70-5881498a670f",
+              "id": "130d914f-70cc-409d-9d4f-8a943f172ecb",
               "name": "Not the owner, or role not allowed",
               "originalRequest": {
                 "url": {
@@ -7534,7 +7992,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "27be5817-6ec4-43c0-ba74-774f73a0fe54",
+              "id": "68f30b1e-f621-49be-9621-d5ad608e0325",
               "name": "Not found",
               "originalRequest": {
                 "url": {
@@ -7583,7 +8041,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "ec1bec34-6d7c-4486-9b2f-a9ab4d284fbc",
+              "id": "b485d1d8-54ca-4727-87fa-21b835cd449e",
               "name": "Theme code already exists",
               "originalRequest": {
                 "url": {
@@ -7638,7 +8096,7 @@
           }
         },
         {
-          "id": "02d7d5c9-2047-4cdf-8f2f-6e091e4135a4",
+          "id": "9914ea30-aebc-4242-978f-75236329a6a7",
           "name": "System statistics and revenue",
           "request": {
             "name": "System statistics and revenue",
@@ -7666,7 +8124,7 @@
           },
           "response": [
             {
-              "id": "8ae0375a-8133-4c99-b4e2-cda801dc95cf",
+              "id": "6de944bd-359b-49b5-ac60-d392447912b3",
               "name": "Statistics",
               "originalRequest": {
                 "url": {
@@ -7699,12 +8157,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"users\": 148.880919008767,\n    \"invitations\": {\n      \"total\": 4272.0794836526275,\n      \"by_status\": {\n        \"key_0\": 226.45976581375683\n      },\n      \"paid\": 6741.7251300469325\n    },\n    \"revenue\": {\n      \"total\": 5936.0819555998305,\n      \"paid_orders\": 2395.3193919111604,\n      \"by_plan\": {\n        \"key_0\": {\n          \"orders\": 2187.230134171436,\n          \"amount\": 422.1494112481594\n        },\n        \"key_1\": {\n          \"orders\": 9554.182833858957,\n          \"amount\": 2170.1775941807177\n        }\n      },\n      \"last_30_days\": 2678.1734041113814\n    }\n  }\n}",
+              "body": "{\n  \"data\": {\n    \"users\": 2401.2497091056193,\n    \"invitations\": {\n      \"total\": 1739.0292608341394,\n      \"by_status\": {\n        \"key_0\": 1631.883372277455,\n        \"key_1\": 6749.200862790439,\n        \"key_2\": 7799.464217401778\n      },\n      \"paid\": 4487.57053792309\n    },\n    \"revenue\": {\n      \"total\": 6290.905727911121,\n      \"paid_orders\": 5171.14016845118,\n      \"by_plan\": {\n        \"key_0\": {\n          \"orders\": 783.197210429738,\n          \"amount\": 3529.171834204068\n        },\n        \"key_1\": {\n          \"orders\": 4546.651680052844,\n          \"amount\": 3759.4354531953377\n        }\n      },\n      \"last_30_days\": 4720.060434980539\n    }\n  }\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "3e640a62-d55a-404f-9469-48c176ac89c6",
+              "id": "9ba510e2-e973-47cc-b029-7be89dec3ad7",
               "name": "Missing or invalid token",
               "originalRequest": {
                 "url": {
@@ -7736,7 +8194,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "fca1652d-2c25-4308-9563-ee55a4f270ae",
+              "id": "721727e4-3288-474f-8718-f9a91b9c4eef",
               "name": "Not the owner, or role not allowed",
               "originalRequest": {
                 "url": {
@@ -7774,7 +8232,7 @@
           }
         },
         {
-          "id": "74111d81-9cf4-4638-9087-367530ecce5d",
+          "id": "7cf4158e-6a1d-4ca7-8a50-935605e83646",
           "name": "All transactions",
           "request": {
             "name": "All transactions",
@@ -7818,7 +8276,7 @@
           },
           "response": [
             {
-              "id": "10f9b179-1503-4d25-a6f4-a7a34783d087",
+              "id": "a7b4ec92-bb19-4f93-a58c-b14de1f46569",
               "name": "Orders",
               "originalRequest": {
                 "url": {
@@ -7864,12 +8322,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": [\n    {\n      \"key_0\": {},\n      \"key_1\": {},\n      \"key_2\": {}\n    },\n    {\n      \"key_0\": {},\n      \"key_1\": {}\n    }\n  ],\n  \"meta\": {\n    \"page\": 2010.7119360459503,\n    \"limit\": 3104.7966499776203,\n    \"total\": 2733.622925099102,\n    \"total_pages\": 104.9447533761827\n  }\n}",
+              "body": "{\n  \"data\": [\n    {\n      \"key_0\": {},\n      \"key_1\": {}\n    },\n    {\n      \"key_0\": {},\n      \"key_1\": {}\n    }\n  ],\n  \"meta\": {\n    \"page\": 5301.078749893805,\n    \"limit\": 7689.411117381251,\n    \"total\": 819.1815466751684,\n    \"total_pages\": 7836.571067931081\n  }\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "7ebc7e9d-ca08-46ab-ad2b-8cb587525db4",
+              "id": "08ce3617-40cc-4247-8a6a-216da25810d1",
               "name": "Missing or invalid token",
               "originalRequest": {
                 "url": {
@@ -7914,7 +8372,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "927c28ed-7620-498f-a851-6848eb1f2141",
+              "id": "375cef5d-7d8c-4452-a9d3-c7a2f3fc1c75",
               "name": "Not the owner, or role not allowed",
               "originalRequest": {
                 "url": {
@@ -7965,7 +8423,7 @@
           }
         },
         {
-          "id": "20233140-0cae-4326-9e1d-15a3dccc3ecf",
+          "id": "7505a886-b2f4-4763-bdac-93a07fffbe33",
           "name": "All invitations, searchable by slug",
           "request": {
             "name": "All invitations, searchable by slug",
@@ -8014,7 +8472,7 @@
           },
           "response": [
             {
-              "id": "93957eac-b7c2-4903-bb9d-a8328d2d2e03",
+              "id": "ba0b4e8c-16da-423f-b319-4adb0983f5af",
               "name": "Invitations",
               "originalRequest": {
                 "url": {
@@ -8064,12 +8522,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": [\n    {\n      \"id\": \"string\",\n      \"owner_id\": \"string\",\n      \"slug\": \"string\",\n      \"theme_id\": \"string\",\n      \"status\": \"draft\",\n      \"plan\": \"free\",\n      \"plan_expires_at\": \"1958-07-23T00:42:44.041Z\",\n      \"couple\": {\n        \"groom\": {\n          \"name\": \"string\",\n          \"nickname\": \"string\",\n          \"parents\": \"string\",\n          \"photo_url\": \"string\"\n        },\n        \"bride\": {\n          \"name\": \"string\",\n          \"nickname\": \"string\",\n          \"parents\": \"string\",\n          \"photo_url\": \"string\"\n        }\n      },\n      \"events\": [\n        {\n          \"id\": \"string\",\n          \"type\": \"string\",\n          \"start_at\": \"2003-07-12T08:48:55.216Z\",\n          \"end_at\": \"1957-10-17T08:22:54.487Z\",\n          \"venue\": \"string\",\n          \"address\": \"string\",\n          \"maps_url\": \"string\"\n        },\n        {\n          \"id\": \"string\",\n          \"type\": \"string\",\n          \"start_at\": \"1990-10-13T23:54:12.722Z\",\n          \"end_at\": \"1949-07-21T17:40:22.474Z\",\n          \"venue\": \"string\",\n          \"address\": \"string\",\n          \"maps_url\": \"string\"\n        }\n      ],\n      \"gallery\": [\n        {\n          \"url\": \"string\",\n          \"caption\": \"string\",\n          \"order\": 945.3465984266674\n        },\n        {\n          \"url\": \"string\",\n          \"caption\": \"string\",\n          \"order\": 6299.87110489752\n        }\n      ],\n      \"stories\": [\n        {\n          \"date\": \"1961-03-28T09:57:12.980Z\",\n          \"title\": \"string\",\n          \"body\": \"string\"\n        },\n        {\n          \"date\": \"1995-06-04T10:49:56.406Z\",\n          \"title\": \"string\",\n          \"body\": \"string\"\n        }\n      ],\n      \"gift_accounts\": [\n        {\n          \"bank\": \"string\",\n          \"account_no\": \"string\",\n          \"account_name\": \"string\"\n        },\n        {\n          \"bank\": \"string\",\n          \"account_no\": \"string\",\n          \"account_name\": \"string\"\n        }\n      ],\n      \"gift_qris_url\": \"string\",\n      \"settings\": {\n        \"primary_color\": \"string\",\n        \"music_url\": \"string\",\n        \"show_wishes\": false\n      },\n      \"view_count\": 6758.191019076188,\n      \"limits\": {\n        \"guest_quota\": 7567.856362022532,\n        \"gallery_limit\": 6887.950091273129,\n        \"theme_tiers\": [\n          \"basic\",\n          \"free\"\n        ],\n        \"watermark\": false,\n        \"music\": false,\n        \"gift_accounts\": true,\n        \"csv_import\": false,\n        \"rsvp_export\": false\n      },\n      \"createdAt\": \"1957-09-15T01:45:02.451Z\",\n      \"updatedAt\": \"1994-05-29T22:30:30.341Z\"\n    },\n    {\n      \"id\": \"string\",\n      \"owner_id\": \"string\",\n      \"slug\": \"string\",\n      \"theme_id\": \"string\",\n      \"status\": \"published\",\n      \"plan\": \"basic\",\n      \"plan_expires_at\": \"1950-02-06T14:22:39.059Z\",\n      \"couple\": {\n        \"groom\": {\n          \"name\": \"string\",\n          \"nickname\": \"string\",\n          \"parents\": \"string\",\n          \"photo_url\": \"string\"\n        },\n        \"bride\": {\n          \"name\": \"string\",\n          \"nickname\": \"string\",\n          \"parents\": \"string\",\n          \"photo_url\": \"string\"\n        }\n      },\n      \"events\": [\n        {\n          \"id\": \"string\",\n          \"type\": \"string\",\n          \"start_at\": \"1969-11-16T09:11:16.666Z\",\n          \"end_at\": \"1993-11-12T04:19:17.076Z\",\n          \"venue\": \"string\",\n          \"address\": \"string\",\n          \"maps_url\": \"string\"\n        },\n        {\n          \"id\": \"string\",\n          \"type\": \"string\",\n          \"start_at\": \"2005-07-15T19:20:54.321Z\",\n          \"end_at\": \"2013-06-25T09:59:35.940Z\",\n          \"venue\": \"string\",\n          \"address\": \"string\",\n          \"maps_url\": \"string\"\n        }\n      ],\n      \"gallery\": [\n        {\n          \"url\": \"string\",\n          \"caption\": \"string\",\n          \"order\": 8778.073613905635\n        },\n        {\n          \"url\": \"string\",\n          \"caption\": \"string\",\n          \"order\": 4192.790378937104\n        }\n      ],\n      \"stories\": [\n        {\n          \"date\": \"1968-06-11T15:18:28.259Z\",\n          \"title\": \"string\",\n          \"body\": \"string\"\n        },\n        {\n          \"date\": \"1987-03-29T01:29:25.920Z\",\n          \"title\": \"string\",\n          \"body\": \"string\"\n        }\n      ],\n      \"gift_accounts\": [\n        {\n          \"bank\": \"string\",\n          \"account_no\": \"string\",\n          \"account_name\": \"string\"\n        },\n        {\n          \"bank\": \"string\",\n          \"account_no\": \"string\",\n          \"account_name\": \"string\"\n        }\n      ],\n      \"gift_qris_url\": \"string\",\n      \"settings\": {\n        \"primary_color\": \"string\",\n        \"music_url\": \"string\",\n        \"show_wishes\": false\n      },\n      \"view_count\": 6513.76731849298,\n      \"limits\": {\n        \"guest_quota\": 5289.088713793988,\n        \"gallery_limit\": 8513.024049932139,\n        \"theme_tiers\": [\n          \"free\",\n          \"free\"\n        ],\n        \"watermark\": false,\n        \"music\": false,\n        \"gift_accounts\": false,\n        \"csv_import\": true,\n        \"rsvp_export\": true\n      },\n      \"createdAt\": \"2002-02-24T10:24:06.366Z\",\n      \"updatedAt\": \"2018-05-18T07:03:20.238Z\"\n    }\n  ],\n  \"meta\": {\n    \"page\": 6014.277808648336,\n    \"limit\": 5935.290657343344,\n    \"total\": 2913.2942118023784,\n    \"total_pages\": 8200.094567988228\n  }\n}",
+              "body": "{\n  \"data\": [\n    {\n      \"id\": \"string\",\n      \"owner_id\": \"string\",\n      \"slug\": \"string\",\n      \"theme_id\": \"string\",\n      \"status\": \"suspended\",\n      \"plan\": \"premium\",\n      \"plan_expires_at\": \"1995-09-01T15:17:09.005Z\",\n      \"couple\": {\n        \"groom\": {\n          \"name\": \"string\",\n          \"nickname\": \"string\",\n          \"parents\": \"string\",\n          \"photo_url\": \"string\"\n        },\n        \"bride\": {\n          \"name\": \"string\",\n          \"nickname\": \"string\",\n          \"parents\": \"string\",\n          \"photo_url\": \"string\"\n        }\n      },\n      \"events\": [\n        {\n          \"id\": \"string\",\n          \"type\": \"string\",\n          \"start_at\": \"1987-12-21T08:45:00.012Z\",\n          \"end_at\": \"1956-05-20T02:16:27.659Z\",\n          \"venue\": \"string\",\n          \"address\": \"string\",\n          \"maps_url\": \"string\"\n        },\n        {\n          \"id\": \"string\",\n          \"type\": \"string\",\n          \"start_at\": \"2001-08-29T08:29:07.042Z\",\n          \"end_at\": \"2001-08-01T10:29:58.540Z\",\n          \"venue\": \"string\",\n          \"address\": \"string\",\n          \"maps_url\": \"string\"\n        }\n      ],\n      \"gallery\": [\n        {\n          \"url\": \"string\",\n          \"caption\": \"string\",\n          \"order\": 9018.870256805667\n        },\n        {\n          \"url\": \"string\",\n          \"caption\": \"string\",\n          \"order\": 8031.612272931237\n        }\n      ],\n      \"stories\": [\n        {\n          \"date\": \"1966-05-27T09:11:42.841Z\",\n          \"title\": \"string\",\n          \"body\": \"string\"\n        },\n        {\n          \"date\": \"2026-08-21T18:00:13.547Z\",\n          \"title\": \"string\",\n          \"body\": \"string\"\n        }\n      ],\n      \"gift_accounts\": [\n        {\n          \"bank\": \"string\",\n          \"account_no\": \"string\",\n          \"account_name\": \"string\"\n        },\n        {\n          \"bank\": \"string\",\n          \"account_no\": \"string\",\n          \"account_name\": \"string\"\n        }\n      ],\n      \"gift_qris_url\": \"string\",\n      \"settings\": {\n        \"primary_color\": \"string\",\n        \"music_url\": \"string\",\n        \"show_wishes\": true\n      },\n      \"view_count\": 2882.690328520229,\n      \"limits\": {\n        \"guest_quota\": 8188.062300069856,\n        \"gallery_limit\": 9386.13750188369,\n        \"theme_tiers\": [\n          \"premium\",\n          \"basic\"\n        ],\n        \"watermark\": false,\n        \"music\": true,\n        \"gift_accounts\": true,\n        \"csv_import\": false,\n        \"rsvp_export\": false\n      },\n      \"createdAt\": \"2019-07-02T18:50:04.267Z\",\n      \"updatedAt\": \"1996-11-10T08:46:17.858Z\"\n    },\n    {\n      \"id\": \"string\",\n      \"owner_id\": \"string\",\n      \"slug\": \"string\",\n      \"theme_id\": \"string\",\n      \"status\": \"draft\",\n      \"plan\": \"basic\",\n      \"plan_expires_at\": \"2015-11-28T01:31:59.157Z\",\n      \"couple\": {\n        \"groom\": {\n          \"name\": \"string\",\n          \"nickname\": \"string\",\n          \"parents\": \"string\",\n          \"photo_url\": \"string\"\n        },\n        \"bride\": {\n          \"name\": \"string\",\n          \"nickname\": \"string\",\n          \"parents\": \"string\",\n          \"photo_url\": \"string\"\n        }\n      },\n      \"events\": [\n        {\n          \"id\": \"string\",\n          \"type\": \"string\",\n          \"start_at\": \"1975-03-08T15:07:57.257Z\",\n          \"end_at\": \"2023-11-05T08:48:38.181Z\",\n          \"venue\": \"string\",\n          \"address\": \"string\",\n          \"maps_url\": \"string\"\n        },\n        {\n          \"id\": \"string\",\n          \"type\": \"string\",\n          \"start_at\": \"1986-07-05T05:58:21.476Z\",\n          \"end_at\": \"1962-12-12T20:44:52.910Z\",\n          \"venue\": \"string\",\n          \"address\": \"string\",\n          \"maps_url\": \"string\"\n        }\n      ],\n      \"gallery\": [\n        {\n          \"url\": \"string\",\n          \"caption\": \"string\",\n          \"order\": 2446.9191717100703\n        },\n        {\n          \"url\": \"string\",\n          \"caption\": \"string\",\n          \"order\": 6423.709547116854\n        }\n      ],\n      \"stories\": [\n        {\n          \"date\": \"1956-08-12T10:49:43.055Z\",\n          \"title\": \"string\",\n          \"body\": \"string\"\n        },\n        {\n          \"date\": \"1950-08-02T07:03:34.144Z\",\n          \"title\": \"string\",\n          \"body\": \"string\"\n        }\n      ],\n      \"gift_accounts\": [\n        {\n          \"bank\": \"string\",\n          \"account_no\": \"string\",\n          \"account_name\": \"string\"\n        },\n        {\n          \"bank\": \"string\",\n          \"account_no\": \"string\",\n          \"account_name\": \"string\"\n        }\n      ],\n      \"gift_qris_url\": \"string\",\n      \"settings\": {\n        \"primary_color\": \"string\",\n        \"music_url\": \"string\",\n        \"show_wishes\": true\n      },\n      \"view_count\": 5016.296054725302,\n      \"limits\": {\n        \"guest_quota\": 2804.631203372806,\n        \"gallery_limit\": 38.23590757878414,\n        \"theme_tiers\": [\n          \"premium\",\n          \"premium\"\n        ],\n        \"watermark\": false,\n        \"music\": true,\n        \"gift_accounts\": true,\n        \"csv_import\": true,\n        \"rsvp_export\": false\n      },\n      \"createdAt\": \"1978-01-21T20:38:50.025Z\",\n      \"updatedAt\": \"1954-10-06T14:22:43.574Z\"\n    }\n  ],\n  \"meta\": {\n    \"page\": 9380.40796664701,\n    \"limit\": 3661.5212764298567,\n    \"total\": 6494.242837093878,\n    \"total_pages\": 8474.267844508617\n  }\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "153234a9-29b3-433c-8bc8-95920cad0841",
+              "id": "f0f09974-35bc-4cf5-b8c3-1425a460e210",
               "name": "Missing or invalid token",
               "originalRequest": {
                 "url": {
@@ -8118,7 +8576,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "7566f099-0cfe-4585-88e7-00b4366749d5",
+              "id": "5d7b19a2-0ed8-4add-acdd-ab846ea7f28e",
               "name": "Not the owner, or role not allowed",
               "originalRequest": {
                 "url": {
@@ -8173,7 +8631,7 @@
           }
         },
         {
-          "id": "5df183e3-12f2-49b5-8793-19ffdab64883",
+          "id": "89b38fee-80e1-4a27-b95b-755c003dc556",
           "name": "Suspend or restore an invitation",
           "request": {
             "name": "Suspend or restore an invitation",
@@ -8227,7 +8685,7 @@
           },
           "response": [
             {
-              "id": "cc10f4b9-bb0d-4534-bcdc-45da89d942fd",
+              "id": "044c7ae3-e85f-47cf-96ad-454d0d808892",
               "name": "Status changed",
               "originalRequest": {
                 "url": {
@@ -8278,12 +8736,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"owner_id\": \"string\",\n    \"slug\": \"string\",\n    \"theme_id\": \"string\",\n    \"status\": \"suspended\",\n    \"plan\": \"free\",\n    \"plan_expires_at\": \"1970-10-26T01:46:19.607Z\",\n    \"couple\": {\n      \"groom\": {\n        \"name\": \"string\",\n        \"nickname\": \"string\",\n        \"parents\": \"string\",\n        \"photo_url\": \"string\"\n      },\n      \"bride\": {\n        \"name\": \"string\",\n        \"nickname\": \"string\",\n        \"parents\": \"string\",\n        \"photo_url\": \"string\"\n      }\n    },\n    \"events\": [\n      {\n        \"id\": \"string\",\n        \"type\": \"string\",\n        \"start_at\": \"1971-02-10T10:39:20.556Z\",\n        \"end_at\": \"1994-01-08T00:50:50.471Z\",\n        \"venue\": \"string\",\n        \"address\": \"string\",\n        \"maps_url\": \"string\"\n      },\n      {\n        \"id\": \"string\",\n        \"type\": \"string\",\n        \"start_at\": \"2004-11-14T00:21:55.230Z\",\n        \"end_at\": \"1959-10-12T09:51:04.640Z\",\n        \"venue\": \"string\",\n        \"address\": \"string\",\n        \"maps_url\": \"string\"\n      }\n    ],\n    \"gallery\": [\n      {\n        \"url\": \"string\",\n        \"caption\": \"string\",\n        \"order\": 5595.488017839255\n      },\n      {\n        \"url\": \"string\",\n        \"caption\": \"string\",\n        \"order\": 5209.335697377085\n      }\n    ],\n    \"stories\": [\n      {\n        \"date\": \"1953-06-28T20:45:40.514Z\",\n        \"title\": \"string\",\n        \"body\": \"string\"\n      },\n      {\n        \"date\": \"1965-05-10T08:20:50.552Z\",\n        \"title\": \"string\",\n        \"body\": \"string\"\n      }\n    ],\n    \"gift_accounts\": [\n      {\n        \"bank\": \"string\",\n        \"account_no\": \"string\",\n        \"account_name\": \"string\"\n      },\n      {\n        \"bank\": \"string\",\n        \"account_no\": \"string\",\n        \"account_name\": \"string\"\n      }\n    ],\n    \"gift_qris_url\": \"string\",\n    \"settings\": {\n      \"primary_color\": \"string\",\n      \"music_url\": \"string\",\n      \"show_wishes\": false\n    },\n    \"view_count\": 3626.0729176726627,\n    \"limits\": {\n      \"guest_quota\": 4069.778606588247,\n      \"gallery_limit\": 6812.311482152291,\n      \"theme_tiers\": [\n        \"premium\",\n        \"premium\"\n      ],\n      \"watermark\": false,\n      \"music\": true,\n      \"gift_accounts\": true,\n      \"csv_import\": false,\n      \"rsvp_export\": true\n    },\n    \"createdAt\": \"1993-12-27T19:23:16.636Z\",\n    \"updatedAt\": \"1985-12-08T14:35:47.993Z\"\n  }\n}",
+              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"owner_id\": \"string\",\n    \"slug\": \"string\",\n    \"theme_id\": \"string\",\n    \"status\": \"suspended\",\n    \"plan\": \"free\",\n    \"plan_expires_at\": \"1974-01-31T00:19:47.294Z\",\n    \"couple\": {\n      \"groom\": {\n        \"name\": \"string\",\n        \"nickname\": \"string\",\n        \"parents\": \"string\",\n        \"photo_url\": \"string\"\n      },\n      \"bride\": {\n        \"name\": \"string\",\n        \"nickname\": \"string\",\n        \"parents\": \"string\",\n        \"photo_url\": \"string\"\n      }\n    },\n    \"events\": [\n      {\n        \"id\": \"string\",\n        \"type\": \"string\",\n        \"start_at\": \"2009-05-23T10:14:17.171Z\",\n        \"end_at\": \"1985-02-02T17:05:01.390Z\",\n        \"venue\": \"string\",\n        \"address\": \"string\",\n        \"maps_url\": \"string\"\n      },\n      {\n        \"id\": \"string\",\n        \"type\": \"string\",\n        \"start_at\": \"2002-10-18T22:01:50.097Z\",\n        \"end_at\": \"2006-06-01T08:36:15.260Z\",\n        \"venue\": \"string\",\n        \"address\": \"string\",\n        \"maps_url\": \"string\"\n      }\n    ],\n    \"gallery\": [\n      {\n        \"url\": \"string\",\n        \"caption\": \"string\",\n        \"order\": 4307.426431099536\n      },\n      {\n        \"url\": \"string\",\n        \"caption\": \"string\",\n        \"order\": 1167.485130794247\n      }\n    ],\n    \"stories\": [\n      {\n        \"date\": \"2009-06-11T06:08:38.161Z\",\n        \"title\": \"string\",\n        \"body\": \"string\"\n      },\n      {\n        \"date\": \"1999-11-03T12:09:20.932Z\",\n        \"title\": \"string\",\n        \"body\": \"string\"\n      }\n    ],\n    \"gift_accounts\": [\n      {\n        \"bank\": \"string\",\n        \"account_no\": \"string\",\n        \"account_name\": \"string\"\n      },\n      {\n        \"bank\": \"string\",\n        \"account_no\": \"string\",\n        \"account_name\": \"string\"\n      }\n    ],\n    \"gift_qris_url\": \"string\",\n    \"settings\": {\n      \"primary_color\": \"string\",\n      \"music_url\": \"string\",\n      \"show_wishes\": true\n    },\n    \"view_count\": 9229.247346344695,\n    \"limits\": {\n      \"guest_quota\": 5912.397229316414,\n      \"gallery_limit\": 2422.311591199633,\n      \"theme_tiers\": [\n        \"basic\",\n        \"premium\"\n      ],\n      \"watermark\": false,\n      \"music\": true,\n      \"gift_accounts\": true,\n      \"csv_import\": false,\n      \"rsvp_export\": false\n    },\n    \"createdAt\": \"1953-02-09T11:54:49.819Z\",\n    \"updatedAt\": \"2021-12-24T22:13:00.186Z\"\n  }\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "253212fd-ab1c-4b31-b0a6-ca91bb145c4b",
+              "id": "e5732793-5700-4685-bba1-6491369cfc37",
               "name": "Missing or invalid token",
               "originalRequest": {
                 "url": {
@@ -8333,7 +8791,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "4677a211-f324-420c-8762-8c2971d77e36",
+              "id": "f5177ee6-b6f9-4aa2-addf-d0160764a208",
               "name": "Not the owner, or role not allowed",
               "originalRequest": {
                 "url": {
@@ -8383,7 +8841,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "b79dc4ef-99c5-4174-8661-7d8e9d5bb0d6",
+              "id": "34b5e168-ce95-41fe-9375-2b00a62bea21",
               "name": "Not found",
               "originalRequest": {
                 "url": {
@@ -8456,7 +8914,7 @@
     }
   ],
   "info": {
-    "_postman_id": "41c094b4-a4cc-45a0-9617-095a1a61a62d",
+    "_postman_id": "35b8df01-0487-4f14-b3c9-4c1863a85cad",
     "name": "undaang API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "description": {

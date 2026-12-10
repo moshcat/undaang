@@ -10,6 +10,7 @@ import { authRoutes } from './routes/auth'
 import { guestRoutes } from './routes/guests'
 import { healthRoutes } from './routes/health'
 import { invitationRoutes } from './routes/invitations'
+import { mediaRoutes } from './routes/media'
 import { orderRoutes } from './routes/orders'
 import { paymentRoutes } from './routes/payments'
 import { publicRoutes } from './routes/public'
@@ -41,6 +42,7 @@ export function createApp() {
   app.route('/api/v1/invitations', rsvpRoutes())
   app.route('/api/v1/invitations', statsRoutes())
   app.route('/api/v1/uploads', uploadRoutes())
+  app.route('/api/v1/media', mediaRoutes())
   app.route('/api/v1/public', publicRoutes())
   app.route('/api/v1/orders', orderRoutes())
   app.route('/api/v1/payments', paymentRoutes())

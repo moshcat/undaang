@@ -14,6 +14,7 @@ import { toUserMessage } from '@/api/errors'
 import type { Theme } from '@/api/types'
 import { uploadFile } from '@/api/upload'
 import { usePlanError } from '@/composables/usePlanError'
+import { mediaSrc } from '@/lib/media'
 import { PLAN_LABELS } from '@/lib/labels'
 import { useEditorStore } from '@/stores/editor'
 import { cn } from 'cn'
@@ -525,7 +526,7 @@ async function onSave() {
                 </Button>
               </div>
 
-              <audio v-if="musicUrl" controls :src="musicUrl" class="h-10 w-full max-w-md" />
+              <audio v-if="musicUrl" controls :src="mediaSrc(musicUrl)" class="h-10 w-full max-w-md" />
             </div>
 
             <FieldDescription>
