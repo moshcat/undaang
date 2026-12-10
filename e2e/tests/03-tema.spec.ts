@@ -64,4 +64,59 @@ test.describe('FR-003 tema', () => {
     await page.getByRole('button', { name: 'Jeda musik' }).click()
     await expect(page.getByRole('button', { name: 'Putar musik' })).toBeVisible()
   })
+
+  test('musik dari YouTube diputar tanpa menampilkan videonya', async ({ page, request }) => {
+    const { token } = await newAccount(request)
+    const invitation = await newInvitation(request, token, { plan: 'basic', published: true })
+    await page.route(/youtube\.com\/oembed/, (route) => {
+      const found = decodeURIComponent(route.request().url()).includes('abcdefghijk')
+      return route.fulfill({
+        status: found ? 200 : 401,
+        headers: { 'Access-Control-Allow-Origin': '*' },
+        json: { title: 'Lagu Uji' },
+      })
+    })
+    await page.route(/youtube-nocookie\.com/, (route) =>
+      route.fulfill({ contentType: 'text/html', body: '' }),
+    )
+    // Stands in for the YouTube player: reports the state the page asked for.
+    await page.route(/youtube\.com\/iframe_api/, (route) =>
+      route.fulfill({
+        contentType: 'text/javascript',
+        body: `window.YT = { Player: class {
+          constructor(element, options) {
+            this.options = options
+            element.dataset.video = options.videoId
+            setTimeout(() => options.events.onReady(), 50)
+          }
+          playVideo() { this.options.events.onStateChange({ data: 1 }) }
+          pauseVideo() { this.options.events.onStateChange({ data: 2 }) }
+          destroy() {}
+        } }
+        window.onYouTubeIframeAPIReady()`,
+      }),
+    )
+    await actAs(page, token)
+    await page.goto(`/app/invitations/${invitation.id}/edit`)
+    const link = page.getByLabel('Tautan YouTube')
+    const apply = page.getByRole('button', { name: 'Pakai lagu' })
+    await link.fill('https://contoh.com/lagu')
+    await apply.click()
+    await expect(page.getByText('Tempel tautan video YouTube yang lengkap.')).toBeVisible()
+    await link.fill('https://youtu.be/terkunci123')
+    await apply.click()
+    await expect(page.getByText(/tidak boleh diputar di luar YouTube/)).toBeVisible()
+    await link.fill('https://youtu.be/abcdefghijk?si=lacak')
+    await apply.click()
+    await expect(page.getByText(/Musik: Lagu Uji/)).toBeVisible()
+    await page.getByRole('button', { name: 'Simpan Pengaturan' }).click()
+    await expect(page.getByText('Pengaturan tema tersimpan.')).toBeVisible()
+
+    await page.goto(`/u/${invitation.slug}`)
+    await page.getByRole('button', { name: 'Buka Undangan' }).click()
+    await expect(page.getByRole('button', { name: 'Jeda musik' })).toBeVisible()
+    await expect(page.locator('[data-video="abcdefghijk"]')).toBeAttached()
+    await page.getByRole('button', { name: 'Jeda musik' }).click()
+    await expect(page.getByRole('button', { name: 'Putar musik' })).toBeVisible()
+  })
 })
