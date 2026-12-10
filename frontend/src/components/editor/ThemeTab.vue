@@ -16,7 +16,8 @@ import { uploadFile } from '@/api/upload'
 import { usePlanError } from '@/composables/usePlanError'
 import { mediaSrc } from '@/lib/media'
 import { PLAN_LABELS } from '@/lib/labels'
-import { lookupYouTube, youtubeId, youtubeUrl } from '@/lib/youtube'
+import { youtubeId } from '@/lib/youtube'
+import YouTubeMusicPicker from '@/components/editor/YouTubeMusicPicker.vue'
 import { useEditorStore } from '@/stores/editor'
 import { cn } from 'cn'
 import type { AcceptableValue } from 'reka-ui'
@@ -73,8 +74,6 @@ const showWishes = shallowRef(true)
 
 const uploadingMusic = shallowRef(false)
 const musicError = shallowRef<string | null>(null)
-const youtubeLink = shallowRef('')
-const checkingYouTube = shallowRef(false)
 const musicVideoId = computed(() => (musicUrl.value ? youtubeId(musicUrl.value) : null))
 const musicInputRef = useTemplateRef<HTMLInputElement>('musicInput')
 
@@ -90,7 +89,6 @@ function syncFromInvitation() {
   musicUrl.value = inv.settings.music_url
   showWishes.value = inv.settings.show_wishes
   musicError.value = null
-  youtubeLink.value = ''
 }
 
 watch(() => editor.invitation, syncFromInvitation, { immediate: true })
@@ -256,24 +254,9 @@ async function onMusicSelected(event: Event) {
   }
 }
 
-async function applyYouTube() {
-  if (props.disabled || musicLocked.value || checkingYouTube.value) return
+function pickYouTube(url: string) {
+  musicUrl.value = url
   musicError.value = null
-  const id = youtubeId(youtubeLink.value)
-  if (!id) {
-    musicError.value = 'Tempel tautan video YouTube yang lengkap.'
-    return
-  }
-  checkingYouTube.value = true
-  const result = await lookupYouTube(id)
-  checkingYouTube.value = false
-  if (!result.ok) {
-    musicError.value = result.message
-    return
-  }
-  musicUrl.value = youtubeUrl(id)
-  youtubeLink.value = ''
-  toast.success(`Musik: ${result.title}. Klik Simpan untuk menerapkan.`)
 }
 
 function removeMusic() {
@@ -525,26 +508,7 @@ async function onSave() {
             </div>
 
             <div v-else class="flex flex-col gap-3">
-              <div class="flex flex-col gap-2 sm:flex-row">
-                <Input
-                  v-model="youtubeLink"
-                  type="url"
-                  inputmode="url"
-                  placeholder="Tempel tautan YouTube"
-                  aria-label="Tautan YouTube"
-                  :disabled="disabled || checkingYouTube"
-                  @keydown.enter.prevent="applyYouTube"
-                />
-                <Button
-                  type="button"
-                  variant="outline"
-                  :disabled="disabled || checkingYouTube || !youtubeLink.trim()"
-                  @click="applyYouTube"
-                >
-                  <Spinner v-if="checkingYouTube" data-icon="inline-start" />
-                  Pakai lagu
-                </Button>
-              </div>
+              <YouTubeMusicPicker :disabled="disabled" @pick="pickYouTube" />
 
               <div class="flex flex-wrap items-center gap-2">
                 <Button
@@ -585,7 +549,7 @@ async function onSave() {
             </div>
 
             <FieldDescription>
-              Tempel tautan YouTube, atau unggah MP3, M4A, atau OGG maksimal 10 MB.
+              Cari lagu di YouTube, atau unggah MP3, M4A, atau OGG maksimal 10 MB.
             </FieldDescription>
             <FieldError v-if="musicError" :errors="[musicError]" />
           </Field>

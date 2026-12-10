@@ -76,6 +76,12 @@ test.describe('FR-003 tema', () => {
         json: { title: 'Lagu Uji' },
       })
     })
+    await page.route(/api\/v1\/music\/search/, (route) =>
+      route.fulfill({
+        json: { data: [{ id: 'abcdefghijk', title: 'Lagu Uji', channel: 'Kanal', duration: 264 }] },
+      }),
+    )
+    await page.route(/ytimg\.com/, (route) => route.abort())
     await page.route(/youtube-nocookie\.com/, (route) =>
       route.fulfill({ contentType: 'text/html', body: '' }),
     )
@@ -98,16 +104,17 @@ test.describe('FR-003 tema', () => {
     )
     await actAs(page, token)
     await page.goto(`/app/invitations/${invitation.id}/edit`)
-    const link = page.getByLabel('Tautan YouTube')
-    const apply = page.getByRole('button', { name: 'Pakai lagu' })
+    const link = page.getByLabel('Cari lagu')
+    const apply = page.getByRole('button', { name: 'Cari lagu' })
     await link.fill('https://contoh.com/lagu')
     await apply.click()
     await expect(page.getByText('Tempel tautan video YouTube yang lengkap.')).toBeVisible()
     await link.fill('https://youtu.be/terkunci123')
     await apply.click()
     await expect(page.getByText(/tidak boleh diputar di luar YouTube/)).toBeVisible()
-    await link.fill('https://youtu.be/abcdefghijk?si=lacak')
+    await link.fill('lagu uji')
     await apply.click()
+    await page.getByRole('button', { name: 'Pakai Lagu Uji' }).click()
     await expect(page.getByText(/Musik: Lagu Uji/)).toBeVisible()
     await page.getByRole('button', { name: 'Simpan Pengaturan' }).click()
     await expect(page.getByText('Pengaturan tema tersimpan.')).toBeVisible()

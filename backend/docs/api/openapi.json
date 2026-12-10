@@ -1168,6 +1168,34 @@
           "size"
         ]
       },
+      "Song": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "YouTube video id"
+          },
+          "title": {
+            "type": "string"
+          },
+          "channel": {
+            "type": "string"
+          },
+          "duration": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Seconds"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "channel",
+          "duration"
+        ]
+      },
       "PublicRsvp": {
         "type": "object",
         "properties": {
@@ -3093,6 +3121,70 @@
           },
           "503": {
             "description": "External service not configured"
+          }
+        }
+      }
+    },
+    "/api/v1/music/search": {
+      "get": {
+        "tags": [
+          "Music"
+        ],
+        "summary": "Search songs on YouTube",
+        "description": "Needs yt-dlp on the server. Returns the result list only; nothing is downloaded.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 100
+            },
+            "required": true,
+            "name": "q",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Songs, best match first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Song"
+                      }
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Missing or invalid token"
+          },
+          "429": {
+            "description": "Too many requests"
+          },
+          "502": {
+            "description": "YouTube did not answer"
+          },
+          "503": {
+            "description": "yt-dlp is not installed"
           }
         }
       }

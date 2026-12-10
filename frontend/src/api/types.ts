@@ -25,6 +25,7 @@ export type PublicRsvpBody = Schemas['PublicRsvpBody']
 export type OrderBody = Schemas['OrderBody']
 export type ThemeBody = Schemas['ThemeBody']
 export type PresignBody = Schemas['PresignBody']
+export type Song = Schemas['Song']
 
 export type Plan = Invitation['plan']
 export type InvitationStatus = Invitation['status']
