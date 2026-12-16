@@ -22,8 +22,10 @@ Untuk menggantinya, buka **Edit** lalu pilih file yang baru.
 
 - Sebut gambar dan font dengan nama filenya: `url('bunga.svg')`. Tidak boleh memakai tautan ke situs lain atau `@import`.
 - Yang didukung: SVG, PNG, JPG, WebP, dan WOFF2. Semuanya digabung jadi satu, maksimal **1 MB**.
-- Pakai `:scope` untuk halaman undangan. `body` dan `:root` tidak berpengaruh.
-- Pakai `var(--primary)` untuk warna utama, karena pasangan bisa menggantinya.
+- Setiap penyebutan file disisipkan ulang. File yang dipakai berkali-kali sebaiknya disebut sekali lewat variabel: `:scope { --daun: url('daun.svg'); }`.
+- File SVG dipakai sebagai gambar, jadi `<filter>` dan `<use>` di dalamnya boleh.
+- `:scope` adalah halaman selebar layar, sedangkan `.inv-main` kolom undangan di tengahnya. `body` dan `:root` tidak berpengaruh.
+- Pakai `var(--primary)` untuk warna utama, karena pasangan bisa menggantinya. Teks di atasnya pakai `var(--primary-foreground)`, yang diisi otomatis dengan hitam atau putih.
 - Rancang untuk layar HP. Lebar undangan paling besar 448px.
 - Pakai gambar dan font yang boleh dipakai.
 
@@ -59,7 +61,16 @@ Tulis isi halamannya saja, tanpa `<html>` atau `<body>`:
 
 `buka`, `mempelai`, `hitung-mundur`, `acara`, `galeri`, `cerita`, `amplop`, `rsvp`, `ucapan`
 
-Fitur membawa judul sendiri. Kalau sudah membuat judul, sembunyikan dengan `[data-fitur] .inv-head { display: none }`.
+Fitur membawa judul sendiri. Kalau sudah membuat judul, sembunyikan judul bawaannya:
+
+```css
+[data-fitur] :is(.inv-head, .inv-countdown .inv-eyebrow) { display: none; }
+[data-fitur] .inv-section { padding: 0; background: none; }
+```
+
+Judul kecil hitung mundur tidak berada di `.inv-head`, jadi perlu disebut sendiri.
+
+Beri kelas sendiri pada bagian buatanmu. Aturan untuk tag polos seperti `section` atau `h2` juga mengenai isi fitur.
 
 ### `{{nama}}`: data pasangan
 
@@ -79,9 +90,11 @@ Fitur membawa judul sendiri. Kalau sudah membuat judul, sembunyikan dengan `[dat
 | `galeri` | `foto`, `keterangan` |
 | `amplop` | `bank`, `nomor`, `pemilik` |
 
+Semua data pasangan tetap bisa dipakai di dalam daftar. Kalau namanya sama, seperti `{{jam}}`, yang dipakai milik isi daftar itu.
+
 ### `data-jika`: tampil kalau ada isinya
 
-Isi dengan nama daftar, nama data, atau `ucapan`. Contohnya `<section data-jika="cerita">` hilang kalau pasangan belum menulis cerita.
+Isi dengan nama daftar, nama data, atau `ucapan`. Contohnya `<section data-jika="cerita">` hilang kalau pasangan belum menulis cerita. Di dalam `data-ulang`, yang diperiksa isi daftar itu: `<a href="{{peta}}" data-jika="peta">` hanya tampil di acara yang punya peta.
 
 ## Nama bagian
 
