@@ -1,0 +1,760 @@
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('cormorant-garamond-600.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('eb-garamond-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Great Vibes';
+  src: url('great-vibes-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Jost';
+  src: url('jost-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:scope {
+  --kertas: #f7f2e8;
+  --kertas-kartu: #fdfbf6;
+  --tinta: #22303c;
+  --tinta-lembut: #5b6570;
+  --pasir: #eee8dc;
+  --pasir-tua: #e8e2d5;
+  --garis: #d9cfc0;
+  --input-lembut: #f1ece2;
+
+  --background: var(--kertas);
+  --foreground: var(--tinta);
+  --card: var(--kertas-kartu);
+  --card-foreground: var(--tinta);
+  --muted: var(--pasir);
+  --muted-foreground: var(--tinta-lembut);
+  --secondary: var(--pasir-tua);
+  --secondary-foreground: var(--tinta);
+  --border: var(--garis);
+  --input: var(--input-lembut);
+  --radius: 1.125rem;
+
+  --font-judul: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-isi: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  --font-script: 'Great Vibes', 'Segoe Script', cursive;
+  --font-label: 'Jost', 'Helvetica Neue', Arial, sans-serif;
+
+  --aset-ombak: url('ombak.svg');
+  --aset-bunga-sudut: url('bunga-sudut.svg');
+  --aset-bunga-rangkai: url('bunga-rangkai.svg');
+  --aset-kertas: url('kertas.svg');
+
+  color: var(--foreground);
+  font-family: var(--font-isi);
+}
+
+.inv-main {
+  position: relative;
+  overflow: clip;
+  background-color: var(--background);
+  background-image: var(--aset-kertas);
+  background-size: 160px 160px;
+  color: var(--foreground);
+  font-family: var(--font-isi);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+[data-fitur] :is(.inv-head, .inv-countdown .inv-eyebrow) {
+  display: none;
+}
+
+[data-fitur] .inv-section {
+  padding: 0;
+  background: none;
+}
+
+.inv-main .inv-card {
+  background: var(--card);
+  color: var(--card-foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 20px 38px -32px color-mix(in srgb, var(--foreground) 45%, transparent);
+}
+
+.inv-watermark {
+  margin-top: 0.5rem;
+  padding: 1rem 1.25rem 1.25rem;
+  color: var(--muted-foreground);
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+.fitur {
+  min-width: 0;
+}
+
+.bagian {
+  position: relative;
+  box-sizing: border-box;
+  padding: clamp(2.25rem, 7vw, 3.25rem) clamp(1.125rem, 5vw, 1.75rem);
+}
+
+.kepala-bagian {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  max-width: 24rem;
+  margin: 0 auto 1.55rem;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.judul-bagian {
+  margin: 0;
+  color: var(--foreground);
+  font-family: var(--font-script);
+  font-size: clamp(2.3rem, 8.8vw, 3.15rem);
+  font-weight: 400;
+  line-height: 1.14;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.kepala-garis {
+  display: block;
+  width: 2.4rem;
+  height: 1px;
+  margin-top: 0.2rem;
+  background: var(--border);
+}
+
+.hias {
+  display: block;
+  flex: none;
+  background-color: var(--primary);
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  pointer-events: none;
+}
+
+.hias-rangkai {
+  width: 4.75rem;
+  height: 1.75rem;
+  margin-inline: auto;
+  -webkit-mask-image: var(--aset-bunga-rangkai);
+  mask-image: var(--aset-bunga-rangkai);
+  opacity: 0.85;
+}
+
+.hias-sudut {
+  width: 6rem;
+  height: 8.625rem;
+  -webkit-mask-image: var(--aset-bunga-sudut);
+  mask-image: var(--aset-bunga-sudut);
+}
+
+.sampul {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.7rem, 2.1svh, 1.15rem);
+  min-height: var(--cover-min-height, max(100svh, 46rem));
+  padding: clamp(1.5rem, 4.5svh, 2.4rem) clamp(1.15rem, 5vw, 1.75rem) clamp(1.75rem, 4svh, 2.4rem);
+  overflow: clip;
+  background-color: var(--background);
+  background-image: var(--aset-kertas);
+  background-size: 160px 160px;
+  text-align: center;
+}
+
+.sampul > :not(.sampul-hias):not(.sampul-hias-dua) {
+  position: relative;
+  z-index: 1;
+}
+
+.sampul-hias {
+  position: absolute;
+  top: -1.5rem;
+  right: -1.8rem;
+  z-index: 0;
+  width: 7.5rem;
+  height: 10.8rem;
+  opacity: 0.28;
+  transform: rotate(18deg);
+}
+
+.sampul-hias-dua {
+  position: absolute;
+  top: auto;
+  right: auto;
+  bottom: -2.4rem;
+  left: -1.6rem;
+  z-index: 0;
+  width: 6.2rem;
+  height: 8.9rem;
+  opacity: 0.22;
+  transform: scaleX(-1) rotate(-12deg);
+}
+
+.sampul-eyebrow {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.sampul-nama {
+  max-width: 100%;
+  margin: 0;
+  color: var(--foreground);
+  font-family: var(--font-judul);
+  font-size: clamp(2.05rem, 9.6vw, 3rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.02;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.nama-panggilan {
+  display: block;
+}
+
+.nama-dan {
+  display: block;
+  margin: 0.02em 0;
+  color: var(--muted-foreground);
+  font-family: var(--font-script);
+  font-size: 0.58em;
+  font-weight: 400;
+  line-height: 0.95;
+}
+
+.sampul-tanggal {
+  margin: 0;
+  padding: 0.28rem 0.9rem;
+  color: var(--foreground);
+  font-family: var(--font-label);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.sampul-bingkai {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  width: min(100%, 18.5rem);
+  height: clamp(10.2rem, 30svh, 16.5rem);
+  margin: 0.05rem auto 0;
+  overflow: clip;
+  background: linear-gradient(160deg, var(--kertas) 0%, var(--kertas) 100%);
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--primary) 18%, var(--kertas)) 0%,
+    color-mix(in srgb, var(--primary) 48%, var(--kertas)) 55%,
+    color-mix(in srgb, var(--primary) 72%, var(--kertas)) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--border));
+  border-radius: 999px 999px 1.2rem 1.2rem;
+  box-shadow: 0 24px 42px -34px color-mix(in srgb, var(--foreground) 55%, transparent);
+}
+
+.sampul-bingkai::before {
+  content: '';
+  position: absolute;
+  inset: 16% 22% 10%;
+  z-index: -1;
+  background-color: color-mix(in srgb, var(--primary) 58%, var(--kertas-kartu));
+  -webkit-mask-image: var(--aset-bunga-sudut);
+  mask-image: var(--aset-bunga-sudut);
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  opacity: 0.5;
+}
+
+.sampul-bingkai::after {
+  content: '';
+  position: absolute;
+  inset: 0.4rem;
+  border: 1px solid color-mix(in srgb, #ffffff 55%, transparent);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.foto-sampul {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+}
+
+.foto-sampul[src=''],
+.foto-mempelai[src=''] {
+  display: none;
+}
+
+.sampul-rangkai {
+  width: 3.9rem;
+  height: 1.45rem;
+  margin-top: 0.1rem;
+}
+
+.sampul-kutipan {
+  max-width: 21rem;
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: clamp(1rem, 2.8vw, 1.08rem);
+  font-style: italic;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.sampul-tamu {
+  max-width: 20rem;
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.nama-tamu {
+  display: block;
+  margin-top: 0.12rem;
+  color: var(--foreground);
+  font-family: var(--font-judul);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.sampul-aksi {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 0.25rem;
+}
+
+.sampul:not(:has(+ *)):has([data-fitur='buka']:empty)
+  :is(.sampul-kutipan, .sampul-tamu, .sampul-rangkai) {
+  display: none;
+}
+
+.bagian-kutipan {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  padding-top: clamp(1.5rem, 5vw, 2.25rem);
+  padding-bottom: clamp(1.5rem, 5vw, 2.25rem);
+  text-align: center;
+}
+
+.kutipan-teks {
+  max-width: 22rem;
+  margin: 0;
+  color: var(--foreground);
+  font-family: var(--font-judul);
+  font-size: clamp(1.28rem, 5vw, 1.55rem);
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.kutipan-kecil {
+  max-width: 20rem;
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.96rem;
+  line-height: 1.55;
+  text-wrap: balance;
+}
+
+.bagian-mempelai {
+  padding-top: clamp(1.5rem, 5vw, 2.25rem);
+}
+
+.dua-hati {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.7rem, 3vw, 1rem);
+  align-items: start;
+}
+
+.kartu-mempelai {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  padding: 0.5rem 0.5rem 1rem;
+  text-align: center;
+  background: var(--card);
+  background: color-mix(in srgb, var(--card) 78%, transparent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.bingkai-foto {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: clip;
+  background: linear-gradient(165deg, var(--kertas) 0%, var(--kertas-kartu) 100%);
+  background: linear-gradient(
+    165deg,
+    color-mix(in srgb, var(--primary) 16%, var(--kertas)) 0%,
+    color-mix(in srgb, var(--primary) 46%, var(--kertas)) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--primary) 28%, var(--border));
+  border-radius: 999px 999px 0.95rem 0.95rem;
+}
+
+.bingkai-foto::before {
+  content: '';
+  position: absolute;
+  inset: 20% 16% 12%;
+  z-index: -1;
+  background-color: color-mix(in srgb, var(--primary) 58%, var(--kertas-kartu));
+  -webkit-mask-image: var(--aset-bunga-sudut);
+  mask-image: var(--aset-bunga-sudut);
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  opacity: 0.45;
+}
+
+.foto-mempelai {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+.nama-mempelai {
+  margin: 0.15rem 0 0;
+  color: var(--foreground);
+  font-family: var(--font-judul);
+  font-size: clamp(1.22rem, 4.9vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.keturunan {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: clamp(0.8rem, 3.2vw, 0.92rem);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.bagian-program {
+  padding-top: clamp(1.75rem, 5vw, 2.5rem);
+}
+
+.bingkai-oval {
+  position: relative;
+  box-sizing: border-box;
+  max-width: 21rem;
+  margin-inline: auto;
+  padding: 2.35rem 1.4rem;
+  text-align: center;
+  background: transparent;
+  background: color-mix(in srgb, var(--card) 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--primary) 50%, var(--border));
+  border-radius: 999px;
+}
+
+.bingkai-oval::before {
+  content: '';
+  position: absolute;
+  inset: 0.42rem;
+  border: 1px solid color-mix(in srgb, var(--primary) 24%, transparent);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.oval-isi {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.7rem;
+  max-width: 16.5rem;
+  margin-inline: auto;
+}
+
+.oval-ajakan {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.98rem;
+  font-style: italic;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.oval-tanggal {
+  margin: 0;
+  color: var(--foreground);
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.bagian-acara,
+.bagian-amplop {
+  padding: clamp(1.75rem, 5vw, 2.5rem) 0 0;
+}
+
+.bagian-acara .kepala-bagian,
+.bagian-amplop .kepala-bagian {
+  padding-inline: 1.25rem;
+}
+
+.bagian-cerita {
+  padding: 0;
+}
+
+.tumpukan {
+  display: block;
+}
+
+.sobek {
+  display: block;
+  width: 100%;
+  height: 1.35rem;
+  -webkit-mask-image: var(--aset-ombak);
+  mask-image: var(--aset-ombak);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.sobek-biru {
+  background-color: var(--primary);
+}
+
+.sobek-lembut {
+  background-color: var(--kertas);
+  background-color: color-mix(in srgb, var(--primary) 10%, var(--kertas));
+}
+
+.sobek-bawah {
+  transform: scaleY(-1);
+}
+
+.panel-biru {
+  box-sizing: border-box;
+  padding: 0.35rem clamp(1.125rem, 5vw, 1.75rem) 1.6rem;
+  color: var(--primary-foreground);
+  background-color: var(--primary);
+}
+
+.panel-lembut {
+  box-sizing: border-box;
+  padding: clamp(1.75rem, 5vw, 2.4rem) clamp(1.125rem, 5vw, 1.75rem) clamp(2rem, 6vw, 2.75rem);
+  color: var(--foreground);
+  background-color: var(--kertas);
+  background-color: color-mix(in srgb, var(--primary) 10%, var(--kertas));
+}
+
+.panel-lembut .kepala-bagian {
+  margin-bottom: 1.4rem;
+}
+
+.fitur-galeri .inv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.fitur-galeri .inv-grid > * {
+  min-width: 0;
+  overflow: clip;
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+}
+
+.fitur-galeri .inv-grid > *:nth-child(4n + 1) {
+  border-radius: 999px 999px 0.9rem 0.9rem;
+}
+
+.penutup {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+  padding: clamp(2.25rem, 7vw, 3rem) clamp(1.25rem, 5vw, 1.75rem) clamp(1.75rem, 5vw, 2.5rem);
+  overflow: clip;
+  text-align: center;
+  background: transparent;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in srgb, var(--primary) 9%, transparent) 100%
+  );
+}
+
+.penutup > :not(.penutup-hias) {
+  position: relative;
+  z-index: 1;
+}
+
+.penutup-hias {
+  position: absolute;
+  right: -1.6rem;
+  bottom: -1.8rem;
+  z-index: 0;
+  width: 7rem;
+  height: 10rem;
+  opacity: 0.22;
+  transform: rotate(8deg);
+}
+
+.penutup-teks {
+  max-width: 21rem;
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.98rem;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+
+.penutup-script {
+  margin: 0.3rem 0 0;
+  color: var(--foreground);
+  font-family: var(--font-script);
+  font-size: clamp(2.2rem, 9vw, 2.9rem);
+  font-weight: 400;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.monogram {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.12em;
+  margin-top: 0.15rem;
+  padding: 0.35rem 1.25rem 0.6rem;
+  color: var(--foreground);
+  font-family: var(--font-script);
+  font-size: 2.3rem;
+  line-height: 1;
+  background: var(--card);
+  background: color-mix(in srgb, var(--card) 72%, transparent);
+  border: 1px solid color-mix(in srgb, var(--primary) 42%, var(--border));
+  border-radius: 999px;
+}
+
+.monogram-dan {
+  color: var(--muted-foreground);
+  font-size: 0.52em;
+}
+
+.penutup-nama {
+  margin: 0.1rem 0 0;
+  color: var(--foreground);
+  font-family: var(--font-judul);
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.penutup-tanggal {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+@media (max-height: 700px) and (min-height: 521px) {
+  .sampul {
+    justify-content: flex-start;
+    gap: 0.55rem;
+    padding-top: 1.15rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .sampul-bingkai {
+    height: clamp(8.5rem, 27svh, 12.5rem);
+  }
+
+  .sampul-kutipan {
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+}
+
+@media (max-height: 600px) {
+  .sampul-kutipan {
+    display: none;
+  }
+}

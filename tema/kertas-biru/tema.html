@@ -1,0 +1,148 @@
+<header class="sampul">
+  <div class="hias hias-sudut sampul-hias" aria-hidden="true"></div>
+  <div class="hias hias-sudut sampul-hias-dua" aria-hidden="true"></div>
+  <p class="sampul-eyebrow">Undangan Pernikahan</p>
+  <h1 class="sampul-nama">
+    <span class="nama-panggilan">{{pria}}</span>
+    <span class="nama-dan">dan</span>
+    <span class="nama-panggilan">{{wanita}}</span>
+  </h1>
+  <p class="sampul-tanggal" data-jika="tanggal">{{hari}}, {{tanggal}}</p>
+  <figure class="sampul-bingkai">
+    <img class="foto-sampul" src="{{foto1}}" alt="Foto {{pria}} dan {{wanita}}">
+  </figure>
+  <div class="hias hias-rangkai sampul-rangkai" aria-hidden="true"></div>
+  <p class="sampul-kutipan">Cinta bukan sekadar menemukan seseorang yang sempurna, melainkan memilih untuk tetap bersama dan bertumbuh setiap hari.</p>
+  <p class="sampul-tamu" data-jika="tamu">Kepada Yth. Bapak/Ibu/Saudara/i<br><strong class="nama-tamu">{{tamu}}</strong></p>
+  <div class="sampul-aksi" data-fitur="buka"></div>
+</header>
+
+<section class="bagian bagian-kutipan">
+  <div class="hias hias-rangkai" aria-hidden="true"></div>
+  <p class="kutipan-teks">Rumah bukan sekadar tempat berteduh, melainkan dua hati yang saling memilih untuk pulang.</p>
+  <p class="kutipan-kecil">Dengan penuh sukacita, kami mengundang Anda untuk menyaksikan awal perjalanan kami.</p>
+</section>
+
+<section class="bagian bagian-mempelai">
+  <header class="kepala-bagian">
+    <div class="hias hias-rangkai" aria-hidden="true"></div>
+    <p class="eyebrow">Dengan Penuh Syukur</p>
+    <h2 class="judul-bagian">Mempelai</h2>
+    <span class="kepala-garis" aria-hidden="true"></span>
+  </header>
+  <div class="dua-hati">
+    <article class="kartu-mempelai">
+      <div class="bingkai-foto">
+        <img class="foto-mempelai" src="{{pria_foto}}" alt="Foto {{pria_lengkap}}">
+      </div>
+      <h3 class="nama-mempelai">{{pria_lengkap}}</h3>
+      <p class="keturunan">{{pria_ortu}}</p>
+    </article>
+    <article class="kartu-mempelai">
+      <div class="bingkai-foto">
+        <img class="foto-mempelai" src="{{wanita_foto}}" alt="Foto {{wanita_lengkap}}">
+      </div>
+      <h3 class="nama-mempelai">{{wanita_lengkap}}</h3>
+      <p class="keturunan">{{wanita_ortu}}</p>
+    </article>
+  </div>
+</section>
+
+<section class="bagian bagian-program">
+  <header class="kepala-bagian">
+    <div class="hias hias-rangkai" aria-hidden="true"></div>
+    <p class="eyebrow">Hitung Mundur</p>
+    <h2 class="judul-bagian">Menuju Hari Bahagia</h2>
+  </header>
+  <div class="bingkai-oval">
+    <div class="oval-isi">
+      <p class="oval-ajakan">Tak sabar rasanya menyambut hari istimewa kami. Sampai berjumpa di sana!</p>
+      <div class="fitur" data-fitur="hitung-mundur"></div>
+      <p class="oval-tanggal" data-jika="tanggal">{{hari}}, {{tanggal}}</p>
+    </div>
+  </div>
+</section>
+
+<section class="bagian bagian-acara" data-jika="acara">
+  <header class="kepala-bagian">
+    <div class="hias hias-rangkai" aria-hidden="true"></div>
+    <p class="eyebrow">Rangkaian Acara</p>
+    <h2 class="judul-bagian">Acara</h2>
+  </header>
+  <div class="tumpukan">
+    <div class="sobek sobek-biru sobek-atas" aria-hidden="true"></div>
+    <div class="panel-biru">
+      <div class="fitur" data-fitur="acara"></div>
+    </div>
+    <div class="sobek sobek-biru sobek-bawah" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="bagian bagian-galeri" data-jika="galeri">
+  <header class="kepala-bagian">
+    <div class="hias hias-rangkai" aria-hidden="true"></div>
+    <p class="eyebrow">Momen Tersimpan</p>
+    <h2 class="judul-bagian">Galeri</h2>
+  </header>
+  <div class="fitur fitur-galeri" data-fitur="galeri"></div>
+</section>
+
+<section class="bagian bagian-cerita" data-jika="cerita">
+  <div class="sobek sobek-lembut sobek-atas" aria-hidden="true"></div>
+  <div class="panel-lembut">
+    <header class="kepala-bagian">
+      <div class="hias hias-rangkai" aria-hidden="true"></div>
+      <p class="eyebrow">Perjalanan Kami</p>
+      <h2 class="judul-bagian">Kisah Kami</h2>
+    </header>
+    <div class="fitur" data-fitur="cerita"></div>
+  </div>
+  <div class="sobek sobek-lembut sobek-bawah" aria-hidden="true"></div>
+</section>
+
+<section class="bagian bagian-amplop" data-jika="amplop">
+  <header class="kepala-bagian">
+    <div class="hias hias-rangkai" aria-hidden="true"></div>
+    <p class="eyebrow">Kirim Hadiah</p>
+    <h2 class="judul-bagian">Tanda Kasih</h2>
+  </header>
+  <div class="tumpukan">
+    <div class="sobek sobek-biru sobek-atas" aria-hidden="true"></div>
+    <div class="panel-biru">
+      <div class="fitur" data-fitur="amplop"></div>
+    </div>
+    <div class="sobek sobek-biru sobek-bawah" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="bagian bagian-rsvp">
+  <header class="kepala-bagian">
+    <div class="hias hias-rangkai" aria-hidden="true"></div>
+    <p class="eyebrow">Kehadiran Anda</p>
+    <h2 class="judul-bagian">Konfirmasi Kehadiran</h2>
+  </header>
+  <div class="fitur fitur-rsvp" data-fitur="rsvp"></div>
+</section>
+
+<section class="bagian bagian-ucapan" data-jika="ucapan">
+  <header class="kepala-bagian">
+    <div class="hias hias-rangkai" aria-hidden="true"></div>
+    <p class="eyebrow">Untaian Doa</p>
+    <h2 class="judul-bagian">Doa &amp; Ucapan</h2>
+  </header>
+  <div class="fitur" data-fitur="ucapan"></div>
+</section>
+
+<footer class="bagian penutup">
+  <div class="hias hias-sudut penutup-hias" aria-hidden="true"></div>
+  <div class="hias hias-rangkai" aria-hidden="true"></div>
+  <p class="penutup-teks">Merupakan kebahagiaan dan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir serta memberikan doa restu.</p>
+  <p class="penutup-script">Terima Kasih</p>
+  <div class="monogram" aria-hidden="true">
+    <span class="monogram-inisial">{{pria_inisial}}</span>
+    <span class="monogram-dan">&amp;</span>
+    <span class="monogram-inisial">{{wanita_inisial}}</span>
+  </div>
+  <p class="penutup-nama">{{pria}} &amp; {{wanita}}</p>
+  <p class="penutup-tanggal" data-jika="tanggal">{{tanggal}}</p>
+</footer>
