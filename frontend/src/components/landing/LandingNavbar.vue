@@ -19,27 +19,33 @@ const open = ref(false)
 const SECTIONS = [
   { href: '#fitur', label: 'Fitur' },
   { href: '#tema', label: 'Tema' },
+  { href: '#cara', label: 'Cara kerja' },
   { href: '#harga', label: 'Harga' },
   { href: '#faq', label: 'FAQ' },
 ]
 </script>
 
 <template>
-  <header class="sticky top-0 z-40 border-b border-border bg-background">
-    <div class="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+  <header class="sticky top-0 z-40 bg-background">
+    <div
+      class="mx-auto flex h-16 w-full max-w-[90rem] items-center justify-between gap-4 px-4 sm:px-6"
+    >
       <RouterLink
         to="/"
-        class="text-lg font-semibold tracking-tight text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        class="text-xl font-semibold tracking-tight text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         undaang
       </RouterLink>
 
-      <nav class="hidden items-center gap-1 md:flex" aria-label="Navigasi utama">
+      <nav
+        class="hidden items-center gap-1 md:absolute md:left-1/2 md:flex md:-translate-x-1/2"
+        aria-label="Navigasi utama"
+      >
         <a
           v-for="section in SECTIONS"
           :key="section.href"
           :href="section.href"
-          class="rounded-md px-3 py-2 text-sm text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          class="rounded-md px-3 py-2 text-base text-foreground underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           {{ section.label }}
         </a>
@@ -60,7 +66,7 @@ const SECTIONS = [
             <MenuIcon />
           </Button>
         </SheetTrigger>
-        <SheetContent side="left" class="w-72">
+        <SheetContent side="left" class="landing w-72">
           <SheetHeader>
             <SheetTitle>Menu</SheetTitle>
             <SheetDescription>Navigasi halaman beranda undaang.</SheetDescription>
@@ -71,7 +77,7 @@ const SECTIONS = [
               v-for="section in SECTIONS"
               :key="section.href"
               :href="section.href"
-              class="rounded-md px-3 py-3 text-sm text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              class="rounded-md px-3 py-3 text-base text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               @click="open = false"
             >
               {{ section.label }}
