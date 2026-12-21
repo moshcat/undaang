@@ -1,0 +1,19 @@
+[Unit]
+Description=undaang Cloudflare tunnel
+Requires=undaang-api.service
+After=undaang-api.service
+
+[Container]
+ContainerName=undaang-tunnel
+Image=docker.io/cloudflare/cloudflared:latest
+Network=undaang.network
+# config.yml and the tunnel's credentials
+Volume=/opt/undaang/tunnel:/etc/cloudflared:ro
+Exec=tunnel --no-autoupdate run
+PodmanArgs=--memory=128m
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,19 @@
+[Unit]
+Description=undaang API
+
+[Container]
+ContainerName=undaang-api
+Image=localhost/undaang-api:latest
+Pull=never
+Network=undaang.network
+# Local only, for checks on the server. Visitors come in through the tunnel.
+PublishPort=127.0.0.1:3000:3000
+EnvironmentFile=/opt/undaang/.env
+Environment=NODE_ENV=production PORT=3000
+PodmanArgs=--memory=512m
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
