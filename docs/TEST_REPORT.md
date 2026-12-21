@@ -1,17 +1,18 @@
 # Laporan pengujian undaang
 
-Tanggal uji: 10 Desember 2026 (W13). Branch `feat/srs-completion`.
+Diperbarui 21 Desember 2026 (W15). Branch `feat/deploy`. Uji beban berasal dari 10 Desember.
 
 ## Ringkasan
 
 | Pengujian | Hasil | Data yang dipakai |
 | --- | --- | --- |
-| Unit dan integrasi backend (`bun test`) | 118 lulus, 0 gagal | MongoDB in-memory |
-| E2E (Playwright), 31 skenario di 2 ukuran layar | 62 lulus, 0 gagal | MongoDB in-memory, R2 dan DOKU tiruan |
+| Unit dan integrasi backend (`bun test`) | 139 lulus, 0 gagal | MongoDB in-memory |
+| E2E (Playwright), 35 skenario di 2 ukuran layar | 70 lulus, 0 gagal | MongoDB in-memory, R2 dan DOKU tiruan |
 | Beban (k6), 100 pengguna serentak | Lolos target p95 < 500 ms | Server lokal, MongoDB in-memory |
 | Typecheck, lint, dan build | Bersih | |
-| DOKU sandbox, R2, dan pratinjau tautan di WhatsApp | **Belum diuji** | Diisi saat review manual |
-| Waktu muat halaman publik di 4G (< 3 detik) | **Belum diukur** | |
+| Situs asli: login, unggah foto ke R2, RSVP, tag Open Graph | Lulus | VPS, MongoDB Atlas, dan R2 |
+| DOKU sandbox dari awal sampai akhir | **Belum diuji ulang** | |
+| Waktu muat halaman publik di 4G (< 3 detik) | **Belum terbukti**, lihat di bawah | Simulasi di Chromium |
 
 ## Cara menjalankan ulang
 
@@ -51,6 +52,17 @@ Skrip `backend/tests/load/public.js`, naik sampai 100 pengguna, total 4.239 requ
 
 Angka ini tanpa jeda jaringan ke Atlas. Dengan Atlas hasilnya akan lebih lambat.
 
+## Waktu muat halaman publik
+
+Diukur 21 Desember di https://undaang.abiwiguna.tech/u/raka-dan-sinta dengan simulasi jaringan Chromium, cache kosong, 3 kali per profil.
+
+| Profil | Sampai tombol Buka Undangan tampil | Waktu tunggu server (TTFB) | Selisihnya |
+| --- | --- | --- | --- |
+| 4G (9 Mbps, 85 ms) | 5,0 - 7,5 detik | 4,2 - 6,7 detik | 0,8 detik |
+| 4G lambat (1,6 Mbps, 150 ms) | 5,7 - 8,7 detik | 3,4 - 6,4 detik | 2,3 detik |
+
+Target < 3 detik **tidak tercapai pada pengukuran ini**. Jaringan laptop penguji sedang buruk: ping 1,5 - 2,4 detik dan sambungan TCP saja 6 - 7 detik. Dari VPS, TTFB halaman yang sama 0,33 detik. Perlu diukur ulang dari ponsel di jaringan 4G.
+
 ## Bug yang ditemukan dan diperbaiki
 
 | Bug | Commit |
@@ -67,8 +79,9 @@ Angka ini tanpa jeda jaringan ke Atlas. Dengan Atlas hasilnya akan lebih lambat.
 
 | Uji | Hasil | Catatan |
 | --- | --- | --- |
-| Unggah foto dan musik ke R2 | Belum | |
-| Bayar di DOKU sandbox, notifikasi lewat cloudflared | Belum | |
+| Unggah foto ke R2 | Lulus | 8 foto lewat editor di situs asli |
+| Unggah berkas musik ke R2 | Belum | Demo memakai tautan YouTube |
+| Bayar di DOKU sandbox, notifikasi lewat tunnel | Belum | |
 | Bayar di DOKU sandbox, notifikasi dimatikan | Belum | |
-| Pratinjau tautan di WhatsApp | Belum | |
+| Pratinjau tautan di WhatsApp | Belum | Tag Open Graph sudah ada di HTML |
 | Buka undangan dari ponsel asli | Belum | |

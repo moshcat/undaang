@@ -128,10 +128,29 @@ k6 run -e BASE_URL=http://localhost:3000 -e SLUG=<slug-undangan-published> tests
 
 Skenario 100 pengguna bersamaan untuk halaman publik dan RSVP, dengan target p95 di bawah 500 ms. Jalankan ke server lokal: script memberi setiap virtual user alamat `X-Forwarded-For` sendiri, dan itu hanya berlaku tanpa proxy di depan server.
 
-## Deploy (Railway atau Render)
+## Deploy
 
-- Root directory `backend`, build `bun install`, start `bun run start`.
-- Isi environment yang sama seperti `.env`, dengan `NODE_ENV=production`.
-- Rate limit membaca alamat klien dari entri terakhir `X-Forwarded-For`, yang ditambahkan proxy platform. Jika ada proxy lain di depan (misalnya Cloudflare), sesuaikan `clientIp` di `src/middlewares/rateLimit.ts`.
-- Ganti Notification URL di DOKU ke domain backend production.
-- Rate limit disimpan di memori proses. Untuk lebih dari satu instance, ganti store `hono-rate-limiter` ke Redis.
+| Bagian | Alamat | Tempat |
+| --- | --- | --- |
+| Frontend | https://undaang.abiwiguna.tech | Cloudflare Pages |
+| Backend | https://api-undaang.abiwiguna.tech | VPS, container Podman di belakang Cloudflare Tunnel |
+
+Pages Functions di `frontend/functions/` meneruskan `/api/*` ke backend dan mengisi tag Open Graph di `/u/:slug`.
+
+**Backend.** Berkas service ada di `deploy/` dan dipasang di `/etc/containers/systemd/`. Env ada di `/opt/undaang/.env` (contoh: `deploy/.env.example`) dan token tunnel di `/opt/undaang/.env.tunnel`. Untuk memperbarui:
+
+```sh
+docker build -t undaang-api:latest backend
+docker save undaang-api:latest | gzip | ssh root@VPS 'podman load'
+ssh root@VPS 'podman tag docker.io/library/undaang-api:latest localhost/undaang-api:latest && systemctl restart undaang-api'
+```
+
+**Frontend.** Dari folder `frontend/`:
+
+```sh
+bun run build && bunx wrangler pages deploy --branch main
+```
+
+- `PROXY_SECRET` di backend harus sama dengan secret di Pages. Tanpa itu semua tamu berbagi satu batas laju.
+- Notification URL DOKU: `https://api-undaang.abiwiguna.tech/api/v1/payments/doku/notify`.
+- Batas laju disimpan di memori proses, jadi jalankan satu instance saja.
