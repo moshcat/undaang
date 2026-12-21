@@ -11,7 +11,8 @@ Diperbarui 21 Desember 2026 (W15). Branch `feat/deploy`. Uji beban berasal dari 
 | Beban (k6), 100 pengguna serentak | Lolos target p95 < 500 ms | Server lokal, MongoDB in-memory |
 | Typecheck, lint, dan build | Bersih | |
 | Situs asli: login, unggah foto ke R2, RSVP, tag Open Graph | Lulus | VPS, MongoDB Atlas, dan R2 |
-| DOKU sandbox dari awal sampai akhir | **Belum diuji ulang** | |
+| DOKU sandbox, aktivasi lewat cek status | Lulus, 3 pembayaran | VA BCA, 10 Desember |
+| DOKU sandbox, webhook lewat tunnel | **Belum diuji** | |
 | Waktu muat halaman publik di 4G (< 3 detik) | **Belum terbukti**, lihat di bawah | Simulasi di Chromium |
 
 ## Cara menjalankan ulang
@@ -82,6 +83,6 @@ Target < 3 detik **tidak tercapai pada pengukuran ini**. Jaringan laptop penguji
 | Unggah foto ke R2 | Lulus | 8 foto lewat editor di situs asli |
 | Unggah berkas musik ke R2 | Belum | Demo memakai tautan YouTube |
 | Bayar di DOKU sandbox, notifikasi lewat tunnel | Belum | |
-| Bayar di DOKU sandbox, notifikasi dimatikan | Belum | |
+| Bayar di DOKU sandbox tanpa webhook | Lulus | 3 pesanan lunas pada 10 Desember, paket aktif lewat cek status |
 | Pratinjau tautan di WhatsApp | Belum | Tag Open Graph sudah ada di HTML |
 | Buka undangan dari ponsel asli | Belum | |
