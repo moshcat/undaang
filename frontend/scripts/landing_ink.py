@@ -302,6 +302,30 @@ def bouquet(s, x, y, k, c=(ROSE, LEMON)):
     s.leaves(x, y - 34 * k, 18 * k, 8, 8 * k)
 
 
+def bird(s, x, y, f):
+    q = lambda a, b: np.array([x + a * f, y + b])
+    B = np.concatenate([bez(q(-44, 6), q(-20, -18), q(10, -20), q(28, -6), n=14), bez(q(28, -6), q(22, 16), q(-10, 20), q(-44, 6), n=14)])
+    s.shape(B, 2.6, .5, SKY)
+    s.shape([q(-40, 4), q(-66, -6), q(-62, 6), q(-68, 14)], 2.2, .3, SKY)
+    W = np.concatenate([bez(q(12, -12), q(4, -50), q(-34, -66), n=12), bez(q(-34, -66), q(-30, -30), q(-14, -8), n=12)])
+    s.shape(W, 2.6, .4, None)
+    for k in (.35, .6, .82):
+        s.path(q(12 - 40 * k, -12 - 44 * k), q(-14 - 14 * k, -8 - 44 * k), w=1.6, wob=.3)
+    s.path(q(28, -8), q(42, -3), q(27, 2), w=2.4)
+    s.solid([q(18 + np.cos(t) * 2.6, -7 + np.sin(t) * 2.6) for t in np.linspace(0, 6.28, 10)])
+    e = q(46, 4)
+    s.envelope(e[0], e[1] + 4, 34, 8 * f)
+
+
+def petals(s, e, r, turn):
+    for k in range(8):
+        b = k * np.pi / 4 + turn
+        d = np.array([np.cos(b), np.sin(b)])
+        n = np.array([-d[1], d[0]])
+        s.line(np.concatenate([bez(e + d * r * .28, e + d * r * .8 + n * r * .46, e + d * r * 1.1, n=12), bez(e + d * r * 1.1, e + d * r * .8 - n * r * .46, e + d * r * .28, n=12)]), 2.6)
+    s.ell(*e, r * .26, r * .26, w=2.6)
+
+
 def tree():
     s = Ink(2000, 1420, 11)
     g = 1330
@@ -394,18 +418,7 @@ def tree():
             s.ell(q + 22, y - 102, 6, 8, 0, 180, w=2)
     # Birds with the post
     for x, y, f in ((640, 262, 1), (1392, 250, -1)):
-        q = lambda a, b: np.array([x + a * f, y + b])
-        B = np.concatenate([bez(q(-44, 6), q(-20, -18), q(10, -20), q(28, -6), n=14), bez(q(28, -6), q(22, 16), q(-10, 20), q(-44, 6), n=14)])
-        s.shape(B, 2.6, .5, SKY)
-        s.shape([q(-40, 4), q(-66, -6), q(-62, 6), q(-68, 14)], 2.2, .3, SKY)
-        W = np.concatenate([bez(q(12, -12), q(4, -50), q(-34, -66), n=12), bez(q(-34, -66), q(-30, -30), q(-14, -8), n=12)])
-        s.shape(W, 2.6, .4, None)
-        for k in (.35, .6, .82):
-            s.path(q(12 - 40 * k, -12 - 44 * k), q(-14 - 14 * k, -8 - 44 * k), w=1.6, wob=.3)
-        s.path(q(28, -8), q(42, -3), q(27, 2), w=2.4)
-        s.solid([q(18 + np.cos(t) * 2.6, -7 + np.sin(t) * 2.6) for t in np.linspace(0, 6.28, 10)])
-        e = q(46, 4)
-        s.envelope(e[0], e[1] + 4, 34, 8 * f)
+        bird(s, x, y, f)
     # Ground
     s.line(bez((20, g + 24), (500, g + 34), (1500, g + 18), (1985, g + 26), n=200), 4, 3)
     for _ in range(170):
@@ -485,12 +498,7 @@ def letter():
         e = np.array([450 + np.cos(t) * l, 560 + np.sin(t) * l])
         s.line(bez((450 + np.cos(t) * 60, 600), (450 + np.cos(t) * l * .3, 560 - l * .6), e), 3.6)
         s.blob(*e, r * 1.15, c, 1)
-        for k in range(8):
-            b = k * np.pi / 4 + a
-            d = np.array([np.cos(b), np.sin(b)])
-            n = np.array([-d[1], d[0]])
-            s.line(np.concatenate([bez(e + d * r * .28, e + d * r * .8 + n * r * .46, e + d * r * 1.1, n=12), bez(e + d * r * 1.1, e + d * r * .8 - n * r * .46, e + d * r * .28, n=12)]), 2.6)
-        s.ell(*e, r * .26, r * .26, w=2.6)
+        petals(s, e, r, a)
         m = bez((450, 600), (450 + np.cos(t) * l * .3, 560 - l * .6), e)[34]
         s.leaves(*m, 34, 9, 34)
     w = [(150, 520), (450, 700), (750, 520), (750, 820), (150, 820)]
@@ -502,6 +510,88 @@ def letter():
     for _ in range(26):
         x = s.r.uniform(170, 380)
         s.path((x, 806), (x + 22, 786 - s.r.uniform(0, 26)), w=2)
+    return s.image()
+
+
+def arch():
+    """A flowered arch at the start of the aisle, for the sign-in pages."""
+    s = Ink(1200, 1300, 21)
+    g = 900
+    # Far side: hills, palms and the pavilion
+    s.blob(250, 850, 210, SAGE, .7, .5)
+    s.blob(960, 850, 230, SKY, .7, .5)
+    s.line(bez((0, 850), (200, 700), (420, 850), n=80), 2.4, 2)
+    s.line(bez((780, 850), (980, 690), (1200, 840), n=80), 2.4, 2)
+    palm(s, 150, g, 330, -26, SAGE)
+    palm(s, 262, g, 230, 18, SAGE)
+    palm(s, 1050, g, 350, 24, SAGE)
+    palm(s, 950, g, 240, -16, SAGE)
+    joglo(s, 600, g, 330, None, LEMON)
+    for x in (520, 680):
+        s.lantern(x, 836, 13, 24, PEACH)
+    s.line(bez((0, g + 4), (600, g - 8), (1200, g + 6), n=160), 3, 2)
+    # Aisle
+    L, R = bez((556, g + 6), (560, 1060), (330, 1310), n=60), bez((644, g + 6), (640, 1060), (870, 1310), n=60)
+    s.paint(np.concatenate([L, R[::-1]]), ROSE, k=.8)
+    s.line(L, 3.2, 1.6)
+    s.line(R, 3.2, 1.6)
+    for t in (.2, .36, .5, .63, .75, .86):
+        i = int(t * 59)
+        s.line(bez(L[i], (L[i] + R[i]) / 2 + [0, 10 * t], R[i]), 1.7)
+    # Chairs on both sides, near ones larger
+    for y, k, seats in ((985, .95, (190,)), (1040, 1.15, (425, 355)), (1150, 1.5, (475, 372))):
+        for d in seats:
+            chair(s, 600 - d, y, k, 1)
+            chair(s, 600 + d, y, k, -1)
+    # Arch
+    t = np.linspace(np.pi, 2 * np.pi, 60)
+    foot = 1130
+    for f in (-1, 1):
+        s.clear([(600 + f * 270, 560), (600 + f * 296, 560), (600 + f * 296, foot), (600 + f * 270, foot)])
+    for q in (296, 270):
+        P = np.concatenate([[(600 - q, foot)], np.stack([600 + np.cos(t) * q, 540 + np.sin(t) * q], 1), [(600 + q, foot)]])
+        s.line(P, 5, 1.4)
+    for y in range(600, foot, 62):
+        for f in (-1, 1):
+            s.path((600 + f * 270, y), (600 + f * 296, y - 24), w=2.2)
+    spots = [(600 + np.cos(a) * 283, 540 + np.sin(a) * 283) for a in np.linspace(np.pi * 1.0, np.pi * 2.0, 19)]
+    spots += [(600 + f * 283, y) for f in (-1, 1) for y in (610, 676, 745)]
+    for i, (x, y) in enumerate(spots):
+        s.blob(x + s.r.uniform(-16, 16), y + s.r.uniform(-16, 16), 50, SAGE if i % 3 else LEMON, .9)
+        s.leaves(x, y, 62, 24, 15)
+    for i, (x, y) in enumerate(spots):
+        r = s.r.uniform(25, 40) if i < 19 else s.r.uniform(20, 28)
+        e = np.array([x + s.r.uniform(-14, 14), y + s.r.uniform(-14, 14)])
+        a = np.linspace(0, 6.28, 24)
+        s.clear(np.stack([e[0] + np.cos(a) * r, e[1] + np.sin(a) * r], 1))
+        s.blob(*e, r * 1.12, (ROSE, PEACH, LEMON, ROSE, SKY)[i % 5], 1)
+        petals(s, e, r, i)
+    # What hangs in the arch
+    for x, y, st, c in ((430, 440, 110, PEACH), (770, 440, 110, SKY), (515, 380, 95, LEMON), (685, 380, 95, ROSE)):
+        s.lantern(x, y, 25, st, c)
+    s.envelope(600, 395, 92, -3, 118, PEACH)
+    # Strings of lights to both sides
+    for P in (bez((-10, 170), (170, 400), (372, 356), n=70), bez((828, 356), (1030, 400), (1210, 170), n=70)):
+        s.line(P, 2.4)
+        for p in P[7:64:9]:
+            s.blob(p[0], p[1] + 18, 19, LEMON, .9)
+            s.path(p, p + [0, 8], w=3)
+            s.ell(p[0], p[1] + 18, 8, 10, w=2)
+    bird(s, 300, 170, 1)
+    bird(s, 905, 120, -1)
+    # Flower beds in the near corners
+    for f in (-1, 1):
+        for i, (d, h, r) in enumerate(((300, 70, 24), (356, 130, 30), (420, 96, 26), (480, 170, 36), (545, 118, 30), (590, 200, 30))):
+            base, e = np.array([600 + f * (d + 20), 1310.]), np.array([600 + f * d, 1290. - h])
+            s.line(bez(base, (base + e) / 2 + [f * 14, 0], e), 3)
+            s.blob(*(base + [0, -30]), 44, SAGE, .9)
+            s.leaves(base[0], 1262, 46, 14, 20)
+            s.blob(*e, r * 1.12, (PEACH, ROSE, LEMON, SKY)[(i + (f > 0)) % 4], 1)
+            petals(s, e, r, i)
+    for _ in range(60):
+        x, y = s.r.uniform(10, 1190), s.r.uniform(930, 1240)
+        if abs(x - 600) > 60 + (y - 900) * .6:
+            s.path((x, y), (x + s.r.uniform(-5, 5), y - s.r.uniform(8, 18)), w=1.8, wob=.4)
     return s.image()
 
 
@@ -518,10 +608,11 @@ def night(im):
 
 if __name__ == '__main__':
     out = pathlib.Path(sys.argv[1])
-    with ProcessPoolExecutor(3) as pool:
-        jobs = {n: pool.submit(f) for n, f in (('pohon', tree), ('meja', table), ('amplop', letter))}
+    with ProcessPoolExecutor(4) as pool:
+        jobs = {n: pool.submit(f) for n, f in (('pohon', tree), ('meja', table), ('amplop', letter), ('gerbang', arch))}
         pohon = jobs['pohon'].result()
         pohon.save(out / 'pohon.webp', quality=74, method=6)
         pohon.resize((1100, 781), Image.LANCZOS).save(out / 'pohon-kecil.webp', quality=72, method=6)
         jobs['meja'].result().save(out / 'meja.webp', quality=78, method=6)
         night(jobs['amplop'].result()).save(out / 'amplop.webp', quality=78, method=6)
+        jobs['gerbang'].result().save(out / 'gerbang.webp', quality=76, method=6)
