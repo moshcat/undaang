@@ -5,6 +5,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion'
+import SectionHeading from './SectionHeading.vue'
 
 const FAQS = [
   {
@@ -23,7 +24,7 @@ const FAQS = [
     value: 'pembayaran',
     question: 'Bagaimana cara membayar paket?',
     answer:
-      'Pilih paket di halaman upgrade, lalu bayar lewat DOKU. Nominal dihitung oleh backend, dan paket aktif setelah pembayaran dikonfirmasi.',
+      'Pilih paket di halaman upgrade, lalu bayar lewat DOKU. Paket aktif setelah pembayaran dikonfirmasi.',
   },
   {
     value: 'akun-tamu',
@@ -47,16 +48,28 @@ const FAQS = [
 </script>
 
 <template>
-  <section id="faq" class="scroll-mt-20 border-t border-border">
-    <div class="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6">
-      <h2 id="faq-title" class="text-2xl font-semibold tracking-tight text-foreground md:text-3xl">
-        Pertanyaan yang sering muncul
-      </h2>
+  <section id="faq" class="scroll-mt-20" aria-labelledby="faq-title">
+    <div class="mx-auto max-w-[90rem] px-4 py-24 sm:px-6 md:py-36">
+      <SectionHeading id="faq-title" label="FAQ">Yang sering ditanyakan</SectionHeading>
 
-      <Accordion type="single" collapsible class="mt-8 bg-card" aria-labelledby="faq-title">
-        <AccordionItem v-for="faq in FAQS" :key="faq.value" :value="faq.value">
-          <AccordionTrigger class="px-4 text-base">{{ faq.question }}</AccordionTrigger>
-          <AccordionContent class="px-4 leading-relaxed text-muted-foreground">
+      <Accordion
+        type="single"
+        collapsible
+        class="mt-10 ml-auto max-w-4xl rounded-none border-0 md:mt-16"
+        aria-labelledby="faq-title"
+      >
+        <AccordionItem
+          v-for="faq in FAQS"
+          :key="faq.value"
+          :value="faq.value"
+          class="border-b data-open:bg-transparent"
+        >
+          <AccordionTrigger
+            class="px-0 py-5 font-display text-2xl leading-tight font-normal md:text-3xl"
+          >
+            {{ faq.question }}
+          </AccordionTrigger>
+          <AccordionContent class="max-w-xl px-0 pb-6 text-base leading-relaxed">
             {{ faq.answer }}
           </AccordionContent>
         </AccordionItem>

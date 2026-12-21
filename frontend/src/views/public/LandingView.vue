@@ -6,9 +6,11 @@ import { toUserMessage } from '@/api/errors'
 import type { Theme } from '@/api/types'
 import { useAuthStore } from '@/stores/auth'
 import LandingFooter from '@/components/landing/LandingFooter.vue'
+import LandingGuests from '@/components/landing/LandingGuests.vue'
 import LandingHero from '@/components/landing/LandingHero.vue'
 import LandingNavbar from '@/components/landing/LandingNavbar.vue'
 import LandingFeatures from '@/components/landing/LandingFeatures.vue'
+import LandingSteps from '@/components/landing/LandingSteps.vue'
 import PricingSection from '@/components/landing/PricingSection.vue'
 import FaqSection from '@/components/landing/FaqSection.vue'
 import ThemeGallery from '@/components/landing/ThemeGallery.vue'
@@ -20,7 +22,9 @@ const loading = shallowRef(true)
 const error = shallowRef<string | null>(null)
 
 const router = useRouter()
-const ctaTo = computed(() => (auth.isLoggedIn ? router.resolve({ name: auth.homeRoute }).path : '/register'))
+const ctaTo = computed(() =>
+  auth.isLoggedIn ? router.resolve({ name: auth.homeRoute }).path : '/register',
+)
 
 async function loadThemes() {
   loading.value = true
@@ -39,13 +43,21 @@ onMounted(loadThemes)
 </script>
 
 <template>
-  <div class="min-h-svh bg-background">
+  <div class="landing min-h-svh bg-background text-foreground">
     <LandingNavbar :cta-to="ctaTo" :is-logged-in="auth.isLoggedIn" />
 
-    <main>
+    <main class="overflow-x-clip">
       <LandingHero :cta-to="ctaTo" />
       <LandingFeatures />
-      <ThemeGallery :themes="themes" :loading="loading" :error="error" @retry="loadThemes" />
+      <ThemeGallery
+        :themes="themes"
+        :loading="loading"
+        :error="error"
+        :cta-to="ctaTo"
+        @retry="loadThemes"
+      />
+      <LandingGuests />
+      <LandingSteps :cta-to="ctaTo" />
       <PricingSection :cta-to="ctaTo" />
       <FaqSection />
     </main>

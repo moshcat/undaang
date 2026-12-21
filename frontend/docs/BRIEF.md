@@ -104,9 +104,10 @@ Format setiap halaman: route, tiket, FR yang dicakup, endpoint, isi halaman, dan
 - **Endpoint:** `GET /themes`, untuk galeri tema.
 - **Isi:**
   - Navbar: wordmark, tombol Masuk, tombol Daftar Gratis.
-  - Hero: judul, deskripsi, CTA "Buat Undangan Gratis".
-  - Tiga kartu fitur: tautan personal per tamu, RSVP dan ucapan terpusat, amplop digital.
-  - Galeri tema dari API, berisi nama dan badge tier.
+  - Hero: judul, deskripsi, CTA "Buat Undangan Gratis", empat foto, dan ilustrasi pohon.
+  - Fitur: tautan personal per tamu, RSVP, ucapan, amplop digital.
+  - Tumpukan kartu tema dari API, berisi sampul, nama, dan badge tier.
+  - Cara kerja dalam empat langkah.
   - Tabel harga tiga paket dari `PLAN_PRICES` beserta fitur di `API.md`.
   - FAQ memakai `accordion`.
   - Footer.
