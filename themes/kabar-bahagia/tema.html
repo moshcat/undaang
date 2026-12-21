@@ -1,0 +1,115 @@
+<!-- Bagian pertama adalah sampul. Bagian lain tampil setelah tombol Buka Undangan diklik. -->
+<header class="depan">
+  <p class="telinga">
+    <span>Edisi Khusus</span>
+    <span>Gratis &amp; Penuh Cinta</span>
+  </p>
+  <p class="nama-koran">Kabar Bahagia</p>
+  <p class="tanggal-terbit">
+    <span>{{hari}}</span>
+    <span>{{tanggal}}</span>
+    <span>No. 1</span>
+  </p>
+
+  <h1 class="judul-utama">{{pria}} &amp; {{wanita}} Akan Menikah</h1>
+  <p class="anak-judul">Keluarga besar kedua mempelai mengundang Anda menjadi saksi</p>
+
+  <figure class="foto-utama">
+    <img src="{{foto1}}" alt="Foto {{pria}} dan {{wanita}}">
+    <figcaption>{{pria}} dan {{wanita}}. Foto: dokumentasi keluarga.</figcaption>
+  </figure>
+
+  <div class="kepada" data-jika="tamu">
+    <p>Dikirim khusus untuk</p>
+    <strong>{{tamu}}</strong>
+  </div>
+  <div data-fitur="buka"></div>
+</header>
+
+<section class="laporan">
+  <p class="rubrik">Laporan Utama</p>
+  <h2>Dua Hati, Satu Halaman Baru</h2>
+  <div class="kolom">
+    <p>Setelah melalui perjalanan panjang, <b>{{pria_lengkap}}</b> dan <b>{{wanita_lengkap}}</b> akan mengikat janji suci pada {{hari}}, {{tanggal}}.</p>
+    <p>Acara dijadwalkan berlangsung di {{nama_tempat}}. Merupakan suatu kehormatan apabila Anda berkenan hadir dan memberikan doa restu.</p>
+  </div>
+</section>
+
+<section class="tokoh">
+  <p class="rubrik">Tokoh Kita</p>
+  <article class="profil">
+    <img src="{{pria_foto}}" alt="{{pria_lengkap}}">
+    <div>
+      <h3>{{pria_lengkap}}</h3>
+      <p class="jabatan">Mempelai Pria</p>
+      <p>{{pria_ortu}}</p>
+    </div>
+  </article>
+  <article class="profil balik">
+    <img src="{{wanita_foto}}" alt="{{wanita_lengkap}}">
+    <div>
+      <h3>{{wanita_lengkap}}</h3>
+      <p class="jabatan">Mempelai Wanita</p>
+      <p>{{wanita_ortu}}</p>
+    </div>
+  </article>
+</section>
+
+<aside class="kilat">
+  <p>Berita kilat</p>
+  <div data-fitur="hitung-mundur"></div>
+</aside>
+
+<section class="agenda" data-jika="acara">
+  <p class="rubrik">Agenda</p>
+  <article class="jadwal" data-ulang="acara">
+    <div class="kalender">
+      <span>{{bulan}}</span>
+      <strong>{{tgl}}</strong>
+      <span>{{tahun}}</span>
+    </div>
+    <div>
+      <h3>{{nama}}</h3>
+      <p>{{hari}}, pukul {{jam}}</p>
+      <p><b>{{tempat}}</b></p>
+      <p>{{alamat}}</p>
+      <a href="{{peta}}" data-jika="peta">Lihat peta</a>
+    </div>
+  </article>
+</section>
+
+<section class="kisah" data-jika="cerita">
+  <p class="rubrik">Kisah Bersambung</p>
+  <article data-ulang="cerita">
+    <h3>{{judul}}</h3>
+    <p class="jabatan">{{tanggal}}</p>
+    <p class="isi">{{isi}}</p>
+  </article>
+</section>
+
+<section class="lensa" data-jika="galeri">
+  <p class="rubrik">Lensa</p>
+  <div data-fitur="galeri"></div>
+</section>
+
+<section class="kupon">
+  <p class="rubrik">Kupon Kehadiran</p>
+  <div class="gunting">
+    <div data-fitur="rsvp"></div>
+  </div>
+</section>
+
+<section class="iklan" data-jika="amplop">
+  <p class="rubrik">Iklan Baris</p>
+  <div data-fitur="amplop"></div>
+</section>
+
+<section class="pembaca" data-jika="ucapan">
+  <p class="rubrik">Surat Pembaca</p>
+  <div data-fitur="ucapan"></div>
+</section>
+
+<footer class="akhir">
+  <p>Terima kasih atas doa restu Anda</p>
+  <p class="nama-koran">{{pria}} &amp; {{wanita}}</p>
+</footer>

@@ -13,6 +13,7 @@ const MB = 1024 * 1024
 const KINDS = {
   gallery: { types: ['image/jpeg', 'image/png', 'image/webp'], maxBytes: 5 * MB },
   couple: { types: ['image/jpeg', 'image/png', 'image/webp'], maxBytes: 5 * MB },
+  qris: { types: ['image/jpeg', 'image/png', 'image/webp'], maxBytes: 5 * MB },
   music: { types: ['audio/mpeg', 'audio/mp4', 'audio/ogg'], maxBytes: 10 * MB },
 } as const
 
@@ -28,7 +29,7 @@ const EXTENSIONS: Record<string, string> = {
 const presignBody = z
   .object({
     invitation_id: objectId,
-    kind: z.enum(['gallery', 'couple', 'music']),
+    kind: z.enum(['gallery', 'couple', 'qris', 'music']),
     content_type: z.string(),
     size: z.number().int().positive().openapi({ description: 'File size in bytes' }),
   })
@@ -80,6 +81,7 @@ export function uploadRoutes() {
 
     const plan = invitation.plan as Tier
     if (body.kind === 'music') assertFeature(plan, 'music')
+    if (body.kind === 'qris') assertFeature(plan, 'giftAccounts')
     if (body.kind === 'gallery') assertGalleryLimit(plan, invitation.gallery.length + 1)
 
     const key = `invitations/${invitation.id}/${body.kind}/${crypto.randomUUID()}.${EXTENSIONS[body.content_type]}`

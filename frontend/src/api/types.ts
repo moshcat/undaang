@@ -25,6 +25,7 @@ export type PublicRsvpBody = Schemas['PublicRsvpBody']
 export type OrderBody = Schemas['OrderBody']
 export type ThemeBody = Schemas['ThemeBody']
 export type PresignBody = Schemas['PresignBody']
+export type Song = Schemas['Song']
 
 export type Plan = Invitation['plan']
 export type InvitationStatus = Invitation['status']
@@ -40,12 +41,13 @@ type GetData<P extends keyof paths> = paths[P] extends {
 
 export type PublicInvitation = {
   slug: Invitation['slug']
-  theme: Pick<Theme, 'code' | 'name' | 'defaults'> | null
+  theme: Pick<Theme, 'code' | 'name' | 'defaults' | 'css_url' | 'html_url'> | null
   couple: Invitation['couple']
   events: Invitation['events']
   gallery: Invitation['gallery']
   stories: Invitation['stories']
   gift_accounts: Invitation['gift_accounts']
+  gift_qris_url: Invitation['gift_qris_url']
   settings: Invitation['settings']
   watermark: boolean
   guest: { name: string; group: string | null; pax_quota: number } | null
@@ -56,7 +58,8 @@ export type AdminStats = GetData<'/api/v1/admin/stats'>
 /** An order with its `user_id` and `invitation_id` populated by the admin list endpoint. */
 export type AdminOrder = Omit<Order, 'user_id' | 'invitation_id'> & {
   user_id: Pick<User, 'id' | 'name' | 'email'>
-  invitation_id: Pick<Invitation, 'slug'>
+  /** Null once the owner has deleted the invitation; the order itself stays. */
+  invitation_id: Pick<Invitation, 'slug'> | null
 }
 export type Session = NonNullable<
   paths['/api/v1/auth/login']['post']['responses'][200]['content']['application/json']['data']

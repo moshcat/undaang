@@ -137,6 +137,20 @@
               "font"
             ]
           },
+          "css_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Path of the stylesheet, null for a built-in look"
+          },
+          "html_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Path of the theme's own layout, null for the app's sections"
+          },
           "is_active": {
             "type": "boolean"
           },
@@ -156,6 +170,8 @@
           "tier",
           "preview_url",
           "defaults",
+          "css_url",
+          "html_url",
           "is_active",
           "createdAt",
           "updatedAt"
@@ -373,6 +389,12 @@
               ]
             }
           },
+          "gift_qris_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "settings": {
             "type": "object",
             "properties": {
@@ -470,6 +492,7 @@
           "gallery",
           "stories",
           "gift_accounts",
+          "gift_qris_url",
           "settings",
           "view_count",
           "limits",
@@ -767,6 +790,13 @@
             },
             "maxItems": 5
           },
+          "gift_qris_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
           "settings": {
             "type": "object",
             "properties": {
@@ -840,6 +870,29 @@
             ],
             "format": "date-time"
           },
+          "rsvp": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "attendance": {
+                "type": "string",
+                "enum": [
+                  "hadir",
+                  "tidak_hadir",
+                  "ragu"
+                ]
+              },
+              "pax": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "attendance",
+              "pax"
+            ]
+          },
           "personal_url": {
             "type": "string"
           },
@@ -864,6 +917,7 @@
           "group",
           "pax_quota",
           "opened_at",
+          "rsvp",
           "personal_url",
           "share_text",
           "createdAt",
@@ -1110,6 +1164,7 @@
             "enum": [
               "gallery",
               "couple",
+              "qris",
               "music"
             ]
           },
@@ -1127,6 +1182,34 @@
           "kind",
           "content_type",
           "size"
+        ]
+      },
+      "Song": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "YouTube video id"
+          },
+          "title": {
+            "type": "string"
+          },
+          "channel": {
+            "type": "string"
+          },
+          "duration": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Seconds"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "channel",
+          "duration"
         ]
       },
       "PublicRsvp": {
@@ -1347,6 +1430,24 @@
               "primary_color"
             ]
           },
+          "css": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 1000000,
+            "description": "Null removes the stylesheet"
+          },
+          "html": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 1000000,
+            "description": "Null removes the layout"
+          },
           "is_active": {
             "type": "boolean"
           }
@@ -1404,6 +1505,24 @@
             "required": [
               "primary_color"
             ]
+          },
+          "css": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 1000000,
+            "description": "Null removes the stylesheet"
+          },
+          "html": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 1000000,
+            "description": "Null removes the layout"
           },
           "is_active": {
             "type": "boolean"
@@ -1690,6 +1809,92 @@
           },
           "400": {
             "description": "Invalid request"
+          }
+        }
+      }
+    },
+    "/api/v1/themes/{id}/css": {
+      "get": {
+        "tags": [
+          "Themes"
+        ],
+        "summary": "Stylesheet of a theme",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f\\d]{24}$/i",
+              "example": "6500a1b2c3d4e5f678905678"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "v",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "CSS",
+            "content": {
+              "text/css": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      }
+    },
+    "/api/v1/themes/{id}/html": {
+      "get": {
+        "tags": [
+          "Themes"
+        ],
+        "summary": "Layout template of a theme",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f\\d]{24}$/i",
+              "example": "6500a1b2c3d4e5f678905678"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "v",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Template",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found"
           }
         }
       }
@@ -2179,6 +2384,18 @@
             "schema": {
               "type": "string",
               "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "required": false,
+            "name": "responded",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
                 "name",
                 "-name",
                 "createdAt",
@@ -2630,6 +2847,21 @@
             "required": false,
             "name": "hidden",
             "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "name",
+                "-name",
+                "createdAt",
+                "-createdAt"
+              ],
+              "default": "-createdAt"
+            },
+            "required": false,
+            "name": "sort",
+            "in": "query"
           }
         ],
         "responses": {
@@ -2964,6 +3196,137 @@
         }
       }
     },
+    "/api/v1/media/invitations/{id}/{kind}/{file}": {
+      "get": {
+        "tags": [
+          "Uploads"
+        ],
+        "summary": "Uploaded photo or song",
+        "description": "Streams the file from R2. Some Indonesian networks block the public r2.dev domain, so guests read media through the API instead.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f\\d]{24}$/i",
+              "example": "6500a1b2c3d4e5f678905678"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "gallery",
+                "couple",
+                "qris",
+                "music"
+              ]
+            },
+            "required": true,
+            "name": "kind",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f-]{36}\\.[a-z0-9]{2,4}$"
+            },
+            "required": true,
+            "name": "file",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The file"
+          },
+          "206": {
+            "description": "The requested byte range"
+          },
+          "304": {
+            "description": "Not modified"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "416": {
+            "description": "Byte range out of bounds"
+          },
+          "502": {
+            "description": "Payment gateway error"
+          },
+          "503": {
+            "description": "External service not configured"
+          }
+        }
+      }
+    },
+    "/api/v1/music/search": {
+      "get": {
+        "tags": [
+          "Music"
+        ],
+        "summary": "Search songs on YouTube",
+        "description": "Needs yt-dlp on the server. Returns the result list only; nothing is downloaded.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 100
+            },
+            "required": true,
+            "name": "q",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Songs, best match first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Song"
+                      }
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Missing or invalid token"
+          },
+          "429": {
+            "description": "Too many requests"
+          },
+          "502": {
+            "description": "YouTube did not answer"
+          },
+          "503": {
+            "description": "yt-dlp is not installed"
+          }
+        }
+      }
+    },
     "/api/v1/public/invitations/{slug}": {
       "get": {
         "tags": [
@@ -3014,6 +3377,68 @@
           },
           "400": {
             "description": "Invalid request"
+          },
+          "404": {
+            "description": "Not found or not published"
+          },
+          "410": {
+            "description": "Invitation has expired"
+          }
+        }
+      }
+    },
+    "/api/v1/public/invitations/{slug}/og": {
+      "get": {
+        "tags": [
+          "Public"
+        ],
+        "summary": "Link preview title and photo",
+        "description": "Read by the server that renders the Open Graph tags. Not counted as a visit.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60
+            },
+            "required": true,
+            "name": "slug",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Open Graph data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "title": {
+                          "type": "string"
+                        },
+                        "image": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "title",
+                        "image"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
           },
           "404": {
             "description": "Not found or not published"

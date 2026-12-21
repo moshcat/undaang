@@ -160,6 +160,7 @@ describe('PUT /invitations/:id', () => {
       { gallery: photos },
       { settings: { music_url: 'https://media.test/song.mp3' } },
       { gift_accounts: [{ bank: 'BCA', account_no: '1234567890', account_name: 'Raka' }] },
+      { gift_qris_url: 'https://media.test/qris.png' },
     ]
     for (const body of cases) {
       const res = await api.put(`${base}/${invitation.id}`, { token, body })
@@ -175,10 +176,12 @@ describe('PUT /invitations/:id', () => {
       body: {
         settings: { music_url: 'https://media.test/song.mp3' },
         gift_accounts: [{ bank: 'BCA', account_no: '1234 5678 90', account_name: 'Raka' }],
+        gift_qris_url: 'https://media.test/qris.png',
       },
     })
     expect(res.status).toBe(200)
     expect(res.json.data.gift_accounts).toHaveLength(1)
+    expect(res.json.data.gift_qris_url).toBe('https://media.test/qris.png')
   })
 })
 

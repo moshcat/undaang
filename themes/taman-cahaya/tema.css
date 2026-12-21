@@ -1,0 +1,524 @@
+/* Taman Cahaya: pesta kebun di bawah lampu gantung. Susunannya ada di tema.html. */
+@font-face {
+  font-family: 'Cormorant';
+  font-weight: 600;
+  src: url('cormorant-600.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cormorant';
+  font-weight: 600;
+  font-style: italic;
+  src: url('cormorant-600-italic.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Mulish';
+  font-weight: 400;
+  src: url('mulish-400.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Mulish';
+  font-weight: 700;
+  src: url('mulish-700.woff2') format('woff2');
+  font-display: swap;
+}
+
+@keyframes kedip {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+:scope {
+  --langit: #dceefa;
+  --krem: #fdf9ee;
+  --daun: #24534a;
+  --foreground: #234a42;
+  --background: var(--krem);
+  --card: #fffdf6;
+  --card-foreground: var(--foreground);
+  --muted: #eef3dc;
+  --muted-foreground: #50695f;
+  --secondary: #eef3dc;
+  --secondary-foreground: var(--foreground);
+  --border: #c6d5ae;
+  --input: #e6edd0;
+  background: #cfe3d0;
+  color: var(--foreground);
+  font-family: 'Mulish', sans-serif;
+  line-height: 1.6;
+}
+
+.inv-main {
+  background: var(--krem);
+  overflow: clip;
+}
+
+section {
+  position: relative;
+  padding: 2.5rem 1.5rem;
+}
+
+h1,
+h2,
+h3,
+.nama,
+.inisial,
+.dan {
+  font-family: 'Cormorant', serif;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+h2 {
+  font-size: 2.1rem;
+  font-style: italic;
+  text-align: center;
+  text-wrap: balance;
+}
+
+h3 {
+  font-size: 1.6rem;
+}
+
+/* Sampul: langit kosong di atas untuk nama, taman menempel di bawah */
+.depan {
+  position: relative;
+  display: flow-root;
+  min-height: var(--cover-min-height, max(100svh, 50rem));
+  background: var(--langit);
+  text-align: center;
+  overflow: clip;
+}
+
+.taman {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  mask-image: linear-gradient(transparent, #000 18%);
+}
+
+.lampu {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  width: 100%;
+  height: auto;
+}
+
+.kabel {
+  fill: none;
+  stroke: #33413c;
+  stroke-width: 1.4;
+}
+
+.bohlam {
+  fill: #ffc845;
+}
+
+.bohlam rect {
+  fill: #33413c;
+}
+
+.bohlam .sinar {
+  fill: #ffe9a3;
+  opacity: 0.75;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bohlam .sinar {
+    animation: kedip 3.2s ease-in-out infinite;
+  }
+
+  .b2 .sinar {
+    animation-delay: -1.1s;
+  }
+
+  .b3 .sinar {
+    animation-delay: -2.2s;
+  }
+}
+
+.sambutan {
+  position: relative;
+  z-index: 1;
+  padding: 8.5rem 1.5rem 0;
+}
+
+.kecil {
+  font-size: 0.85rem;
+}
+
+.depan h1 {
+  margin-block: 0.25rem 0.5rem;
+  color: var(--daun);
+  font-size: 3.4rem;
+  line-height: 0.92;
+  overflow-wrap: anywhere;
+}
+
+.depan h1 span {
+  display: block;
+}
+
+.depan h1 i {
+  font-size: 0.65em;
+  color: var(--primary);
+}
+
+.tanggal {
+  font-weight: 700;
+}
+
+.kepada {
+  width: fit-content;
+  max-width: 15rem;
+  margin: 0.9rem auto 0;
+  padding: 0.5rem 1.25rem;
+  border-radius: 1rem;
+  background: rgb(255 253 246 / 0.92);
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+
+.kepada strong {
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.depan [data-fitur='buka'] {
+  margin-top: 0.9rem;
+}
+
+/* Gambar kecil di katalog tema: hanya nama dan taman */
+.depan:not(:has(+ *)):has([data-fitur='buka']:empty) :is(.kecil, .tanggal, .kepada) {
+  display: none;
+}
+
+.depan:not(:has(+ *)):has([data-fitur='buka']:empty) .sambutan {
+  padding-top: 7.5rem;
+}
+
+.depan:not(:has(+ *)):has([data-fitur='buka']:empty) .taman {
+  bottom: -2rem;
+}
+
+.depan:not(:has(+ *)):has([data-fitur='buka']:empty) h1 {
+  font-size: 2.6rem;
+}
+
+/* Ranting di sudut */
+.ranting {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 11.5rem;
+  aspect-ratio: 1;
+  background: url('ranting.webp') top left / contain no-repeat;
+  pointer-events: none;
+}
+
+.ranting.kanan {
+  right: 0;
+  left: auto;
+  scale: -1 1;
+}
+
+.pembuka {
+  padding: 10.5rem 2.5rem 1.5rem;
+  text-align: center;
+}
+
+.inisial {
+  position: absolute;
+  top: 4rem;
+  right: 2.25rem;
+  color: var(--daun);
+  font-size: 4.2rem;
+}
+
+.inisial i,
+.dan {
+  color: var(--primary);
+  font-style: italic;
+}
+
+.inisial i {
+  margin-inline: 0.1em;
+  font-size: 0.7em;
+}
+
+/* Mempelai: foto dalam jendela lengkung, naik turun */
+.mempelai {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.mempelai article:last-child {
+  margin-top: 4rem;
+}
+
+.mempelai h2 {
+  margin-top: 0.9rem;
+  color: var(--daun);
+  font-size: 1.55rem;
+  font-style: normal;
+}
+
+.mempelai article > p {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+}
+
+.jendela {
+  padding: 0.35rem;
+  border: 2px solid var(--primary);
+  border-radius: 999px 999px 0.75rem 0.75rem;
+}
+
+.jendela img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 999px 999px 0.5rem 0.5rem;
+}
+
+.dan {
+  align-self: center;
+  font-size: 2.4rem;
+}
+
+/* Kebun: hitung mundur dan papan acara yang digantung */
+.kebun {
+  margin-top: 9rem;
+  padding-block: 2rem 3rem;
+  background: var(--daun);
+  color: #fdf9ee;
+}
+
+.kebun::before,
+.semak {
+  content: '';
+  display: block;
+  width: 100%;
+  aspect-ratio: 900 / 363;
+  background: url('semak.webp') bottom / 100% auto no-repeat;
+}
+
+.kebun::before {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% - 2px);
+  left: 0;
+}
+
+.kebun [data-fitur] {
+  margin-top: 1.25rem;
+}
+
+.kebun .inv-eyebrow {
+  display: none;
+}
+
+.kebun .inv-grid {
+  margin: 0;
+}
+
+.kebun .inv-card {
+  border: 0;
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.12);
+  box-shadow: none;
+}
+
+.kebun .inv-card p {
+  color: #fdf9ee;
+  opacity: 1;
+}
+
+.papan {
+  position: relative;
+  margin-top: 4rem;
+  padding: 1.75rem 1.25rem;
+  border-radius: 1.25rem;
+  background: var(--krem);
+  color: var(--foreground);
+  text-align: center;
+}
+
+.papan::before {
+  content: '';
+  position: absolute;
+  right: 22%;
+  bottom: 100%;
+  left: 22%;
+  height: 4rem;
+  border-inline: 2px solid #c9b48a;
+}
+
+.papan h3 {
+  color: var(--daun);
+  font-size: 2rem;
+  font-style: italic;
+}
+
+.papan .hari {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  margin-block: 0.75rem;
+}
+
+.papan .hari span {
+  padding-block: 0.35rem;
+  border-block: 1px solid var(--border);
+}
+
+.papan .hari strong {
+  font-family: 'Cormorant', serif;
+  font-size: 3.4rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--daun);
+}
+
+.papan a {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.65rem 1.5rem;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 700;
+}
+
+/* Cerita: daun di sepanjang tangkai */
+.cerita {
+  padding-top: 8rem;
+}
+
+.cerita h2 {
+  margin-bottom: 1.75rem;
+  text-align: left;
+}
+
+.cerita article {
+  position: relative;
+  padding: 0 0 1.75rem 2rem;
+  border-left: 2px solid #97c05a;
+}
+
+.cerita article::before {
+  content: '';
+  position: absolute;
+  top: 0.25rem;
+  left: -2px;
+  width: 1.4rem;
+  height: 0.9rem;
+  border-radius: 0 100% 0 100%;
+  background: #55924f;
+}
+
+.cerita article:last-child {
+  padding-bottom: 0;
+}
+
+.kapan {
+  font-size: 0.85rem;
+  color: var(--muted-foreground);
+}
+
+.cerita .isi {
+  margin-top: 0.3rem;
+  white-space: pre-line;
+}
+
+/* Fitur undaang: judulnya sudah ditulis di tema.html */
+[data-fitur] .inv-section {
+  padding: 0;
+}
+
+[data-fitur] .inv-head {
+  display: none;
+}
+
+:is(.galeri, .jamuan, .hadiah, .doa) [data-fitur] {
+  margin-top: 1.5rem;
+}
+
+[data-fitur] :is(.inv-card, .inv-grid) {
+  margin-top: 0;
+}
+
+.galeri .inv-grid > button:nth-child(3n + 1) {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 10;
+}
+
+/* Jamuan: formulir menjadi taplak meja */
+.jamuan {
+  padding-top: 1rem;
+  background: linear-gradient(var(--krem), var(--langit) 14rem calc(100% - 9rem), var(--krem));
+  text-align: center;
+}
+
+.meja {
+  width: 72%;
+  height: auto;
+  margin-inline: auto;
+}
+
+.jamuan [data-fitur] {
+  text-align: left;
+}
+
+.jamuan .inv-card {
+  border: 0;
+  border-radius: 1.25rem;
+}
+
+.doa {
+  padding: 2.5rem 0 0;
+}
+
+.tamu {
+  width: 82%;
+  height: auto;
+  margin-inline: auto;
+}
+
+.rumput {
+  position: relative;
+  margin-top: -1.5rem;
+  padding: 2rem 1.5rem 2.5rem;
+  background: #dcebb8;
+}
+
+/* Penutup */
+.akhir {
+  padding-top: 3rem;
+  background: linear-gradient(#dcebb8, var(--krem) 9rem);
+  text-align: center;
+}
+
+.akhir .nama {
+  margin-top: 0.25rem;
+  color: var(--daun);
+  font-size: 2.6rem;
+  font-style: italic;
+}
+
+.semak {
+  margin-top: 1.5rem;
+}
+
+.inv-watermark {
+  color: var(--muted-foreground);
+}

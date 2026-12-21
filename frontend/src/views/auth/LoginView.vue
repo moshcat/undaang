@@ -39,7 +39,9 @@ const onSubmit = handleSubmit(async (values) => {
     toast.success(`Selamat datang, ${auth.user?.name}`)
     const redirect = typeof route.query.redirect === 'string' ? route.query.redirect : undefined
     // Only follow in-app paths so ?redirect= cannot send the user to another site.
-    await router.push(redirect?.startsWith('/') ? redirect : { name: 'invitations' })
+    // The dashboard's front page is not a page someone asked for, so admins still land on theirs.
+    const follow = redirect?.startsWith('/') && redirect !== '/app/invitations'
+    await router.push(follow && redirect ? redirect : { name: auth.homeRoute })
   } catch (err) {
     setErrors(fieldErrors(err))
     if (err instanceof ApiError && err.code === 'UNAUTHORIZED') {

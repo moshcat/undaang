@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'bun:test'
 import { createApp } from '../src/app'
-import { GuestModel } from '../src/models'
+import { GuestModel, RsvpModel } from '../src/models'
 import { client, createInvitation, createUser, resetDb } from './helpers'
 
 const api = client(createApp())
@@ -100,6 +100,36 @@ describe('GET /invitations/:id/guests', () => {
     const page = await api.get(`${url}?limit=1&page=3&sort=name`, { token })
     expect(page.json.data[0].name).toBe('Citra')
     expect(page.json.meta).toEqual({ page: 3, limit: 1, total: 3, total_pages: 3 })
+  })
+
+  it('shows who has answered and filters by it', async () => {
+    const { user, token } = await createUser()
+    const invitation = await createInvitation(user.id)
+    const [budi] = await GuestModel.insertMany([
+      { invitation_id: invitation._id, name: 'Budi', code: 'AAAAAAA1' },
+      { invitation_id: invitation._id, name: 'Citra', code: 'AAAAAAA2' },
+    ])
+    await RsvpModel.create([
+      {
+        invitation_id: invitation._id,
+        guest_id: budi!._id,
+        name: 'Budi',
+        attendance: 'hadir',
+        pax: 2,
+      },
+      { invitation_id: invitation._id, name: 'Tanpa tautan', attendance: 'ragu', pax: 1 },
+    ])
+    const url = guestsUrl(invitation.id)
+
+    const all = await api.get(`${url}?sort=name`, { token })
+    expect(all.json.data.map((g: { rsvp: unknown }) => g.rsvp)).toEqual([
+      { attendance: 'hadir', pax: 2 },
+      null,
+    ])
+    const answered = await api.get(`${url}?responded=true`, { token })
+    expect(answered.json.data.map((g: { name: string }) => g.name)).toEqual(['Budi'])
+    const silent = await api.get(`${url}?responded=false`, { token })
+    expect(silent.json.data.map((g: { name: string }) => g.name)).toEqual(['Citra'])
   })
 
   it('treats regex characters in q as plain text', async () => {

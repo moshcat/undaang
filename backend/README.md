@@ -34,6 +34,10 @@ bun run dev            # http://localhost:3000, dokumentasi di /docs
 
 Variabel `baseUrl` default `http://localhost:3000`; ganti ke URL cloudflared atau server deploy bila perlu. Query opsional dan placeholder `<string>` pada body/path perlu diisi sendiri.
 
+## Pencarian lagu
+
+`GET /api/v1/music/search` memakai `yt-dlp`, jadi program itu harus ada di `PATH` server. Tanpa itu endpoint menjawab `503`, dan tautan YouTube tetap bisa ditempel. Kalau pencarian mendadak gagal, perbarui dulu: `yt-dlp -U`.
+
 ## Environment
 
 | Variabel                                                                                  | Wajib            | Keterangan                                                                               |

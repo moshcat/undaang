@@ -1,77 +1,110 @@
 <script setup lang="ts">
-import { onBeforeUnmount, shallowRef, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { PauseIcon, PlayIcon } from '@lucide/vue'
+import { mediaSrc } from '@/lib/media'
+import { createYouTubeMusic, youtubeId } from '@/lib/youtube'
 import { Button } from '@/components/ui/button'
 
-const { musicUrl, preview } = defineProps<{
+const { musicUrl, visible, preview } = defineProps<{
   musicUrl: string
+  /** The music loads while the cover is still showing; the button appears once it is open. */
+  visible: boolean
   preview?: boolean
 }>()
 
-const playing = shallowRef(false)
-let audio: HTMLAudioElement | null = null
+type Music = { play: () => void | Promise<void>; pause: () => void; stop: () => void }
 
-function ensureAudio(): HTMLAudioElement {
-  if (!audio) {
-    audio = new Audio(musicUrl)
-    audio.loop = true
-    audio.addEventListener('ended', () => {
-      playing.value = false
-    })
+const playing = shallowRef(false)
+const videoId = computed(() => youtubeId(musicUrl))
+const youtubeHost = useTemplateRef<HTMLElement>('youtubeHost')
+
+let music: Promise<Music> | null = null
+
+function createAudio(): Music {
+  const audio = new Audio(mediaSrc(musicUrl))
+  audio.loop = true
+  audio.preload = 'auto'
+  audio.addEventListener('play', () => (playing.value = true))
+  audio.addEventListener('pause', () => (playing.value = false))
+  return {
+    play: () => audio.play(),
+    pause: () => audio.pause(),
+    stop: () => {
+      audio.pause()
+      audio.src = ''
+    },
   }
-  return audio
 }
 
-watch(
-  () => musicUrl,
-  (nextUrl) => {
-    if (!audio) return
-    const wasPlaying = playing.value
-    audio.pause()
-    audio.src = nextUrl
-    if (wasPlaying) {
-      void audio.play().catch(() => {
-        playing.value = false
-      })
-    }
-  },
-)
+async function createYouTube(id: string): Promise<Music> {
+  if (!youtubeHost.value) throw new Error('The music player is not on the page')
+  const player = await createYouTubeMusic(youtubeHost.value, id, (value) => {
+    playing.value = value
+  })
+  return {
+    play: () => player.play(),
+    pause: () => player.pause(),
+    stop: () => player.destroy(),
+  }
+}
+
+function prepare(): Promise<Music> {
+  if (music) return music
+  const loading = videoId.value ? createYouTube(videoId.value) : Promise.resolve(createAudio())
+  music = loading
+  // A failed load must not stick: the next click tries again.
+  loading.catch(() => {
+    if (music === loading) music = null
+  })
+  return loading
+}
 
 async function start() {
   if (preview) return
   try {
-    await ensureAudio().play()
-    playing.value = true
+    await (await prepare()).play()
   } catch {
     playing.value = false
   }
 }
 
-function toggle() {
+async function toggle() {
   if (preview) return
-  const player = ensureAudio()
-  if (playing.value) {
-    player.pause()
+  if (!playing.value) return start()
+  try {
+    ;(await music)?.pause()
+  } catch {
     playing.value = false
-  } else {
-    void start()
   }
 }
 
-onBeforeUnmount(() => {
-  if (audio) {
-    audio.pause()
-    audio.src = ''
-    audio = null
-  }
+function stop() {
+  music?.then((current) => current.stop()).catch(() => {})
+  music = null
+  playing.value = false
+}
+
+watch(() => musicUrl, stop)
+onMounted(() => {
+  if (!preview) void prepare().catch(() => {})
 })
+onBeforeUnmount(stop)
 
 defineExpose({ start })
 </script>
 
 <template>
   <div class="fixed right-4 bottom-4 z-40">
+    <!-- Only the sound is wanted. Hidden with opacity: a player with display none does not play. -->
+    <div
+      v-if="videoId && !preview"
+      ref="youtubeHost"
+      class="pointer-events-none absolute right-0 bottom-0 size-px overflow-hidden opacity-0"
+      aria-hidden="true"
+      inert
+    />
     <Button
+      v-if="visible"
       type="button"
       size="icon"
       variant="secondary"

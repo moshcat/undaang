@@ -84,6 +84,10 @@ describe('POST /api/v1/uploads/presign', () => {
       token,
       body: { invitation_id: invitation.id, kind: 'music', content_type: 'audio/mpeg', size: 1000 },
     })
+    const qris = await api.post(url, {
+      token,
+      body: { invitation_id: invitation.id, kind: 'qris', content_type: 'image/png', size: 1000 },
+    })
     const couplePhoto = await api.post(url, {
       token,
       body: {
@@ -95,6 +99,7 @@ describe('POST /api/v1/uploads/presign', () => {
     })
     expect(photo.status).toBe(402)
     expect(song.status).toBe(402)
+    expect(qris.status).toBe(402)
     expect(couplePhoto.status).toBe(200)
   })
 

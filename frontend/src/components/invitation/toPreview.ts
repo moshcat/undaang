@@ -11,12 +11,21 @@ export function toPreview(invitation: Invitation, theme: Theme | undefined): Pub
 
   return {
     slug: invitation.slug,
-    theme: theme ? { code: theme.code, name: theme.name, defaults: theme.defaults } : null,
+    theme: theme
+      ? {
+          code: theme.code,
+          name: theme.name,
+          defaults: theme.defaults,
+          css_url: theme.css_url,
+          html_url: theme.html_url,
+        }
+      : null,
     couple: invitation.couple,
     events: invitation.events,
     gallery,
     stories: invitation.stories,
     gift_accounts: invitation.limits.gift_accounts ? invitation.gift_accounts : [],
+    gift_qris_url: invitation.limits.gift_accounts ? invitation.gift_qris_url : null,
     settings: invitation.settings,
     watermark: invitation.limits.watermark,
     guest: { name: 'Nama Tamu', group: null, pax_quota: 2 },

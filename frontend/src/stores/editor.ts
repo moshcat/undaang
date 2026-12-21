@@ -3,6 +3,9 @@ import { computed, shallowRef } from 'vue'
 import { defineStore } from 'pinia'
 import { api, unwrap } from '@/api/client'
 
+/** Theme choices shown in the preview before they are saved, including themes above the plan. */
+export type ThemePreview = { themeId: string; primaryColor: string }
+
 /**
  * The invitation being edited, shared by the header, every tab and the preview.
  * Tabs call `save` with only their own section; the server response replaces the local copy.
@@ -18,6 +21,7 @@ export const useEditorStore = defineStore('editor', () => {
    * successful save. The editor uses it to warn before leaving a tab or the page.
    */
   const dirty = shallowRef(false)
+  const themePreview = shallowRef<ThemePreview | null>(null)
 
   /** A suspended invitation can still be opened, but nothing may be changed. */
   const readOnly = computed(() => invitation.value?.status === 'suspended')
@@ -65,6 +69,10 @@ export const useEditorStore = defineStore('editor', () => {
     }
   }
 
+  function setThemePreview(value: ThemePreview | null) {
+    themePreview.value = value
+  }
+
   function setDirty(value: boolean) {
     dirty.value = value
   }
@@ -94,10 +102,12 @@ export const useEditorStore = defineStore('editor', () => {
     publishing,
     error,
     dirty,
+    themePreview,
     readOnly,
     load,
     save,
     publish,
     setDirty,
+    setThemePreview,
   }
 })

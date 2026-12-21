@@ -27,6 +27,8 @@ import { ApiError, toUserMessage } from '@/api/errors'
 import { api, unwrap } from '@/api/client'
 import { formatNumber, relativeTime } from '@/lib/format'
 import { invitationTitle } from '@/lib/invitation'
+import { ATTENDANCE_LABELS } from '@/lib/labels'
+import { toWhatsAppNumber } from '@/lib/phone'
 import PageHeader from '@/components/PageHeader.vue'
 import GuestFormSheet from '@/components/guests/GuestFormSheet.vue'
 import GuestQuotaCard from '@/components/guests/GuestQuotaCard.vue'
@@ -121,6 +123,10 @@ const opened = computed<OpenedFilter | undefined>(() => {
   if (route.query.opened === 'true' || route.query.opened === 'false') return route.query.opened
   return undefined
 })
+const responded = computed<OpenedFilter | undefined>(() => {
+  const value = route.query.responded
+  return value === 'true' || value === 'false' ? value : undefined
+})
 const sort = computed<GuestSort>(() =>
   isGuestSort(route.query.sort) ? route.query.sort : DEFAULT_SORT,
 )
@@ -184,6 +190,12 @@ function setOpened(value: AcceptableValue) {
   void setQuery({ opened: next === 'all' ? undefined : next }, true)
 }
 
+function setResponded(value: AcceptableValue) {
+  const next = String(value)
+  if (next !== 'all' && next !== 'true' && next !== 'false') return
+  void setQuery({ responded: next === 'all' ? undefined : next }, true)
+}
+
 function setSort(value: AcceptableValue) {
   const next = String(value)
   if (!isGuestSort(next)) return
@@ -200,12 +212,21 @@ function clearFilters() {
   search.value = ''
   groupFilter.value = ''
   void setQuery(
-    { q: undefined, group: undefined, opened: undefined, sort: undefined, page: undefined },
+    {
+      q: undefined,
+      group: undefined,
+      opened: undefined,
+      responded: undefined,
+      sort: undefined,
+      page: undefined,
+    },
     true,
   )
 }
 
-const hasFilters = computed(() => Boolean(q.value || group.value || opened.value))
+const hasFilters = computed(() =>
+  Boolean(q.value || group.value || opened.value || responded.value),
+)
 
 const invitation = shallowRef<Invitation | null>(null)
 const invitationLoading = shallowRef(false)
@@ -292,6 +313,7 @@ async function loadGuests() {
             q: q.value || undefined,
             group: group.value || undefined,
             opened: opened.value,
+            responded: responded.value,
             sort: sort.value,
           },
         },
@@ -336,7 +358,7 @@ watch(
   { immediate: true },
 )
 
-watch([id, page, limit, q, group, opened, sort], () => void loadGuests(), {
+watch([id, page, limit, q, group, opened, responded, sort], () => void loadGuests(), {
   immediate: true,
 })
 
@@ -434,7 +456,7 @@ function copyGuestText(guest: Guest) {
 }
 
 function whatsappUrl(guest: Guest) {
-  const digits = (guest.phone ?? '').replace(/\D/g, '')
+  const digits = toWhatsAppNumber(guest.phone)
   const text = encodeURIComponent(guest.share_text)
   return digits ? `https://wa.me/${digits}?text=${text}` : `https://wa.me/?text=${text}`
 }
@@ -545,6 +567,19 @@ function whatsappUrl(guest: Guest) {
             </SelectContent>
           </Select>
 
+          <Select :model-value="responded ?? 'all'" @update:model-value="setResponded">
+            <SelectTrigger class="w-40" aria-label="Filter status RSVP">
+              <SelectValue placeholder="Semua RSVP" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                <SelectItem value="all">Semua RSVP</SelectItem>
+                <SelectItem value="true">Sudah RSVP</SelectItem>
+                <SelectItem value="false">Belum RSVP</SelectItem>
+              </SelectGroup>
+            </SelectContent>
+          </Select>
+
           <Select :model-value="sort" @update:model-value="setSort">
             <SelectTrigger class="w-40" aria-label="Urutkan tamu">
               <SelectValue placeholder="Urutkan" />
@@ -621,6 +656,7 @@ function whatsappUrl(guest: Guest) {
                 <TableHead>Grup</TableHead>
                 <TableHead>Kuota orang</TableHead>
                 <TableHead>Dibuka</TableHead>
+                <TableHead>RSVP</TableHead>
                 <TableHead class="w-12">
                   <span class="sr-only">Aksi</span>
                 </TableHead>
@@ -640,6 +676,16 @@ function whatsappUrl(guest: Guest) {
                   <span v-if="guest.opened_at" class="text-sm text-muted-foreground">
                     {{ relativeTime(guest.opened_at) }}
                   </span>
+                  <Badge v-else variant="secondary">Belum</Badge>
+                </TableCell>
+                <TableCell>
+                  <Badge
+                    v-if="guest.rsvp"
+                    :variant="ATTENDANCE_LABELS[guest.rsvp.attendance].variant"
+                    :class="ATTENDANCE_LABELS[guest.rsvp.attendance].class"
+                  >
+                    {{ ATTENDANCE_LABELS[guest.rsvp.attendance].label }}
+                  </Badge>
                   <Badge v-else variant="secondary">Belum</Badge>
                 </TableCell>
                 <TableCell class="text-right">

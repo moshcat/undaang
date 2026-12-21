@@ -272,6 +272,100 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/themes/{id}/css": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Stylesheet of a theme */
+        get: {
+            parameters: {
+                query?: {
+                    v?: string;
+                };
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description CSS */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/css": string;
+                    };
+                };
+                /** @description Not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/themes/{id}/html": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Layout template of a theme */
+        get: {
+            parameters: {
+                query?: {
+                    v?: string;
+                };
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Template */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": string;
+                    };
+                };
+                /** @description Not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/invitations": {
         parameters: {
             query?: never;
@@ -660,6 +754,7 @@ export interface paths {
                     q?: string;
                     group?: string;
                     opened?: "true" | "false";
+                    responded?: "true" | "false";
                     sort?: "name" | "-name" | "createdAt" | "-createdAt" | "opened_at" | "-opened_at";
                 };
                 header?: never;
@@ -994,6 +1089,7 @@ export interface paths {
                     attendance?: "hadir" | "tidak_hadir" | "ragu";
                     q?: string;
                     hidden?: "true" | "false";
+                    sort?: "name" | "-name" | "createdAt" | "-createdAt";
                 };
                 header?: never;
                 path: {
@@ -1337,6 +1433,167 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/media/invitations/{id}/{kind}/{file}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Uploaded photo or song
+         * @description Streams the file from R2. Some Indonesian networks block the public r2.dev domain, so guests read media through the API instead.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                    kind: "gallery" | "couple" | "qris" | "music";
+                    file: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The file */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description The requested byte range */
+                206: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Not modified */
+                304: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Byte range out of bounds */
+                416: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Payment gateway error */
+                502: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description External service not configured */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/music/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Search songs on YouTube
+         * @description Needs yt-dlp on the server. Returns the result list only; nothing is downloaded.
+         */
+        get: {
+            parameters: {
+                query: {
+                    q: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Songs, best match first */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["Song"][];
+                        };
+                    };
+                };
+                /** @description Invalid request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Missing or invalid token */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description YouTube did not answer */
+                502: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description yt-dlp is not installed */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/public/invitations/{slug}": {
         parameters: {
             query?: never;
@@ -1380,6 +1637,66 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content?: never;
+                };
+                /** @description Not found or not published */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Invitation has expired */
+                410: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/invitations/{slug}/og": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Link preview title and photo
+         * @description Read by the server that renders the Open Graph tags. Not counted as a visit.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    slug: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Open Graph data */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                title: string;
+                                image: string | null;
+                            };
+                        };
+                    };
                 };
                 /** @description Not found or not published */
                 404: {
@@ -2197,6 +2514,10 @@ export interface components {
                 primary_color: string;
                 font: string | null;
             };
+            /** @description Path of the stylesheet, null for a built-in look */
+            css_url: string | null;
+            /** @description Path of the theme's own layout, null for the app's sections */
+            html_url: string | null;
             is_active: boolean;
             /** Format: date-time */
             createdAt: string;
@@ -2255,6 +2576,7 @@ export interface components {
                 account_no: string;
                 account_name: string;
             }[];
+            gift_qris_url: string | null;
             settings: {
                 primary_color: string | null;
                 music_url: string | null;
@@ -2385,6 +2707,8 @@ export interface components {
                 account_no: string;
                 account_name: string;
             }[];
+            /** Format: uri */
+            gift_qris_url?: string | null;
             settings?: {
                 /** @example #8a9a5b */
                 primary_color?: string | null;
@@ -2406,6 +2730,11 @@ export interface components {
             pax_quota: number;
             /** Format: date-time */
             opened_at: string | null;
+            rsvp: {
+                /** @enum {string} */
+                attendance: "hadir" | "tidak_hadir" | "ragu";
+                pax: number;
+            } | null;
             personal_url: string;
             share_text: string;
             /** Format: date-time */
@@ -2472,10 +2801,18 @@ export interface components {
             /** @example 6500a1b2c3d4e5f678905678 */
             invitation_id: string;
             /** @enum {string} */
-            kind: "gallery" | "couple" | "music";
+            kind: "gallery" | "couple" | "qris" | "music";
             content_type: string;
             /** @description File size in bytes */
             size: number;
+        };
+        Song: {
+            /** @description YouTube video id */
+            id: string;
+            title: string;
+            channel: string;
+            /** @description Seconds */
+            duration: number | null;
         };
         PublicRsvp: {
             id: string;
@@ -2534,6 +2871,10 @@ export interface components {
                 primary_color: string;
                 font?: string | null;
             };
+            /** @description Null removes the stylesheet */
+            css?: string | null;
+            /** @description Null removes the layout */
+            html?: string | null;
             is_active?: boolean;
         };
         ThemeUpdateBody: {
@@ -2548,6 +2889,10 @@ export interface components {
                 primary_color: string;
                 font?: string | null;
             };
+            /** @description Null removes the stylesheet */
+            css?: string | null;
+            /** @description Null removes the layout */
+            html?: string | null;
             is_active?: boolean;
         };
         SuspendBody: {

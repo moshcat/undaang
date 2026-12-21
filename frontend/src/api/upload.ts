@@ -1,6 +1,9 @@
 import { api, unwrap } from './client'
 import { ApiError } from './errors'
 import type { PresignBody } from './types'
+import { compressImage } from '@/lib/image'
+
+const COMPRESSED_KINDS = new Set<PresignBody['kind']>(['gallery', 'couple'])
 
 /**
  * Upload a photo or song straight to R2 and return its public URL.
@@ -9,8 +12,9 @@ import type { PresignBody } from './types'
 export async function uploadFile(
   invitationId: string,
   kind: PresignBody['kind'],
-  file: File,
+  original: File,
 ): Promise<string> {
+  const file = COMPRESSED_KINDS.has(kind) ? await compressImage(original) : original
   const { data } = await unwrap(
     api.POST('/api/v1/uploads/presign', {
       body: {

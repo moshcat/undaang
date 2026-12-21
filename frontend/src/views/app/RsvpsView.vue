@@ -71,10 +71,22 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 
 const ATTENDANCE_VALUES = ['hadir', 'tidak_hadir', 'ragu'] as const
 type AttendanceFilter = (typeof ATTENDANCE_VALUES)[number]
+const SORT_OPTIONS = [
+  { value: '-createdAt', label: 'Terbaru' },
+  { value: 'createdAt', label: 'Terlama' },
+  { value: 'name', label: 'Nama A–Z' },
+  { value: '-name', label: 'Nama Z–A' },
+] as const
+type RsvpSort = (typeof SORT_OPTIONS)[number]['value']
+const DEFAULT_SORT: RsvpSort = '-createdAt'
 const SUMMARY_KEYS: Attendance[] = ['hadir', 'tidak_hadir', 'ragu']
 
 function isAttendance(value: unknown): value is AttendanceFilter {
   return typeof value === 'string' && (ATTENDANCE_VALUES as readonly string[]).includes(value)
+}
+
+function isRsvpSort(value: unknown): value is RsvpSort {
+  return SORT_OPTIONS.some((option) => option.value === value)
 }
 
 const route = useRoute()
@@ -88,6 +100,9 @@ const hidden = computed<'true' | 'false' | undefined>(() => {
   if (route.query.hidden === 'true' || route.query.hidden === 'false') return route.query.hidden
   return undefined
 })
+const sort = computed<RsvpSort>(() =>
+  isRsvpSort(route.query.sort) ? route.query.sort : DEFAULT_SORT,
+)
 const q = computed(() => (typeof route.query.q === 'string' ? route.query.q.trim() : ''))
 
 const search = shallowRef(q.value)
@@ -128,6 +143,11 @@ function setHiddenFilter(value: AcceptableValue) {
   const next = String(value)
   if (next !== 'all' && next !== 'true' && next !== 'false') return
   void setQuery({ hidden: next === 'all' ? undefined : next }, true)
+}
+
+function setSort(value: AcceptableValue) {
+  if (!isRsvpSort(value)) return
+  void setQuery({ sort: value === DEFAULT_SORT ? undefined : value }, true)
 }
 
 const hasFilters = computed(() => Boolean(q.value || attendance.value || hidden.value))
@@ -209,7 +229,7 @@ watch(
 )
 
 const { page, data, meta, loading, error, reload, goToPage } = usePaginatedQuery<Rsvp>({
-  deps: () => [id.value, attendance.value, q.value, hidden.value],
+  deps: () => [id.value, attendance.value, q.value, hidden.value, sort.value],
   fetcher: async (page, limit) => {
     const result = await unwrap(
       api.GET('/api/v1/invitations/{id}/rsvps', {
@@ -221,6 +241,7 @@ const { page, data, meta, loading, error, reload, goToPage } = usePaginatedQuery
             attendance: attendance.value,
             q: q.value || undefined,
             hidden: hidden.value,
+            sort: sort.value,
           },
         },
       }),
@@ -392,6 +413,19 @@ function initials(name: string) {
               <SelectItem value="all">Semua ucapan</SelectItem>
               <SelectItem value="false">Ditampilkan</SelectItem>
               <SelectItem value="true">Disembunyikan</SelectItem>
+            </SelectGroup>
+          </SelectContent>
+        </Select>
+
+        <Select :model-value="sort" @update:model-value="setSort">
+          <SelectTrigger class="w-full sm:w-40" aria-label="Urutkan RSVP">
+            <SelectValue placeholder="Urutkan" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectGroup>
+              <SelectItem v-for="option in SORT_OPTIONS" :key="option.value" :value="option.value">
+                {{ option.label }}
+              </SelectItem>
             </SelectGroup>
           </SelectContent>
         </Select>

@@ -12,10 +12,10 @@ const { wishes, variant } = defineProps<{
 </script>
 
 <template>
-  <section class="px-5 py-10">
-    <div class="text-center">
-      <p class="text-xs font-medium tracking-[0.2em] uppercase opacity-70">Doa &amp; Ucapan</p>
-      <h2 class="mt-1 text-2xl font-semibold" :class="variant.heading">Buku Ucapan</h2>
+  <section class="inv-section inv-wishes px-5 py-10">
+    <div class="inv-head text-center">
+      <p class="inv-eyebrow text-xs font-medium tracking-[0.2em] uppercase opacity-70">Doa &amp; Ucapan</p>
+      <h2 class="inv-title mt-1 text-2xl font-semibold" :class="variant.heading">Buku Ucapan</h2>
     </div>
 
     <p v-if="wishes.length === 0" class="mt-6 text-center text-sm opacity-65">
@@ -26,7 +26,7 @@ const { wishes, variant } = defineProps<{
       <article
         v-for="wish in wishes"
         :key="wish.id"
-        class="rounded-2xl p-4"
+        class="inv-card rounded-2xl p-4"
         :class="variant.surface"
       >
         <div class="flex items-start justify-between gap-2">

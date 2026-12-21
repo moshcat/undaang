@@ -153,15 +153,15 @@ const onSubmit = handleSubmit(async (form) => {
 </script>
 
 <template>
-  <section class="px-5 py-10">
-    <div class="text-center">
-      <p class="text-xs font-medium tracking-[0.2em] uppercase opacity-70">
+  <section class="inv-section inv-rsvp px-5 py-10">
+    <div class="inv-head text-center">
+      <p class="inv-eyebrow text-xs font-medium tracking-[0.2em] uppercase opacity-70">
         Konfirmasi Kehadiran
       </p>
-      <h2 class="mt-1 text-2xl font-semibold" :class="variant.heading">RSVP &amp; Ucapan</h2>
+      <h2 class="inv-title mt-1 text-2xl font-semibold" :class="variant.heading">RSVP &amp; Ucapan</h2>
     </div>
 
-    <Card v-if="submitted" class="mt-6" :class="variant.surface">
+    <Card v-if="submitted" class="inv-card mt-6" :class="variant.surface">
       <CardHeader class="justify-items-center text-center">
         <span
           class="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary"
@@ -188,7 +188,7 @@ const onSubmit = handleSubmit(async (form) => {
       </CardContent>
     </Card>
 
-    <Card v-else class="mt-6" :class="variant.surface">
+    <Card v-else class="inv-card mt-6" :class="variant.surface">
       <CardContent>
         <form class="flex flex-col gap-6" novalidate @submit="onSubmit">
           <FieldGroup>
@@ -243,7 +243,8 @@ const onSubmit = handleSubmit(async (form) => {
               </FieldSet>
             </VeeField>
 
-            <VeeField v-if="showPax" v-slot="{ field, errors }" name="pax">
+            <!-- Without keep-value, hiding this field drops `pax` and validation then fails out of sight. -->
+            <VeeField v-if="showPax" v-slot="{ field, errors }" name="pax" keep-value>
               <Field :data-invalid="!!errors.length">
                 <FieldLabel for="rsvp-pax">Jumlah orang</FieldLabel>
                 <Select

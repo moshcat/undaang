@@ -10,6 +10,7 @@ import type { Invitation } from '@/api/types'
 import { uploadFile } from '@/api/upload'
 import { usePlanError } from '@/composables/usePlanError'
 import { useEditorStore } from '@/stores/editor'
+import { mediaSrc } from '@/lib/media'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import {
@@ -210,7 +211,7 @@ const onSubmit = handleSubmit(async (form) => {
                 <Avatar size="lg">
                   <AvatarImage
                     v-if="values[side.key]?.photo_url"
-                    :src="values[side.key]!.photo_url!"
+                    :src="mediaSrc(values[side.key]!.photo_url!)"
                     :alt="`Foto ${side.title}`"
                   />
                   <AvatarFallback>
