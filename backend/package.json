@@ -8,6 +8,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "seed": "bun scripts/seed.ts",
+    "seed:demo": "bun scripts/seed-demo.ts",
     "export:api": "bun scripts/export-api.ts"
   },
   "dependencies": {
