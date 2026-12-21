@@ -46,3 +46,39 @@ export const EVENT_TYPE_LABELS = {
 
 /** Prices shown on the landing page. The real amount is always computed by the backend. */
 export const PLAN_PRICES: Record<Plan, number> = { free: 0, basic: 49_000, premium: 99_000 }
+
+export type PlanFeature = { label: string; included: boolean }
+
+/**
+ * Display copy for the landing pricing table, taken from the plan table in `docs/API.md`.
+ * What a plan actually allows still comes from `invitation.limits`, enforced by the backend.
+ */
+export const PLAN_FEATURES: Record<Plan, readonly PlanFeature[]> = {
+  free: [
+    { label: 'Tema gratis', included: true },
+    { label: 'Kuota 50 tamu', included: true },
+    { label: '6 foto galeri', included: true },
+    { label: 'Tanpa watermark', included: false },
+    { label: 'Musik dan amplop digital', included: false },
+    { label: 'Impor CSV dan ekspor RSVP', included: false },
+    { label: 'Aktif 30 hari', included: true },
+  ],
+  basic: [
+    { label: 'Tema gratis dan basic', included: true },
+    { label: 'Kuota 300 tamu', included: true },
+    { label: '20 foto galeri', included: true },
+    { label: 'Tanpa watermark', included: true },
+    { label: 'Musik dan amplop digital', included: true },
+    { label: 'Impor CSV dan ekspor RSVP', included: false },
+    { label: 'Aktif 180 hari', included: true },
+  ],
+  premium: [
+    { label: 'Semua tema', included: true },
+    { label: 'Kuota 1.000 tamu', included: true },
+    { label: '50 foto galeri', included: true },
+    { label: 'Tanpa watermark', included: true },
+    { label: 'Musik dan amplop digital', included: true },
+    { label: 'Impor CSV dan ekspor RSVP', included: true },
+    { label: 'Aktif 365 hari', included: true },
+  ],
+}

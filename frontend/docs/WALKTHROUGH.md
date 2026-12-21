@@ -41,7 +41,6 @@ bun run dev       # biarkan terminal ini terbuka
 ```
 
 Buka `http://localhost:3000/health`. Kalau muncul `"status":"ok"`, backend sudah jalan. Buka juga `http://localhost:3000/docs` untuk melihat semua API dan mencobanya langsung lewat tombol "Try it out".
-
 **Frontend** (terminal 2):
 
 ```bash

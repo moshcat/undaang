@@ -38,9 +38,26 @@ type GetData<P extends keyof paths> = paths[P] extends {
   ? D
   : never
 
-export type PublicInvitation = GetData<'/api/v1/public/invitations/{slug}'>
+export type PublicInvitation = {
+  slug: Invitation['slug']
+  theme: Pick<Theme, 'code' | 'name' | 'defaults'> | null
+  couple: Invitation['couple']
+  events: Invitation['events']
+  gallery: Invitation['gallery']
+  stories: Invitation['stories']
+  gift_accounts: Invitation['gift_accounts']
+  settings: Invitation['settings']
+  watermark: boolean
+  guest: { name: string; group: string | null; pax_quota: number } | null
+  wishes: PublicRsvp[]
+  og: { title: string; image: string | null }
+}
 export type AdminStats = GetData<'/api/v1/admin/stats'>
-export type AdminOrder = GetData<'/api/v1/admin/orders'>[number]
+/** An order with its `user_id` and `invitation_id` populated by the admin list endpoint. */
+export type AdminOrder = Omit<Order, 'user_id' | 'invitation_id'> & {
+  user_id: Pick<User, 'id' | 'name' | 'email'>
+  invitation_id: Pick<Invitation, 'slug'>
+}
 export type Session = NonNullable<
   paths['/api/v1/auth/login']['post']['responses'][200]['content']['application/json']['data']
 >
