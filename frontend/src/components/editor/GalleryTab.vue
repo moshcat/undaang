@@ -18,6 +18,7 @@ import type { Invitation, UpdateInvitationBody } from '@/api/types'
 import { uploadFile } from '@/api/upload'
 import { usePlanError } from '@/composables/usePlanError'
 import { useEditorStore } from '@/stores/editor'
+import { mediaSrc } from '@/lib/media'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardFooter } from '@/components/ui/card'
@@ -303,7 +304,7 @@ const onSubmit = handleSubmit(async (form) => {
       <Card v-for="(field, index) in fields" :key="field.key" class="overflow-hidden py-0">
         <div class="relative aspect-[4/3] w-full overflow-hidden bg-muted">
           <img
-            :src="field.value.url"
+            :src="mediaSrc(field.value.url)"
             :alt="field.value.caption || `Foto galeri ${index + 1}`"
             loading="lazy"
             class="h-full w-full object-cover"

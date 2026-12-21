@@ -4,10 +4,12 @@ import { toast } from 'vue-sonner'
 import { CheckIcon, CopyIcon, GiftIcon } from '@lucide/vue'
 import type { PublicInvitation } from '@/api/types'
 import type { ThemeVariant } from '../themes'
+import { mediaSrc } from '@/lib/media'
 import { Button } from '@/components/ui/button'
 
-const { accounts, variant } = defineProps<{
+const { accounts, qrisUrl, variant } = defineProps<{
   accounts: PublicInvitation['gift_accounts']
+  qrisUrl: PublicInvitation['gift_qris_url']
   variant: ThemeVariant
 }>()
 
@@ -20,17 +22,33 @@ async function copyAccount(accountNo: string, bank: string) {
 </script>
 
 <template>
-  <section v-if="accounts.length > 0" class="px-5 py-10">
-    <div class="text-center">
-      <p class="text-xs font-medium tracking-[0.2em] uppercase opacity-70">Tanda Kasih</p>
-      <h2 class="mt-1 text-2xl font-semibold" :class="variant.heading">Amplop Digital</h2>
+  <section v-if="accounts.length > 0 || qrisUrl" class="inv-section inv-gifts px-5 py-10">
+    <div class="inv-head text-center">
+      <p class="inv-eyebrow text-xs font-medium tracking-[0.2em] uppercase opacity-70">Tanda Kasih</p>
+      <h2 class="inv-title mt-1 text-2xl font-semibold" :class="variant.heading">Amplop Digital</h2>
     </div>
 
-    <div class="mt-6 flex flex-col gap-3">
+    <figure
+      v-if="qrisUrl"
+      class="inv-card mt-6 flex flex-col items-center gap-3 rounded-2xl p-4"
+      :class="variant.surface"
+    >
+      <img
+        :src="mediaSrc(qrisUrl)"
+        alt="Kode QRIS untuk tanda kasih"
+        loading="lazy"
+        class="w-full max-w-64 rounded-xl object-contain"
+      />
+      <figcaption class="text-center text-xs opacity-75">
+        Pindai kode QRIS dengan aplikasi bank atau e-wallet.
+      </figcaption>
+    </figure>
+
+    <div v-if="accounts.length > 0" class="mt-6 flex flex-col gap-3">
       <div
         v-for="(account, index) in accounts"
         :key="`${account.bank}-${account.account_no}-${index}`"
-        class="flex items-center justify-between gap-3 rounded-2xl p-4"
+        class="inv-card flex items-center justify-between gap-3 rounded-2xl p-4"
         :class="variant.surface"
       >
         <div class="min-w-0">

@@ -26,15 +26,18 @@ onMounted(() => {
   void loadThemes()
 })
 
-const theme = computed(() =>
-  editor.invitation
-    ? themes.value.find((item) => item.id === editor.invitation?.theme_id)
-    : undefined,
-)
+const themeId = computed(() => editor.themePreview?.themeId ?? editor.invitation?.theme_id)
+const theme = computed(() => themes.value.find((item) => item.id === themeId.value))
 
-const preview = computed(() =>
-  editor.invitation ? toPreview(editor.invitation, theme.value) : null,
-)
+const preview = computed(() => {
+  if (!editor.invitation) return null
+  const saved = toPreview(editor.invitation, theme.value)
+  if (!editor.themePreview) return saved
+  return {
+    ...saved,
+    settings: { ...saved.settings, primary_color: editor.themePreview.primaryColor },
+  }
+})
 </script>
 
 <template>
@@ -44,7 +47,7 @@ const preview = computed(() =>
         <SmartphoneIcon class="size-3.5" aria-hidden="true" />
         Pratinjau
       </span>
-      <span>Data tersimpan</span>
+      <span>{{ editor.themePreview ? 'Belum disimpan' : 'Data tersimpan' }}</span>
     </div>
 
     <div

@@ -39,6 +39,7 @@ export const listGuestsQuery = paginationQuery.extend({
   q: z.string().trim().max(100).optional(),
   group: z.string().trim().max(50).optional(),
   opened: z.enum(['true', 'false']).optional(),
+  responded: z.enum(['true', 'false']).optional(),
   sort: z
     .enum(['name', '-name', 'createdAt', '-createdAt', 'opened_at', '-opened_at'])
     .default('-createdAt'),
@@ -56,6 +57,9 @@ export const guestSchema = z
     group: z.string().nullable(),
     pax_quota: z.number(),
     opened_at: z.iso.datetime().nullable(),
+    rsvp: z
+      .object({ attendance: z.enum(['hadir', 'tidak_hadir', 'ragu']), pax: z.number() })
+      .nullable(),
     personal_url: z.string(),
     share_text: z.string(),
     createdAt: z.iso.datetime(),

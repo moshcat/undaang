@@ -2,7 +2,7 @@ import { createRoute, z } from '@hono/zod-openapi'
 import { createRouter } from '../lib/router'
 import { limitByIp } from '../middlewares/rateLimit'
 import { dataOf, errors, json, plainText } from '../schemas/common'
-import { openInvitation, submitRsvp } from '../services/public'
+import { invitationOpenGraph, openInvitation, submitRsvp } from '../services/public'
 
 const slugParam = z.object({ slug: z.string().min(1).max(60) })
 const guestCodeQuery = z
@@ -47,6 +47,23 @@ const show = createRoute({
   },
 })
 
+const og = createRoute({
+  method: 'get',
+  path: '/invitations/{slug}/og',
+  tags: ['Public'],
+  summary: 'Link preview title and photo',
+  description: 'Read by the server that renders the Open Graph tags. Not counted as a visit.',
+  request: { params: slugParam },
+  responses: {
+    200: json(
+      dataOf(z.object({ title: z.string(), image: z.string().nullable() })),
+      'Open Graph data',
+    ),
+    404: { description: 'Not found or not published' },
+    410: errors[410],
+  },
+})
+
 const rsvp = createRoute({
   method: 'post',
   path: '/invitations/{slug}/rsvps',
@@ -72,6 +89,10 @@ export function publicRoutes() {
       const { slug } = c.req.valid('param')
       const { to } = c.req.valid('query')
       return c.json({ data: await openInvitation(slug, to) }, 200)
+    })
+    .openapi(og, async (c) => {
+      const { slug } = c.req.valid('param')
+      return c.json({ data: await invitationOpenGraph(slug) }, 200)
     })
     .openapi(rsvp, async (c) => {
       const { slug } = c.req.valid('param')

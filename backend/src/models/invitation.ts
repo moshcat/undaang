@@ -75,6 +75,7 @@ const invitationSchema = new Schema(
       ],
       default: [],
     },
+    gift_qris_url: { type: String, default: null },
     settings: {
       primary_color: { type: String, default: null },
       music_url: { type: String, default: null },

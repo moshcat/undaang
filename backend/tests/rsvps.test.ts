@@ -63,6 +63,19 @@ describe('GET /invitations/:id/rsvps', () => {
     expect(hidden.json.data.map((r: { name: string }) => r.name)).toEqual(['Dewi'])
   })
 
+  it('sorts by name or date and rejects an unknown sort', async () => {
+    const { invitation, token } = await invitationWithRsvps()
+    const names = async (sort: string) => {
+      const res = await api.get(`${rsvpsUrl(invitation.id)}?sort=${sort}`, { token })
+      return res.json.data.map((r: { name: string }) => r.name)
+    }
+    expect(await names('name')).toEqual(['Budi', 'Citra', 'Dewi'])
+    expect(await names('-name')).toEqual(['Dewi', 'Citra', 'Budi'])
+    expect(await names('createdAt')).toEqual(['Budi', 'Citra', 'Dewi'])
+    const bad = await api.get(`${rsvpsUrl(invitation.id)}?sort=password`, { token })
+    expect(bad.status).toBe(400)
+  })
+
   it("answers 403 for someone else's invitation", async () => {
     const { invitation } = await invitationWithRsvps()
     const stranger = await createUser()

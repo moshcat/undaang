@@ -1,11 +1,11 @@
-import { PutObjectCommand, S3Client } from '@aws-sdk/client-s3'
+import { GetObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3'
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner'
 import { env, isR2Ready } from '../config/env'
 import { serviceUnavailable } from '../lib/errors'
 
 export const UPLOAD_URL_TTL_SECONDS = 10 * 60
 
-export async function presignPut(key: string, contentType: string, size: number) {
+function r2() {
   const config = env()
   if (!isR2Ready(config)) throw serviceUnavailable('Media storage is not configured yet')
   const client = new S3Client({
@@ -16,6 +16,17 @@ export async function presignPut(key: string, contentType: string, size: number)
       secretAccessKey: config.R2_SECRET_ACCESS_KEY as string,
     },
   })
+  return { client, config }
+}
+
+export async function presignGet(key: string) {
+  const { client, config } = r2()
+  const command = new GetObjectCommand({ Bucket: config.R2_BUCKET, Key: key })
+  return getSignedUrl(client, command, { expiresIn: 60 })
+}
+
+export async function presignPut(key: string, contentType: string, size: number) {
+  const { client, config } = r2()
   const command = new PutObjectCommand({
     Bucket: config.R2_BUCKET,
     Key: key,

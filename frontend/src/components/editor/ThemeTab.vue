@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 import { toast } from 'vue-sonner'
 import {
@@ -14,9 +14,12 @@ import { toUserMessage } from '@/api/errors'
 import type { Theme } from '@/api/types'
 import { uploadFile } from '@/api/upload'
 import { usePlanError } from '@/composables/usePlanError'
+import { mediaSrc } from '@/lib/media'
 import { PLAN_LABELS } from '@/lib/labels'
+import { youtubeId } from '@/lib/youtube'
+import ThemePicker from '@/components/themes/ThemePicker.vue'
+import YouTubeMusicPicker from '@/components/editor/YouTubeMusicPicker.vue'
 import { useEditorStore } from '@/stores/editor'
-import { cn } from 'cn'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -37,8 +40,6 @@ import {
   FieldLabel,
 } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Separator } from '@/components/ui/separator'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Spinner } from '@/components/ui/spinner'
@@ -70,6 +71,7 @@ const showWishes = shallowRef(true)
 
 const uploadingMusic = shallowRef(false)
 const musicError = shallowRef<string | null>(null)
+const musicVideoId = computed(() => (musicUrl.value ? youtubeId(musicUrl.value) : null))
 const musicInputRef = useTemplateRef<HTMLInputElement>('musicInput')
 
 function themeDefaultColor(id: string): string | null {
@@ -116,6 +118,22 @@ const selectedTheme = computed(
 function isThemeLocked(theme: Theme): boolean {
   const tiers = editor.invitation?.limits.theme_tiers
   return tiers ? !tiers.includes(theme.tier) : false
+}
+
+const lockedSelection = computed(() => {
+  const theme = selectedTheme.value
+  if (!theme || theme.id === editor.invitation?.theme_id) return null
+  return isThemeLocked(theme) ? theme : null
+})
+
+function selectTheme(value: string) {
+  const previousDefault = themeDefaultColor(themeId.value)
+  const nextDefault = themeDefaultColor(value)
+  // A colour the user picked stays; a theme default follows the theme.
+  if (nextDefault && primaryColor.value.toLowerCase() === previousDefault?.toLowerCase()) {
+    primaryColor.value = nextDefault.toLowerCase()
+  }
+  themeId.value = value
 }
 
 const primaryColorError = computed(() => {
@@ -174,6 +192,16 @@ watch(
   { immediate: true },
 )
 
+watch(
+  [themeId, validPickerColor, isDirty],
+  ([id, color, dirty]) => {
+    editor.setThemePreview(dirty ? { themeId: id, primaryColor: color } : null)
+  },
+  { immediate: true },
+)
+
+onBeforeUnmount(() => editor.setThemePreview(null))
+
 function triggerMusicPicker() {
   if (props.disabled || musicLocked.value || uploadingMusic.value) return
   musicInputRef.value?.click()
@@ -222,6 +250,11 @@ async function onMusicSelected(event: Event) {
   }
 }
 
+function pickYouTube(url: string) {
+  musicUrl.value = url
+  musicError.value = null
+}
+
 function removeMusic() {
   musicUrl.value = null
   musicError.value = null
@@ -229,6 +262,7 @@ function removeMusic() {
 
 async function onSave() {
   if (props.disabled || !editor.invitation || primaryColorError.value || !themeId.value) return
+  if (lockedSelection.value) return
   try {
     await editor.save({
       theme_id: themeId.value,
@@ -251,16 +285,16 @@ async function onSave() {
   <form class="flex flex-col gap-6" novalidate @submit.prevent="onSave">
     <Card>
       <CardHeader>
-        <CardTitle>Tema Undangan</CardTitle>
+        <CardTitle id="editor-theme-title">Tema Undangan</CardTitle>
         <CardDescription>
           Pilih tampilan undangan. Tema di luar paket aktif tetap bisa dipilih untuk pratinjau.
         </CardDescription>
       </CardHeader>
 
       <CardContent class="flex flex-col gap-4">
-        <div v-if="themesLoading" class="grid gap-3 sm:grid-cols-2" aria-busy="true">
+        <div v-if="themesLoading" aria-busy="true">
           <p class="sr-only" role="status">Memuat daftar tema</p>
-          <Skeleton v-for="n in 4" :key="n" class="h-28 rounded-xl" />
+          <Skeleton class="h-38 rounded-2xl" />
         </div>
 
         <Alert v-else-if="themesError" variant="destructive">
@@ -277,73 +311,34 @@ async function onSave() {
           Belum ada tema aktif tersedia.
         </p>
 
-        <RadioGroup
+        <ThemePicker
           v-else
-          v-model="themeId"
+          labelledby="editor-theme-title"
+          :themes="themes"
+          :selected-id="themeId"
+          :allowed-tiers="editor.invitation?.limits.theme_tiers ?? []"
+          preview-locked
           :disabled="disabled"
-          aria-label="Pilih tema undangan"
-          class="grid gap-3 sm:grid-cols-2"
-        >
-          <Label
-            v-for="theme in themes"
-            :key="theme.id"
-            :for="`editor-theme-${theme.id}`"
-            :class="
-              cn(
-                'flex cursor-pointer flex-col gap-3 rounded-xl border p-3.5 text-sm font-normal transition-colors select-none',
-                themeId === theme.id ? 'border-primary bg-primary/5' : 'border-border hover:bg-muted/40',
-                disabled && 'cursor-not-allowed opacity-60',
-              )
-            "
-          >
-            <div class="flex items-start justify-between gap-2">
-              <div class="flex min-w-0 items-center gap-2.5">
-                <RadioGroupItem :id="`editor-theme-${theme.id}`" :value="theme.id" />
-                <div class="min-w-0">
-                  <p class="truncate font-medium">{{ theme.name }}</p>
-                  <p class="text-xs text-muted-foreground">
-                    Paket {{ PLAN_LABELS[theme.tier].label }}
-                  </p>
-                </div>
-              </div>
-              <Badge v-if="isThemeLocked(theme)" variant="secondary" class="shrink-0">
-                Butuh paket {{ PLAN_LABELS[theme.tier].label }}
-              </Badge>
-            </div>
+          @pick="selectTheme"
+        />
 
-            <div class="flex items-center gap-2.5">
-              <img
-                v-if="theme.preview_url"
-                :src="theme.preview_url"
-                :alt="`Pratinjau ${theme.name}`"
-                class="h-12 w-20 rounded-md border object-cover"
-                loading="lazy"
-              />
-              <div
-                v-else
-                class="flex h-12 w-20 items-center justify-center rounded-md border"
-                :style="{ backgroundColor: theme.defaults.primary_color }"
+        <Alert v-if="lockedSelection && editor.invitation">
+          <LockIcon aria-hidden="true" />
+          <AlertTitle>Hanya pratinjau</AlertTitle>
+          <AlertDescription class="flex flex-col items-start gap-3">
+            <p>
+              Tema {{ lockedSelection.name }} butuh paket
+              {{ PLAN_LABELS[lockedSelection.tier].label }} untuk disimpan dan diterbitkan.
+            </p>
+            <Button size="sm" variant="outline" as-child>
+              <RouterLink
+                :to="{ name: 'invitation-upgrade', params: { id: editor.invitation.id } }"
               >
-                <span class="rounded bg-background/85 px-1.5 py-0.5 font-mono text-[10px] text-foreground">
-                  {{ theme.defaults.primary_color }}
-                </span>
-              </div>
-              <div class="flex min-w-0 flex-col gap-0.5 text-xs text-muted-foreground">
-                <span class="flex items-center gap-1.5">
-                  <span
-                    class="inline-block size-3 rounded-full border"
-                    :style="{ backgroundColor: theme.defaults.primary_color }"
-                    aria-hidden="true"
-                  />
-                  <span class="font-mono">{{ theme.defaults.primary_color }}</span>
-                </span>
-                <span v-if="theme.defaults.font" class="truncate">
-                  Font: {{ theme.defaults.font }}
-                </span>
-              </div>
-            </div>
-          </Label>
-        </RadioGroup>
+                Upgrade paket
+              </RouterLink>
+            </Button>
+          </AlertDescription>
+        </Alert>
       </CardContent>
     </Card>
 
@@ -451,6 +446,8 @@ async function onSave() {
             </div>
 
             <div v-else class="flex flex-col gap-3">
+              <YouTubeMusicPicker :disabled="disabled" @pick="pickYouTube" />
+
               <div class="flex flex-wrap items-center gap-2">
                 <Button
                   type="button"
@@ -477,11 +474,20 @@ async function onSave() {
                 </Button>
               </div>
 
-              <audio v-if="musicUrl" controls :src="musicUrl" class="h-10 w-full max-w-md" />
+              <iframe
+                v-if="musicVideoId"
+                :src="`https://www.youtube-nocookie.com/embed/${musicVideoId}`"
+                title="Pratinjau lagu"
+                class="aspect-video w-full max-w-md rounded-xl"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="encrypted-media"
+              />
+              <audio v-else-if="musicUrl" controls :src="mediaSrc(musicUrl)" class="h-10 w-full max-w-md" />
             </div>
 
             <FieldDescription>
-              Format MP3, M4A, atau OGG, maksimal 10 MB.
+              Cari lagu di YouTube, atau unggah MP3, M4A, atau OGG maksimal 10 MB.
             </FieldDescription>
             <FieldError v-if="musicError" :errors="[musicError]" />
           </Field>
@@ -503,7 +509,14 @@ async function onSave() {
       <CardFooter class="justify-end border-t pt-4">
         <Button
           type="submit"
-          :disabled="disabled || editor.saving || uploadingMusic || !!primaryColorError || !themeId"
+          :disabled="
+            disabled ||
+            editor.saving ||
+            uploadingMusic ||
+            !!primaryColorError ||
+            !themeId ||
+            !!lockedSelection
+          "
         >
           <Spinner v-if="editor.saving" />
           Simpan Pengaturan

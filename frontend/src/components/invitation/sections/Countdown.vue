@@ -48,18 +48,18 @@ const boxes = computed(() => [
 </script>
 
 <template>
-  <section class="px-5 py-8 text-center">
-    <p class="text-xs font-medium tracking-[0.2em] uppercase opacity-70">Menuju Hari Bahagia</p>
+  <section class="inv-section inv-countdown px-5 py-8 text-center">
+    <p class="inv-eyebrow text-xs font-medium tracking-[0.2em] uppercase opacity-70">Menuju Hari Bahagia</p>
 
     <p v-if="remaining.passed" class="mt-4 text-sm font-medium" :class="variant.accentText">
       Acara telah berlangsung
     </p>
 
-    <div v-else class="mt-4 grid grid-cols-4 gap-2.5">
+    <div v-else class="mt-4 inv-grid grid grid-cols-4 gap-2.5">
       <div
         v-for="box in boxes"
         :key="box.label"
-        class="rounded-xl px-2 py-3"
+        class="inv-card rounded-xl px-2 py-3"
         :class="variant.surface"
       >
         <p class="text-2xl font-semibold tabular-nums" :class="variant.accentText">

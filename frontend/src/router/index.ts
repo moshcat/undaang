@@ -172,7 +172,7 @@ router.beforeEach(async (to) => {
     return { name: 'login', query: { redirect: to.fullPath } }
   }
   if (to.meta.role === 'admin' && !auth.isAdmin) return { name: 'invitations' }
-  if (to.meta.guestOnly && auth.isLoggedIn) return { name: 'invitations' }
+  if (to.meta.guestOnly && auth.isLoggedIn) return { name: auth.homeRoute }
 })
 
 router.afterEach((to) => {

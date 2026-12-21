@@ -4,12 +4,10 @@ import { Field as VeeField, useForm } from 'vee-validate'
 import { toTypedSchema } from '@vee-validate/zod'
 import { toast } from 'vue-sonner'
 import { z } from 'zod'
-import { LockIcon } from '@lucide/vue'
 import { api, unwrap } from '@/api/client'
 import { ApiError, fieldErrors, toUserMessage } from '@/api/errors'
 import type { Theme } from '@/api/types'
-import { PLAN_LABELS } from '@/lib/labels'
-import { Badge } from '@/components/ui/badge'
+import ThemePicker from '@/components/themes/ThemePicker.vue'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -27,8 +25,6 @@ import {
   InputGroupInput,
   InputGroupText,
 } from '@/components/ui/input-group'
-import { Label } from '@/components/ui/label'
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Spinner } from '@/components/ui/spinner'
 
@@ -59,7 +55,10 @@ const { handleSubmit, isSubmitting, setErrors, resetForm, values, setFieldValue 
     initialValues: { slug: '', theme_id: '', groom: '', bride: '' },
   })
 
-/** Lowercase, spaces to dashes, drop anything that is not a letter, digit or dash. */
+/**
+ * Lowercase, spaces to dashes, drop anything that is not a letter, digit or dash.
+ * Runs on every keystroke, so a trailing dash stays: the next letter is still to come.
+ */
 function normalizeSlug(value: string) {
   return value
     .toLowerCase()
@@ -67,12 +66,13 @@ function normalizeSlug(value: string) {
     .replace(/[^a-z0-9-]/g, '')
     .replace(/-{2,}/g, '-')
     .replace(/^-+/, '')
-    .replace(/-+$/, '')
 }
 
 watch(
   () => values.slug,
   (value) => {
+    // Closing the dialog unmounts its fields, which clears their values.
+    if (!value) return
     const normalized = normalizeSlug(value)
     if (normalized !== value) setFieldValue('slug', normalized)
   },
@@ -174,7 +174,7 @@ const onSubmit = handleSubmit(async (form) => {
             </Field>
           </VeeField>
 
-          <VeeField v-slot="{ field, errors }" name="theme_id">
+          <VeeField v-slot="{ errors }" name="theme_id">
             <Field :data-invalid="!!errors.length">
               <FieldLabel id="theme-label">Tema</FieldLabel>
 
@@ -200,51 +200,14 @@ const onSubmit = handleSubmit(async (form) => {
                 Belum ada tema aktif. Coba lagi nanti.
               </p>
 
-              <RadioGroup
+              <ThemePicker
                 v-else
-                :model-value="field.value"
-                aria-labelledby="theme-label"
-                class="grid gap-2"
-                @update:model-value="field.onChange"
-              >
-                <Label
-                  v-for="theme in themes"
-                  :key="theme.id"
-                  :for="`theme-${theme.id}`"
-                  class="flex items-center gap-3 rounded-2xl border p-3 text-sm font-normal select-none"
-                  :class="[
-                    field.value === theme.id ? 'border-primary bg-primary/5' : 'border-border',
-                    theme.tier === 'free' ? 'cursor-pointer' : 'cursor-not-allowed opacity-60',
-                  ]"
-                >
-                  <RadioGroupItem
-                    :id="`theme-${theme.id}`"
-                    :value="theme.id"
-                    :disabled="theme.tier !== 'free'"
-                  />
-                  <span class="flex min-w-0 flex-1 items-center justify-between gap-2">
-                    <span class="truncate">{{ theme.name }}</span>
-                    <Badge
-                      :variant="PLAN_LABELS[theme.tier].variant"
-                      :class="PLAN_LABELS[theme.tier].class"
-                    >
-                      {{ PLAN_LABELS[theme.tier].label }}
-                    </Badge>
-                  </span>
-                  <LockIcon
-                    v-if="theme.tier !== 'free'"
-                    class="size-4 shrink-0 text-muted-foreground"
-                    aria-hidden="true"
-                  />
-                  <span v-if="theme.tier !== 'free'" class="sr-only">
-                    Terkunci, butuh paket berbayar
-                  </span>
-                </Label>
-              </RadioGroup>
-
-              <FieldDescription>
-                Tema Basic dan Premium terkunci sampai undangan di-upgrade.
-              </FieldDescription>
+                labelledby="theme-label"
+                :themes="themes"
+                :selected-id="values.theme_id ?? ''"
+                :allowed-tiers="['free']"
+                @pick="setFieldValue('theme_id', $event)"
+              />
               <FieldError :errors="errors" />
             </Field>
           </VeeField>

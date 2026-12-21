@@ -49,6 +49,7 @@ const list = createRoute({
       attendance: attendance.optional(),
       q: z.string().trim().max(100).optional(),
       hidden: z.enum(['true', 'false']).optional(),
+      sort: z.enum(['name', '-name', 'createdAt', '-createdAt']).default('-createdAt'),
     }),
   },
   responses: {
@@ -107,14 +108,14 @@ export function rsvpRoutes() {
   return createRouter()
     .openapi(list, async (c) => {
       const invitation = c.get('invitation')
-      const { page, limit, attendance, q, hidden } = c.req.valid('query')
+      const { page, limit, attendance, q, hidden, sort } = c.req.valid('query')
       const filter: QueryFilter<Rsvp> = { invitation_id: invitation._id }
       if (attendance) filter.attendance = attendance
       if (q) filter.name = { $regex: escapeRegex(q), $options: 'i' }
       if (hidden) filter.is_hidden = hidden === 'true'
       const [items, total] = await Promise.all([
         RsvpModel.find(filter)
-          .sort({ createdAt: -1 })
+          .sort(`${sort} _id`)
           .skip((page - 1) * limit)
           .limit(limit),
         RsvpModel.countDocuments(filter),

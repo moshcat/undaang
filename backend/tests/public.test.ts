@@ -65,11 +65,30 @@ describe('GET /public/invitations/:slug', () => {
   it('hides gift accounts and music the plan does not include', async () => {
     const invitation = await published()
     invitation.set('gift_accounts', [{ bank: 'BCA', account_no: '123456', account_name: 'Raka' }])
+    invitation.set('gift_qris_url', 'https://media.test.local/qris.png')
     invitation.set('settings.music_url', 'https://media.test.local/song.mp3')
     await invitation.save()
     const res = await api.get(pageUrl(invitation.slug))
     expect(res.json.data.gift_accounts).toEqual([])
+    expect(res.json.data.gift_qris_url).toBeNull()
     expect(res.json.data.settings.music_url).toBeNull()
+  })
+
+  it('serves link preview data without counting a visit', async () => {
+    const invitation = await published()
+    invitation.set('gallery', [
+      { url: 'https://media.test.local/second.jpg', order: 1 },
+      { url: 'https://media.test.local/cover.jpg', order: 0 },
+    ])
+    await invitation.save()
+    const res = await api.get(`${pageUrl(invitation.slug)}/og`)
+    expect(res.status).toBe(200)
+    expect(res.json.data).toEqual({
+      title: 'The Wedding of Raka & Sinta',
+      image: 'https://media.test.local/cover.jpg',
+    })
+    expect((await InvitationModel.findById(invitation._id))?.view_count).toBe(0)
+    expect((await api.get(`${pageUrl('tidak-ada')}/og`)).status).toBe(404)
   })
 
   it('shows visible wishes only', async () => {

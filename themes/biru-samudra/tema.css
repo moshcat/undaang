@@ -1,0 +1,360 @@
+/*
+ * Biru Samudra: kertas krem, foto bertepi sobek, judul tulisan tangan, dan bunga garis.
+ * Semua warna mengikuti --primary, yaitu warna utama yang dipilih pasangan.
+ */
+@font-face {
+  font-family: 'Great Vibes';
+  src: url('great-vibes.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Italiana';
+  src: url('italiana.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Quicksand';
+  font-weight: 400;
+  src: url('quicksand-400.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Quicksand';
+  font-weight: 600;
+  src: url('quicksand-600.woff2') format('woff2');
+  font-display: swap;
+}
+
+:scope {
+  --paper: #f7f4ee;
+  --ink: color-mix(in oklab, var(--primary) 72%, black);
+  --deep: color-mix(in oklab, var(--primary) 85%, black);
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: #fffdf9;
+  --card-foreground: var(--ink);
+  --muted: color-mix(in oklab, var(--primary) 7%, white);
+  --muted-foreground: color-mix(in oklab, var(--ink) 85%, white);
+  --secondary: color-mix(in oklab, var(--primary) 10%, white);
+  --secondary-foreground: var(--ink);
+  --border: color-mix(in oklab, var(--primary) 28%, white);
+  --input: color-mix(in oklab, var(--primary) 28%, white);
+
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Quicksand', sans-serif;
+}
+
+.inv-main {
+  background: var(--paper);
+  overflow: clip;
+}
+
+.inv-section {
+  position: relative;
+}
+
+.inv-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.6rem;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+.inv-eyebrow {
+  opacity: 1;
+  font-weight: 600;
+}
+
+.inv-card {
+  border-color: var(--border);
+  background: var(--card);
+  color: var(--ink);
+}
+
+h3 {
+  font-family: 'Italiana', serif;
+  font-size: 1.7rem;
+  font-weight: 400;
+}
+
+/* Sampul: foto besar, nama di atasnya, monogram di bawahnya. */
+.inv-cover {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: start;
+  gap: 1.25rem;
+  padding: 1.5rem 1.25rem 2.5rem;
+  background: var(--paper);
+}
+
+.inv-cover > * {
+  margin: 0;
+}
+
+.inv-cover .inv-eyebrow {
+  grid-row: 1;
+  font-size: 1rem;
+  letter-spacing: 0.22em;
+}
+
+.inv-cover::before {
+  content: '';
+  grid-area: 2 / 1;
+  width: 100%;
+  height: calc(var(--cover-min-height, 78svh) * 0.74);
+  min-height: 20rem;
+  background:
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--deep) 80%, transparent),
+      transparent 48%,
+      transparent 66%,
+      color-mix(in oklab, var(--deep) 75%, transparent)
+    ),
+    var(--photo-1, linear-gradient(160deg, var(--primary), color-mix(in oklab, var(--primary) 55%, white))) center / cover;
+}
+
+.inv-cover .inv-names {
+  grid-area: 2 / 1;
+  align-self: start;
+  width: 100%;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1em;
+  color: white;
+  font-family: 'Italiana', serif;
+  font-size: clamp(2.2rem, 11cqi, 3rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.inv-groom {
+  text-align: left;
+}
+
+.inv-and {
+  font-family: 'Great Vibes', cursive;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.inv-bride {
+  text-align: right;
+}
+
+.inv-cover::after {
+  content: var(--monogram, '');
+  grid-area: 2 / 1;
+  align-self: end;
+  padding-bottom: 1.25rem;
+  color: white;
+  font-family: 'Great Vibes', cursive;
+  font-size: 5rem;
+  line-height: 1;
+}
+
+.inv-date {
+  grid-row: 3;
+  padding: 0.5rem 1.5rem;
+  border-block: 1.5px solid var(--primary);
+  opacity: 1;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.inv-date svg {
+  display: none;
+}
+
+.inv-guest {
+  grid-row: 4;
+  border: 0;
+  background: transparent;
+}
+
+.inv-open {
+  grid-row: 5;
+}
+
+/* Foto bertepi sobek di atas Cerita, Galeri, dan RSVP. */
+.inv-stories,
+.inv-gallery,
+.inv-rsvp {
+  padding-top: 0;
+}
+
+.inv-stories::before,
+.inv-gallery::before,
+.inv-rsvp::before {
+  content: '';
+  display: block;
+  height: 19rem;
+  margin-inline: -1.25rem;
+  background:
+    linear-gradient(to bottom, transparent 35%, color-mix(in oklab, var(--deep) 92%, transparent) 88%),
+    var(--torn-photo, linear-gradient(var(--primary), var(--primary))) center / cover;
+  mask: url('sobek.svg') center / 100% 100% no-repeat;
+}
+
+.inv-stories {
+  --torn-photo: var(--photo-2);
+}
+
+.inv-gallery {
+  --torn-photo: var(--photo-3);
+}
+
+.inv-rsvp {
+  --torn-photo: var(--photo-4);
+}
+
+:is(.inv-stories, .inv-gallery, .inv-rsvp) .inv-head {
+  position: relative;
+  margin-top: -7.5rem;
+  padding-bottom: 2.75rem;
+}
+
+:is(.inv-stories, .inv-gallery, .inv-rsvp) :is(.inv-title, .inv-eyebrow) {
+  color: white;
+}
+
+/* Bunga di pojok bawah; ruangnya disisihkan supaya tidak menimpa teks. */
+.inv-couple,
+.inv-wishes {
+  padding-bottom: 9.5rem;
+}
+
+.inv-couple::after,
+.inv-wishes::after {
+  content: '';
+  position: absolute;
+  bottom: 0.5rem;
+  left: 0.25rem;
+  width: 5.5rem;
+  height: 8.75rem;
+  background: var(--primary);
+  mask: url('bunga.svg') center / contain no-repeat;
+  pointer-events: none;
+}
+
+.inv-wishes::after {
+  right: 0.25rem;
+  left: auto;
+  transform: scaleX(-1);
+}
+
+/* Mempelai */
+.inv-couple .inv-card {
+  border: 0;
+  background: transparent;
+  padding-block: 0.75rem;
+}
+
+.inv-photo {
+  width: 9rem;
+  height: 9rem;
+  border: 4px solid white;
+  outline: 1.5px solid var(--primary);
+}
+
+/* Hitung mundur */
+.inv-countdown .inv-card {
+  border: 1.5px solid var(--primary);
+  border-radius: 0;
+  background: transparent;
+}
+
+/* Acara: bingkai lengkung bergaris ganda. */
+.inv-events .inv-list {
+  gap: 2.25rem;
+}
+
+.inv-events .inv-card {
+  padding: 4.5rem 2.25rem;
+  border: 1.5px solid var(--primary);
+  border-radius: 9rem;
+  outline: 1px solid var(--primary);
+  outline-offset: 6px;
+  background: transparent;
+  text-align: center;
+}
+
+.inv-events .inv-card > p {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.1rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+
+.inv-events .inv-card > div {
+  justify-content: center;
+}
+
+.inv-events .inv-card > div > svg {
+  display: none;
+}
+
+/* Galeri */
+.inv-gallery .inv-grid {
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 0.5rem;
+}
+
+.inv-gallery .inv-grid > button {
+  border: 2px solid var(--primary);
+  border-radius: 0;
+}
+
+/* Cerita */
+.inv-stories .inv-list {
+  margin-left: 0;
+  padding-left: 0;
+  border: 0;
+  text-align: center;
+}
+
+.inv-stories .inv-list > li > span {
+  display: none;
+}
+
+.inv-stories .inv-card {
+  border: 0;
+  background: transparent;
+}
+
+/* Penutup */
+.inv-footer {
+  border: 0;
+  padding-top: 4.5rem;
+  background: var(--deep);
+  color: white;
+  mask: url('sobek-atas.svg') top / 100% 100% no-repeat;
+}
+
+.inv-footer::before {
+  content: var(--monogram, '');
+  font-family: 'Great Vibes', cursive;
+  font-size: 4rem;
+  line-height: 1;
+}
+
+.inv-footer .inv-title {
+  color: white;
+}
+
+.inv-footer p {
+  opacity: 1;
+}

@@ -2,7 +2,7 @@ import Papa from 'papaparse'
 import { env } from '../config/env'
 import { guestCode } from '../lib/code'
 import { badRequest, conflict } from '../lib/errors'
-import { GuestModel, type GuestDoc, type InvitationDoc } from '../models'
+import { GuestModel, RsvpModel, type GuestDoc, type InvitationDoc } from '../models'
 import type { Tier } from '../models/theme'
 import { csvRow } from '../schemas/guest'
 import { assertGuestCapacity } from './plan'
@@ -37,13 +37,34 @@ export function shareText(invitation: InvitationDoc, guestName: string, url: str
   ].join('\n')
 }
 
-export function serializeGuest(invitation: InvitationDoc, guest: GuestDoc) {
-  const url = personalUrl(invitation, guest.code)
-  return {
-    ...guest.toJSON(),
-    personal_url: url,
-    share_text: shareText(invitation, guest.name, url),
-  }
+export async function serializeGuests(invitation: InvitationDoc, guests: GuestDoc[]) {
+  const rsvps = await RsvpModel.find(
+    { invitation_id: invitation._id, guest_id: { $in: guests.map((g) => g._id) } },
+    { guest_id: 1, attendance: 1, pax: 1 },
+  )
+  const byGuest = new Map(rsvps.map((r) => [String(r.guest_id), r]))
+  return guests.map((guest) => {
+    const url = personalUrl(invitation, guest.code)
+    const rsvp = byGuest.get(guest.id)
+    return {
+      ...guest.toJSON(),
+      rsvp: rsvp ? { attendance: rsvp.attendance, pax: rsvp.pax } : null,
+      personal_url: url,
+      share_text: shareText(invitation, guest.name, url),
+    }
+  })
+}
+
+export async function serializeGuest(invitation: InvitationDoc, guest: GuestDoc) {
+  const [serialized] = await serializeGuests(invitation, [guest])
+  return serialized!
+}
+
+export function respondedGuestIds(invitation: InvitationDoc) {
+  return RsvpModel.distinct('guest_id', {
+    invitation_id: invitation._id,
+    guest_id: { $ne: null },
+  })
 }
 
 async function uniqueCodes(invitation: InvitationDoc, count: number) {

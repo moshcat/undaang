@@ -40,10 +40,12 @@ export const THEME_VARIANTS: Record<string, ThemeVariant> = {
     divider: 'border-amber-200/70 dark:border-amber-900/40',
   },
   'royal-navy': {
-    page: 'bg-slate-950 text-slate-100',
+    // Always dark, so form fields and badges use the dark tokens too.
+    page: 'dark bg-slate-950 text-slate-100',
     surface: 'bg-slate-900/90 text-slate-100 border border-slate-800',
     cover: 'bg-gradient-to-b from-primary/25 via-slate-950 to-slate-950',
-    accentText: 'text-primary',
+    // The theme's own navy is unreadable on navy, so accent text is mixed with the light foreground.
+    accentText: 'text-[color-mix(in_oklab,var(--primary)_45%,var(--foreground))]',
     heading: 'font-serif tracking-tight',
     divider: 'border-slate-800',
     mutedForeground: 'var(--invitation-dark-muted-foreground)',

@@ -1,6 +1,6 @@
 import { badRequest, gone, notFound } from '../lib/errors'
 import { GuestModel, InvitationModel, RsvpModel, ThemeModel, type InvitationDoc } from '../models'
-import type { Tier } from '../models/theme'
+import { themeCssUrl, themeHtmlUrl, type Tier } from '../models/theme'
 import { isExpired, rules } from './plan'
 
 const WISHES_ON_PAGE = 20
@@ -14,6 +14,26 @@ export async function findLiveInvitation(slug: string) {
   if (!invitation) throw notFound('Invitation not found')
   if (isExpired(invitation.plan_expires_at)) throw gone('This invitation is no longer active')
   return invitation
+}
+
+// Title and cover photo for link previews in WhatsApp and similar apps.
+function openGraph(invitation: InvitationDoc) {
+  const plan = rules(invitation.plan as Tier)
+  const groom = invitation.couple?.groom
+  const bride = invitation.couple?.bride
+  const coupleTitle = [groom?.nickname || groom?.name, bride?.nickname || bride?.name]
+    .filter(Boolean)
+    .join(' & ')
+  const cover = invitation.gallery.slice(0, plan.galleryLimit).sort((a, b) => a.order - b.order)[0]
+  return {
+    title: coupleTitle ? `The Wedding of ${coupleTitle}` : 'Undangan Pernikahan',
+    image: cover?.url ?? groom?.photo_url ?? bride?.photo_url ?? null,
+  }
+}
+
+// Link crawlers use this one, so a preview never counts as a visit or an opened link.
+export async function invitationOpenGraph(slug: string) {
+  return openGraph(await findLiveInvitation(slug))
 }
 
 async function findGuest(invitation: InvitationDoc, code: string | undefined) {
@@ -47,21 +67,25 @@ export async function openInvitation(slug: string, code: string | undefined) {
     : []
 
   const json = invitation.toJSON() as Record<string, unknown>
-  const groom = invitation.couple?.groom
-  const bride = invitation.couple?.bride
-  const coupleTitle = [groom?.nickname || groom?.name, bride?.nickname || bride?.name]
-    .filter(Boolean)
-    .join(' & ')
   const gallery = invitation.gallery.slice(0, plan.galleryLimit)
 
   return {
     slug: invitation.slug,
-    theme: theme ? { code: theme.code, name: theme.name, defaults: theme.defaults } : null,
+    theme: theme
+      ? {
+          code: theme.code,
+          name: theme.name,
+          defaults: theme.defaults,
+          css_url: themeCssUrl(theme),
+          html_url: themeHtmlUrl(theme),
+        }
+      : null,
     couple: json.couple,
     events: json.events,
     gallery: gallery.map((g) => ({ url: g.url, caption: g.caption, order: g.order })),
     stories: json.stories,
     gift_accounts: plan.giftAccounts ? json.gift_accounts : [],
+    gift_qris_url: plan.giftAccounts ? invitation.gift_qris_url : null,
     settings: {
       primary_color: settings?.primary_color ?? theme?.defaults?.primary_color ?? null,
       music_url: plan.music ? (settings?.music_url ?? null) : null,
@@ -70,10 +94,7 @@ export async function openInvitation(slug: string, code: string | undefined) {
     watermark: plan.watermark,
     guest: guest ? { name: guest.name, group: guest.group, pax_quota: guest.pax_quota } : null,
     wishes: wishes.map((w) => w.toJSON()),
-    og: {
-      title: coupleTitle ? `The Wedding of ${coupleTitle}` : 'Undangan Pernikahan',
-      image: gallery[0]?.url ?? groom?.photo_url ?? bride?.photo_url ?? null,
-    },
+    og: openGraph(invitation),
   }
 }
 
