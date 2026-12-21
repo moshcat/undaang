@@ -1,8 +1,8 @@
-# Aset halaman beranda
+# Aset halaman beranda dan halaman masuk
 
 | Berkas | Asal | Lisensi |
 | --- | --- | --- |
-| `pohon.webp`, `pohon-kecil.webp`, `meja.webp`, `amplop.webp` | digambar oleh `frontend/scripts/landing_ink.py` | milik proyek |
+| `pohon.webp`, `pohon-kecil.webp`, `meja.webp`, `amplop.webp`, `gerbang.webp` | digambar oleh `frontend/scripts/landing_ink.py` | milik proyek |
 | `ponsel.webp` | tangkapan layar tema `taman-cahaya` | milik proyek |
 | `bunga.webp` | https://wordpress.org/photos/photo/96069d6a6c/ | CC0 |
 | `meja-resepsi.webp` | https://stocksnap.io/photo/wedding-celebration-MLZK9UI7Y7 | CC0 |
