@@ -4,80 +4,80 @@ import { CheckIcon, XIcon } from '@lucide/vue'
 import type { Plan } from '@/api/types'
 import { formatRupiah } from '@/lib/format'
 import { PLAN_FEATURES, PLAN_LABELS, PLAN_PRICES } from '@/lib/labels'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import SectionHeading from './SectionHeading.vue'
 
 defineProps<{ ctaTo: string }>()
 
-const PLANS: Plan[] = ['free', 'basic', 'premium']
-
-const PLAN_DESCRIPTIONS: Record<Plan, string> = {
-  free: 'Coba fitur dasar dan bagikan undangan pertamamu.',
-  basic: 'Untuk tamu lebih banyak dan galeri foto lebih lega.',
-  premium: 'Semua fitur, termasuk impor tamu dan ekspor RSVP.',
-}
-
-function priceLabel(plan: Plan) {
-  return formatRupiah(PLAN_PRICES[plan])
-}
+const PLANS: { plan: Plan; wash: string; description: string }[] = [
+  {
+    plan: 'free',
+    wash: 'bg-wash-sage',
+    description: 'Coba fitur dasar dan bagikan undangan pertamamu.',
+  },
+  {
+    plan: 'basic',
+    wash: 'bg-wash-peach',
+    description: 'Untuk tamu lebih banyak dan galeri foto lebih lega.',
+  },
+  {
+    plan: 'premium',
+    wash: 'bg-wash-rose',
+    description: 'Semua fitur, termasuk impor tamu dan ekspor RSVP.',
+  },
+]
 </script>
 
 <template>
-  <section id="harga" class="scroll-mt-20 border-t border-border bg-muted/40">
-    <div class="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
-      <h2
-        id="harga-title"
-        class="text-2xl font-semibold tracking-tight text-foreground md:text-3xl"
-      >
-        Harga paket
-      </h2>
-      <p class="mt-2 max-w-2xl text-muted-foreground">
-        Bayar sekali untuk satu masa aktif. Tidak ada tagihan bulanan.
-      </p>
+  <section id="harga" class="scroll-mt-20" aria-labelledby="harga-title">
+    <div class="mx-auto max-w-[90rem] px-4 pt-24 sm:px-6 md:pt-36">
+      <SectionHeading id="harga-title" label="Harga">
+        Bayar sekali
+        <template #aside>
+          <p class="max-w-xs text-base leading-relaxed md:pt-3">
+            Satu pembayaran untuk satu masa aktif, tanpa tagihan bulanan. Pembayaran diproses lewat
+            DOKU.
+          </p>
+        </template>
+      </SectionHeading>
 
-      <ul class="mt-8 grid gap-4 md:grid-cols-3" aria-labelledby="harga-title">
-        <li v-for="plan in PLANS" :key="plan">
-          <Card
-            class="h-full border-2"
-            :class="plan === 'basic' ? 'border-primary' : 'border-border'"
-          >
-            <CardHeader>
-              <CardTitle class="flex flex-wrap items-center gap-2">
+      <ul class="mt-12 grid gap-x-4 gap-y-14 md:mt-16 md:grid-cols-3" aria-labelledby="harga-title">
+        <li v-for="{ plan, wash, description } in PLANS" :key="plan">
+          <Card class="h-full gap-6 rounded-none bg-transparent py-0 shadow-none ring-0">
+            <CardHeader
+              class="flex min-h-56 flex-col justify-between gap-6 rounded-none p-4 md:min-h-72"
+              :class="wash"
+            >
+              <CardTitle
+                class="rounded-full border border-foreground px-3 py-0.5 text-sm font-medium"
+              >
                 {{ PLAN_LABELS[plan].label }}
-                <Badge v-if="plan === 'basic'">Paling populer</Badge>
               </CardTitle>
+              <p class="font-display text-[clamp(3rem,5.4vw,5.25rem)] leading-none">
+                {{ formatRupiah(PLAN_PRICES[plan]) }}
+              </p>
             </CardHeader>
 
-            <CardContent class="flex flex-col gap-4">
-              <div>
-                <p class="text-2xl font-semibold tracking-tight text-foreground">
-                  {{ priceLabel(plan) }}
-                </p>
-                <p class="text-xs text-muted-foreground">
-                  {{ plan === 'free' ? 'Tanpa biaya' : 'Sekali bayar' }}
-                </p>
-              </div>
-
-              <p class="min-h-10 text-sm text-muted-foreground">{{ PLAN_DESCRIPTIONS[plan] }}</p>
-
+            <CardContent class="flex flex-1 flex-col gap-5 px-0">
+              <p class="font-display text-2xl leading-tight">{{ description }}</p>
               <ul class="flex flex-col gap-2">
                 <li
                   v-for="feature in PLAN_FEATURES[plan]"
                   :key="feature.label"
-                  class="flex items-start gap-2 text-sm"
+                  class="flex items-start gap-2.5 text-base"
                 >
                   <CheckIcon
                     v-if="feature.included"
-                    class="mt-0.5 size-4 shrink-0 text-foreground"
+                    class="mt-1 size-4 shrink-0"
                     aria-hidden="true"
                   />
                   <XIcon
                     v-else
-                    class="mt-0.5 size-4 shrink-0 text-muted-foreground"
+                    class="mt-1 size-4 shrink-0 text-muted-foreground"
                     aria-hidden="true"
                   />
-                  <span :class="feature.included ? 'text-foreground' : 'text-muted-foreground'">
+                  <span :class="!feature.included && 'text-muted-foreground'">
                     <span class="sr-only"
                       >{{ feature.included ? 'Termasuk' : 'Tidak termasuk' }}:
                     </span>
@@ -90,11 +90,13 @@ function priceLabel(plan: Plan) {
         </li>
       </ul>
 
-      <div class="mt-8 flex flex-col items-center gap-2 text-center">
-        <Button size="lg" class="h-11" as-child>
+      <div class="mt-14 flex flex-wrap items-center gap-x-5 gap-y-3">
+        <Button size="lg" class="h-12 px-6 text-base" as-child>
           <RouterLink :to="ctaTo">Mulai dengan paket gratis</RouterLink>
         </Button>
-        <p class="text-xs text-muted-foreground">Pembayaran paket berbayar diproses lewat DOKU.</p>
+        <p class="text-base text-muted-foreground">
+          Paket bisa dinaikkan kapan saja dari dashboard.
+        </p>
       </div>
     </div>
   </section>
