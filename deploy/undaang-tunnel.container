@@ -7,8 +7,8 @@ After=undaang-api.service
 ContainerName=undaang-tunnel
 Image=docker.io/cloudflare/cloudflared:latest
 Network=undaang.network
-# config.yml and the tunnel's credentials
-Volume=/opt/undaang/tunnel:/etc/cloudflared:ro
+# TUNNEL_TOKEN; the route to http://undaang-api:3000 is set in the Cloudflare dashboard
+EnvironmentFile=/opt/undaang/.env.tunnel
 Exec=tunnel --no-autoupdate run
 PodmanArgs=--memory=128m
 
