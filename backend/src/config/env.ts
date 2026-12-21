@@ -10,6 +10,9 @@ const schema = z.object({
   CORS_ORIGIN: z.string().default('http://localhost:5173'),
   APP_BASE_URL: z.url().default('http://localhost:5173'),
 
+  // Shared with the Pages proxy, which then may say who the visitor is.
+  PROXY_SECRET: z.string().min(32).optional(),
+
   R2_ACCOUNT_ID: z.string().optional(),
   R2_ACCESS_KEY_ID: z.string().optional(),
   R2_SECRET_ACCESS_KEY: z.string().optional(),
